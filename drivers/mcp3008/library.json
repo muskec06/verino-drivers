@@ -34,8 +34,8 @@
     "test": "native: tests/native/test/test_mcp3008 against tests/models/mcp3008.py",
     "size": {
       "esp32dev": {
-        "flash": 171915,
-        "ram": 13976
+        "flash": 177863,
+        "ram": 14444
       },
       "blackpill_f411ce": {
         "flash": 11100,

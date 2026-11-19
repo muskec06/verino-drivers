@@ -11,6 +11,7 @@ write=0; [ "${1:-}" = "--write" ] && { write=1; shift; }
 drivers=("$@")
 [ ${#drivers[@]} -gt 0 ] || drivers=($(ls ../../drivers))
 for d in "${drivers[@]}"; do
+  ls ../../drivers/$d/examples/basic/*.cpp > /dev/null 2>&1 || continue   # support libraries have no example
   export VR_DRIVER=$d
   for e in esp32dev blackpill_f411ce; do
     log="/tmp/vr-drv-$d-$e.log"

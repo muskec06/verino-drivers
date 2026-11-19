@@ -38,8 +38,8 @@
     "test": "native: tests/native/test/test_ssd1306 against tests/models/ssd1306.py",
     "size": {
       "esp32dev": {
-        "flash": 168215,
-        "ram": 13996
+        "flash": 172419,
+        "ram": 14988
       },
       "blackpill_f411ce": {
         "flash": 9656,

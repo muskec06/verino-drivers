@@ -44,8 +44,8 @@
     ],
     "size": {
       "esp32dev": {
-        "flash": 169215,
-        "ram": 12988
+        "flash": 173451,
+        "ram": 13980
       },
       "blackpill_f411ce": {
         "flash": 12720,

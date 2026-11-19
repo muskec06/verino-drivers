@@ -35,8 +35,8 @@
     "test": "native: tests/native/test/test_max31855 against tests/models/max31855.py",
     "size": {
       "esp32dev": {
-        "flash": 172111,
-        "ram": 13976
+        "flash": 178039,
+        "ram": 14444
       },
       "blackpill_f411ce": {
         "flash": 11196,

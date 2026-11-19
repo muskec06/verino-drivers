@@ -39,8 +39,8 @@
     "test": "native: tests/native/test/test_bh1750 against tests/models/bh1750.py",
     "size": {
       "esp32dev": {
-        "flash": 168055,
-        "ram": 12972
+        "flash": 172303,
+        "ram": 13964
       },
       "blackpill_f411ce": {
         "flash": 11496,
