@@ -1,0 +1,47 @@
+{
+  "name": "verino-max31855",
+  "version": "0.1.0",
+  "description": "Maxim MAX31855 K-type thermocouple converter (SPI, read-only)",
+  "keywords": [
+    "sensor",
+    "thermocouple",
+    "temperature",
+    "max31855"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "spi",
+    "io_voltage": "3.3",
+    "chips": [
+      "MAX31855"
+    ],
+    "source": "native: written from the Maxim MAX31855 datasheet (rev. 6)",
+    "test": "native: tests/native/test/test_max31855 against tests/models/max31855.py",
+    "size": {
+      "esp32dev": {
+        "flash": 172111,
+        "ram": 13976
+      },
+      "blackpill_f411ce": {
+        "flash": 11196,
+        "ram": 1128
+      }
+    }
+  }
+}

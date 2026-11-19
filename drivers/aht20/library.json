@@ -1,0 +1,50 @@
+{
+  "name": "verino-aht20",
+  "version": "0.1.0",
+  "description": "Aosong AHT20 temperature and humidity sensor (I2C)",
+  "keywords": [
+    "sensor",
+    "temperature",
+    "humidity",
+    "aht20"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.0-5.5",
+    "chips": [
+      "AHT20"
+    ],
+    "source": "native: written from the Aosong AHT20 datasheet (V1.0)",
+    "test": "native: tests/native/test/test_aht20 against tests/models/aht20.py",
+    "i2c_addresses": [
+      "0x38"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168259,
+        "ram": 12964
+      },
+      "blackpill_f411ce": {
+        "flash": 11808,
+        "ram": 880
+      }
+    }
+  }
+}

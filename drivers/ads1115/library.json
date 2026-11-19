@@ -1,0 +1,52 @@
+{
+  "name": "verino-ads1115",
+  "version": "0.1.0",
+  "description": "TI ADS1115 16-bit 4-channel ADC with PGA (I2C)",
+  "keywords": [
+    "adc",
+    "analog",
+    "ads1115"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.0-5.5",
+    "chips": [
+      "ADS1115"
+    ],
+    "source": "native: written from the TI ADS1115 datasheet (SBAS444D)",
+    "test": "native: tests/native/test/test_ads1115 against tests/models/ads1115.py",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168239,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 11768,
+        "ram": 884
+      }
+    }
+  }
+}

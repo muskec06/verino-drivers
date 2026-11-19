@@ -2,6 +2,84 @@
   "version": 1,
   "drivers": [
     {
+      "name": "ads1115",
+      "package": "verino-ads1115",
+      "version": "0.1.0",
+      "description": "TI ADS1115 16-bit 4-channel ADC with PGA (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "adc",
+        "analog",
+        "ads1115"
+      ],
+      "path": "drivers/ads1115",
+      "chips": [
+        "ADS1115"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x48",
+        "0x49",
+        "0x4A",
+        "0x4B"
+      ],
+      "io_voltage": "2.0-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168239,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 11768,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "aht20",
+      "package": "verino-aht20",
+      "version": "0.1.0",
+      "description": "Aosong AHT20 temperature and humidity sensor (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "temperature",
+        "humidity",
+        "aht20"
+      ],
+      "path": "drivers/aht20",
+      "chips": [
+        "AHT20"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x38"
+      ],
+      "io_voltage": "2.0-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168259,
+          "ram": 12964
+        },
+        "blackpill_f411ce": {
+          "flash": 11808,
+          "ram": 880
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "bh1750",
       "package": "verino-bh1750",
       "version": "0.1.0",
@@ -82,6 +160,44 @@
       ]
     },
     {
+      "name": "ds3231",
+      "package": "verino-ds3231",
+      "version": "0.1.0",
+      "description": "Maxim DS3231 real-time clock with TCXO and temperature (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "rtc",
+        "clock",
+        "time",
+        "ds3231"
+      ],
+      "path": "drivers/ds3231",
+      "chips": [
+        "DS3231"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x68"
+      ],
+      "io_voltage": "2.3-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168555,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 11116,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ina219",
       "package": "verino-ina219",
       "version": "0.1.0",
@@ -126,6 +242,60 @@
         },
         "blackpill_f411ce": {
           "flash": 11648,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "ina226",
+      "package": "verino-ina226",
+      "version": "0.1.0",
+      "description": "TI INA226 current, voltage and power monitor, 36 V (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "current",
+        "voltage",
+        "power",
+        "ina226"
+      ],
+      "path": "drivers/ina226",
+      "chips": [
+        "INA226"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x40",
+        "0x41",
+        "0x42",
+        "0x43",
+        "0x44",
+        "0x45",
+        "0x46",
+        "0x47",
+        "0x48",
+        "0x49",
+        "0x4A",
+        "0x4B",
+        "0x4C",
+        "0x4D",
+        "0x4E",
+        "0x4F"
+      ],
+      "io_voltage": "2.7-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168211,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 11676,
           "ram": 884
         }
       },
@@ -248,6 +418,140 @@
         "blackpill_f411ce": {
           "flash": 12720,
           "ram": 904
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "max31855",
+      "package": "verino-max31855",
+      "version": "0.1.0",
+      "description": "Maxim MAX31855 K-type thermocouple converter (SPI, read-only)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "thermocouple",
+        "temperature",
+        "max31855"
+      ],
+      "path": "drivers/max31855",
+      "chips": [
+        "MAX31855"
+      ],
+      "bus": "spi",
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 172111,
+          "ram": 13976
+        },
+        "blackpill_f411ce": {
+          "flash": 11196,
+          "ram": 1128
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "mcp23017",
+      "package": "verino-mcp23017",
+      "version": "0.1.0",
+      "description": "Microchip MCP23017 16-bit I/O expander (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "io",
+        "expander",
+        "gpio",
+        "mcp23017"
+      ],
+      "path": "drivers/mcp23017",
+      "chips": [
+        "MCP23017"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27"
+      ],
+      "io_voltage": "1.8-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168307,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 10908,
+          "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "pcf8574",
+      "package": "verino-pcf8574",
+      "version": "0.1.0",
+      "description": "NXP PCF8574 / PCF8574A 8-bit I/O expander (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "io",
+        "expander",
+        "gpio",
+        "pcf8574"
+      ],
+      "path": "drivers/pcf8574",
+      "chips": [
+        "PCF8574",
+        "PCF8574A"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27",
+        "0x38",
+        "0x39",
+        "0x3A",
+        "0x3B",
+        "0x3C",
+        "0x3D",
+        "0x3E",
+        "0x3F"
+      ],
+      "io_voltage": "2.5-6",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 167995,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 10628,
+          "ram": 884
         }
       },
       "platforms": [

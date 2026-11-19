@@ -1,0 +1,66 @@
+{
+  "name": "verino-ina226",
+  "version": "0.1.0",
+  "description": "TI INA226 current, voltage and power monitor, 36 V (I2C)",
+  "keywords": [
+    "sensor",
+    "current",
+    "voltage",
+    "power",
+    "ina226"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.7-5.5",
+    "chips": [
+      "INA226"
+    ],
+    "source": "native: written from the TI INA226 datasheet (SBOS547A)",
+    "test": "native: tests/native/test/test_ina226 against tests/models/ina226.py",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168211,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 11676,
+        "ram": 884
+      }
+    }
+  }
+}

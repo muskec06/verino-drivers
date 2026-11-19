@@ -1,0 +1,50 @@
+{
+  "name": "verino-ds3231",
+  "version": "0.1.0",
+  "description": "Maxim DS3231 real-time clock with TCXO and temperature (I2C)",
+  "keywords": [
+    "rtc",
+    "clock",
+    "time",
+    "ds3231"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.3-5.5",
+    "chips": [
+      "DS3231"
+    ],
+    "source": "native: written from the Maxim DS3231 datasheet (rev. 10)",
+    "test": "native: tests/native/test/test_ds3231 against tests/models/ds3231.py",
+    "i2c_addresses": [
+      "0x68"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168555,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 11116,
+        "ram": 884
+      }
+    }
+  }
+}
