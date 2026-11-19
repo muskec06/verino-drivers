@@ -9,6 +9,16 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `bme280` | Bosch BME280 temperature, humidity, pressure | I2C | 0x76, 0x77 | build | written from the datasheet |
 | `ssd1306` | SSD1306 128x64 OLED (text) | I2C | 0x3C, 0x3D | build | written from the datasheet |
 | `lis3dh` | ST LIS3DH accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
+| `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
+| `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | build | ST's C driver + Verino wrapper |
+| `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | build | Sensirion's C driver + Verino wrapper |
+| `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | build | Sensirion's C driver + Verino wrapper |
+
+`sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
+`drivers.py fetch` bring it along.
+
+`harvest/PLAN.md` is the port plan for the next chips (one source per chip, licence checked), made by
+`tools/harvest.py` in the Verino repository.
 
 `index.json` lists every driver with its chips, bus, addresses, licence, verification level and
 flash/RAM size; it is generated from the `library.json` files.

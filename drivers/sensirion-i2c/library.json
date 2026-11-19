@@ -1,0 +1,17 @@
+{
+  "name": "verino-sensirion-i2c",
+  "version": "0.1.0",
+  "description": "Sensirion embedded I2C common code (CRC, word framing) with its HAL on vr::I2c; used by the Sensirion drivers",
+  "keywords": ["sensirion", "i2c"],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [{"name": "verino"}],
+  "platforms": ["espressif32", "ststm32", "native"],
+  "repository": {"type": "git", "url": "https://github.com/muskec06/verino-drivers.git"},
+  "build": {"includeDir": "src/sensirion"},
+  "verino": {
+    "kind": "support", "level": "build", "bus": "i2c", "io_voltage": "any",
+    "source": "vendor: Sensirion embedded-i2c-* common files (src/sensirion, unchanged)",
+    "vendored": ["src/sensirion"]
+  }
+}

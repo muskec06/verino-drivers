@@ -1,0 +1,6 @@
+The Verino wrapper (src/lis2dw12.h, src/lis2dw12.cpp, examples/) is licensed under the
+Apache License 2.0 (see the LICENSE file at the root of this repository).
+
+src/st/ is an unchanged copy of STMicroelectronics lis2dw12-pid
+(https://github.com/STMicroelectronics/lis2dw12-pid, see src/st/UPSTREAM_COMMIT) and keeps its
+own BSD 3-Clause licence: src/st/LICENSE.

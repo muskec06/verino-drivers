@@ -1,0 +1,62 @@
+{
+  "name": "verino-scd4x",
+  "version": "0.1.0",
+  "description": "Sensirion SCD40/SCD41 CO2, temperature and humidity sensor (I2C); wraps Sensirion's embedded-i2c-scd4x",
+  "keywords": [
+    "sensor",
+    "co2",
+    "air-quality",
+    "scd40",
+    "scd41",
+    "sensirion"
+  ],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    },
+    {
+      "name": "verino-sensirion-i2c"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x62"
+    ],
+    "io_voltage": "2.4-5.5",
+    "chips": [
+      "SCD40",
+      "SCD41"
+    ],
+    "requires": [
+      "sensirion-i2c"
+    ],
+    "source": "vendor: Sensirion embedded-i2c-scd4x (src/sensirion, unchanged)",
+    "test": "native: tests/native/test/test_scd4x against tests/models/scd4x.py",
+    "vendored": [
+      "src/sensirion"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 169023,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 12488,
+        "ram": 896
+      }
+    }
+  }
+}

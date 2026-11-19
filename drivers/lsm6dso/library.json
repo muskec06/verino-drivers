@@ -1,0 +1,56 @@
+{
+  "name": "verino-lsm6dso",
+  "version": "0.1.0",
+  "description": "ST LSM6DSO 6-axis IMU, accelerometer + gyroscope (I2C); wraps ST's platform-independent C driver",
+  "keywords": [
+    "sensor",
+    "imu",
+    "accelerometer",
+    "gyroscope",
+    "lsm6dso",
+    "st"
+  ],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x6A",
+      "0x6B"
+    ],
+    "io_voltage": "3.3",
+    "chips": [
+      "LSM6DSO"
+    ],
+    "source": "vendor: STMicroelectronics lsm6dso-pid (src/st, unchanged)",
+    "test": "native: tests/native/test/test_lsm6dso against tests/models/lsm6dso.py",
+    "vendored": [
+      "src/st"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 169215,
+        "ram": 12988
+      },
+      "blackpill_f411ce": {
+        "flash": 12720,
+        "ram": 904
+      }
+    }
+  }
+}

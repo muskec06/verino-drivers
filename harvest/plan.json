@@ -276,7 +276,7 @@
    "chip": "SHT4x",
    "bus": "i2c",
    "category": "environment",
-   "status": "to port",
+   "status": "in verino-drivers (sht4x)",
    "confidence": "high",
    "vendor": {
     "url": "https://github.com/Sensirion/embedded-i2c-sht4x.git",
@@ -541,7 +541,7 @@
    "chip": "SCD4x",
    "bus": "i2c",
    "category": "air",
-   "status": "to port",
+   "status": "in verino-drivers (scd4x)",
    "confidence": "high",
    "vendor": {
     "url": "https://github.com/Sensirion/embedded-i2c-scd4x.git",
@@ -1373,7 +1373,7 @@
    "chip": "LSM6DSO",
    "bus": "i2c",
    "category": "motion",
-   "status": "to port",
+   "status": "in verino-drivers (lsm6dso)",
    "confidence": "high",
    "vendor": {
     "url": "https://github.com/STMicroelectronics/lsm6dso-pid.git",
@@ -1435,7 +1435,7 @@
    "chip": "LIS2DW12",
    "bus": "i2c",
    "category": "motion",
-   "status": "to port",
+   "status": "in verino-drivers (lis2dw12)",
    "confidence": "high",
    "vendor": {
     "url": "https://github.com/STMicroelectronics/lis2dw12-pid.git",

@@ -43,6 +43,46 @@
       ]
     },
     {
+      "name": "lis2dw12",
+      "package": "verino-lis2dw12",
+      "version": "0.1.0",
+      "description": "ST LIS2DW12 3-axis low-power accelerometer (I2C); wraps ST's platform-independent C driver",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "accelerometer",
+        "low-power",
+        "lis2dw12",
+        "st"
+      ],
+      "path": "drivers/lis2dw12",
+      "chips": [
+        "LIS2DW12"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x18",
+        "0x19"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168903,
+          "ram": 12988
+        },
+        "blackpill_f411ce": {
+          "flash": 12412,
+          "ram": 904
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "lis3dh",
       "package": "verino-lis3dh",
       "version": "0.1.0",
@@ -74,6 +114,161 @@
         "blackpill_f411ce": {
           "flash": 12344,
           "ram": 904
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "lsm6dso",
+      "package": "verino-lsm6dso",
+      "version": "0.1.0",
+      "description": "ST LSM6DSO 6-axis IMU, accelerometer + gyroscope (I2C); wraps ST's platform-independent C driver",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "imu",
+        "accelerometer",
+        "gyroscope",
+        "lsm6dso",
+        "st"
+      ],
+      "path": "drivers/lsm6dso",
+      "chips": [
+        "LSM6DSO"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x6A",
+        "0x6B"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 169215,
+          "ram": 12988
+        },
+        "blackpill_f411ce": {
+          "flash": 12720,
+          "ram": 904
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "scd4x",
+      "package": "verino-scd4x",
+      "version": "0.1.0",
+      "description": "Sensirion SCD40/SCD41 CO2, temperature and humidity sensor (I2C); wraps Sensirion's embedded-i2c-scd4x",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "co2",
+        "air-quality",
+        "scd40",
+        "scd41",
+        "sensirion"
+      ],
+      "path": "drivers/scd4x",
+      "chips": [
+        "SCD40",
+        "SCD41"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x62"
+      ],
+      "io_voltage": "2.4-5.5",
+      "level": "build",
+      "requires": [
+        "sensirion-i2c"
+      ],
+      "size": {
+        "esp32dev": {
+          "flash": 169023,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 12488,
+          "ram": 896
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "sensirion-i2c",
+      "package": "verino-sensirion-i2c",
+      "version": "0.1.0",
+      "description": "Sensirion embedded I2C common code (CRC, word framing) with its HAL on vr::I2c; used by the Sensirion drivers",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensirion",
+        "i2c"
+      ],
+      "path": "drivers/sensirion-i2c",
+      "kind": "support",
+      "bus": "i2c",
+      "io_voltage": "any",
+      "level": "build",
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "sht4x",
+      "package": "verino-sht4x",
+      "version": "0.1.0",
+      "description": "Sensirion SHT40/41/43/45 temperature and humidity sensor (I2C); wraps Sensirion's embedded-i2c-sht4x",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "temperature",
+        "humidity",
+        "sht40",
+        "sht41",
+        "sht45",
+        "sensirion"
+      ],
+      "path": "drivers/sht4x",
+      "chips": [
+        "SHT40",
+        "SHT41",
+        "SHT43",
+        "SHT45"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x44",
+        "0x45",
+        "0x46"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "requires": [
+        "sensirion-i2c"
+      ],
+      "size": {
+        "esp32dev": {
+          "flash": 168883,
+          "ram": 12980
+        },
+        "blackpill_f411ce": {
+          "flash": 12228,
+          "ram": 896
         }
       },
       "platforms": [

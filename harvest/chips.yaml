@@ -8,11 +8,11 @@ chips:
   - {name: BMP280,  bus: i2c, category: environment, match: 'BMP280', vendor: https://github.com/boschsensortec/BMP2_SensorAPI.git}
   - {name: BME680,  bus: i2c, category: environment, match: 'BME68[08]', vendor: https://github.com/boschsensortec/BME68x_SensorAPI.git}
   - {name: BMP390,  bus: i2c, category: environment, match: 'BMP3(88|90)', vendor: https://github.com/boschsensortec/BMP3_SensorAPI.git}
-  - {name: SHT4x,   bus: i2c, category: environment, match: 'SHT4[0-5x]', vendor: https://github.com/Sensirion/embedded-i2c-sht4x.git}
+  - {name: SHT4x,   bus: i2c, category: environment, have: sht4x, match: 'SHT4[0-5x]', vendor: https://github.com/Sensirion/embedded-i2c-sht4x.git}
   - {name: SHT3x,   bus: i2c, category: environment, match: 'SHT3[015x]'}
   - {name: AHT20,   bus: i2c, category: environment, match: 'AHT[12][0x]'}
   - {name: HTU21D,  bus: i2c, category: environment, match: 'HTU21|SI70(13|20|21)'}
-  - {name: SCD4x,   bus: i2c, category: air,         match: 'SCD4[01x]', vendor: https://github.com/Sensirion/embedded-i2c-scd4x.git}
+  - {name: SCD4x,   bus: i2c, category: air, have: scd4x,         match: 'SCD4[01x]', vendor: https://github.com/Sensirion/embedded-i2c-scd4x.git}
   - {name: SGP40,   bus: i2c, category: air,         match: 'SGP4[01]', vendor: https://github.com/Sensirion/embedded-i2c-sgp40.git}
   - {name: CCS811,  bus: i2c, category: air,         match: 'CCS811'}
   - {name: PMS5003, bus: uart, category: air,        match: 'PMS[57]003|PMSx003'}
@@ -27,8 +27,8 @@ chips:
   - {name: VL53L1X, bus: i2c, category: distance, match: 'VL53L1X?'}
   # Motion
   - {name: LIS3DH,  bus: i2c, category: motion, match: 'LIS3DH', have: lis3dh, vendor: https://github.com/STMicroelectronics/lis3dh-pid.git}
-  - {name: LSM6DSO, bus: i2c, category: motion, match: 'LSM6DSOX?', vendor: https://github.com/STMicroelectronics/lsm6dso-pid.git}
-  - {name: LIS2DW12, bus: i2c, category: motion, match: 'LIS2DW12', vendor: https://github.com/STMicroelectronics/lis2dw12-pid.git}
+  - {name: LSM6DSO, bus: i2c, category: motion, have: lsm6dso, match: 'LSM6DSOX?', vendor: https://github.com/STMicroelectronics/lsm6dso-pid.git}
+  - {name: LIS2DW12, bus: i2c, category: motion, have: lis2dw12, match: 'LIS2DW12', vendor: https://github.com/STMicroelectronics/lis2dw12-pid.git}
   - {name: MPU6050, bus: i2c, category: motion, match: 'MPU-?6050'}
   - {name: ADXL345, bus: i2c, category: motion, match: 'ADXL345'}
   - {name: QMC5883L, bus: i2c, category: motion, match: 'QMC5883|HMC5883'}

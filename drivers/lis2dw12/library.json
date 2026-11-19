@@ -1,0 +1,55 @@
+{
+  "name": "verino-lis2dw12",
+  "version": "0.1.0",
+  "description": "ST LIS2DW12 3-axis low-power accelerometer (I2C); wraps ST's platform-independent C driver",
+  "keywords": [
+    "sensor",
+    "accelerometer",
+    "low-power",
+    "lis2dw12",
+    "st"
+  ],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x18",
+      "0x19"
+    ],
+    "io_voltage": "3.3",
+    "chips": [
+      "LIS2DW12"
+    ],
+    "source": "vendor: STMicroelectronics lis2dw12-pid (src/st, unchanged)",
+    "test": "native: tests/native/test/test_lis2dw12 against tests/models/lis2dw12.py",
+    "vendored": [
+      "src/st"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168903,
+        "ram": 12988
+      },
+      "blackpill_f411ce": {
+        "flash": 12412,
+        "ram": 904
+      }
+    }
+  }
+}

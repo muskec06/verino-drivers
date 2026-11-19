@@ -1,0 +1,67 @@
+{
+  "name": "verino-sht4x",
+  "version": "0.1.0",
+  "description": "Sensirion SHT40/41/43/45 temperature and humidity sensor (I2C); wraps Sensirion's embedded-i2c-sht4x",
+  "keywords": [
+    "sensor",
+    "temperature",
+    "humidity",
+    "sht40",
+    "sht41",
+    "sht45",
+    "sensirion"
+  ],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    },
+    {
+      "name": "verino-sensirion-i2c"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x44",
+      "0x45",
+      "0x46"
+    ],
+    "io_voltage": "3.3",
+    "chips": [
+      "SHT40",
+      "SHT41",
+      "SHT43",
+      "SHT45"
+    ],
+    "requires": [
+      "sensirion-i2c"
+    ],
+    "source": "vendor: Sensirion embedded-i2c-sht4x (src/sensirion, unchanged)",
+    "test": "native: tests/native/test/test_sht4x against tests/models/sht4x.py",
+    "vendored": [
+      "src/sensirion"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168883,
+        "ram": 12980
+      },
+      "blackpill_f411ce": {
+        "flash": 12228,
+        "ram": 896
+      }
+    }
+  }
+}

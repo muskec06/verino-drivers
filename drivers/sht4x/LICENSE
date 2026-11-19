@@ -1,0 +1,5 @@
+The Verino HAL (src/sht4x.h, src/sht4x.cpp, examples/) is licensed under the
+Apache License 2.0 (see the LICENSE file at the root of this repository).
+
+src/sensirion/ is an unchanged copy of the SHT4x driver of Sensirion embedded-i2c-sht4x
+(see src/sensirion/UPSTREAM_COMMIT) and keeps its own BSD 3-Clause licence: src/sensirion/LICENSE.

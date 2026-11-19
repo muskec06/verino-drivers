@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: python .verino/tools/drivers.py check .
-      - run: for m in tests/models/ssd1306.py tests/models/lis3dh.py; do python $m --check; done
+      - run: for m in tests/models/*.py; do case $m in */common.py|*/bme280.py) ;; *) python $m --check;; esac; done
 
   native:
     runs-on: ubuntu-latest
