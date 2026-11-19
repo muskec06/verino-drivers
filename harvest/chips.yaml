@@ -19,7 +19,7 @@ chips:
   - {name: MH-Z19,  bus: uart, category: air,        match: 'MH-?Z19'}
   - {name: DS18B20, bus: onewire, category: environment, match: 'DS18B20'}
   # Light and distance
-  - {name: BH1750,  bus: i2c, category: light,    match: 'BH1750'}
+  - {name: BH1750,  bus: i2c, category: light, have: bh1750,    match: 'BH1750'}
   - {name: VEML7700, bus: i2c, category: light,   match: 'VEML7700'}
   - {name: TSL2591, bus: i2c, category: light,    match: 'TSL2591'}
   - {name: TCS34725, bus: i2c, category: light,   match: 'TCS34725'}
@@ -34,7 +34,7 @@ chips:
   - {name: QMC5883L, bus: i2c, category: motion, match: 'QMC5883|HMC5883'}
   - {name: AS5600,  bus: i2c, category: motion, match: 'AS5600'}
   # Power and analog
-  - {name: INA219,  bus: i2c, category: power,  match: 'INA219'}
+  - {name: INA219,  bus: i2c, category: power, have: ina219,  match: 'INA219'}
   - {name: INA226,  bus: i2c, category: power,  match: 'INA226'}
   - {name: ADS1115, bus: i2c, category: analog, match: 'ADS1[01]15|ADS1X15'}
   - {name: MCP4725, bus: i2c, category: analog, match: 'MCP4725'}

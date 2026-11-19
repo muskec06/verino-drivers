@@ -2,6 +2,45 @@
   "version": 1,
   "drivers": [
     {
+      "name": "bh1750",
+      "package": "verino-bh1750",
+      "version": "0.1.0",
+      "description": "ROHM BH1750 ambient light sensor, lux (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "light",
+        "lux",
+        "bh1750"
+      ],
+      "path": "drivers/bh1750",
+      "chips": [
+        "BH1750"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x23",
+        "0x5C"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168055,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 11496,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "bme280",
       "package": "verino-bme280",
       "version": "0.1.0",
@@ -34,6 +73,60 @@
         "blackpill_f411ce": {
           "flash": 12440,
           "ram": 916
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "ina219",
+      "package": "verino-ina219",
+      "version": "0.1.0",
+      "description": "TI INA219 current, voltage and power monitor (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "current",
+        "voltage",
+        "power",
+        "ina219"
+      ],
+      "path": "drivers/ina219",
+      "chips": [
+        "INA219"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x40",
+        "0x41",
+        "0x42",
+        "0x43",
+        "0x44",
+        "0x45",
+        "0x46",
+        "0x47",
+        "0x48",
+        "0x49",
+        "0x4A",
+        "0x4B",
+        "0x4C",
+        "0x4D",
+        "0x4E",
+        "0x4F"
+      ],
+      "io_voltage": "3.3-5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168191,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 11648,
+          "ram": 884
         }
       },
       "platforms": [

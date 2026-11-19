@@ -12,6 +12,8 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
 | `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | build | ST's C driver + Verino wrapper |
 | `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | build | Sensirion's C driver + Verino wrapper |
+| `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | build | written from the datasheet |
+| `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | build | written from the datasheet |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | build | Sensirion's C driver + Verino wrapper |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
