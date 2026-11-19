@@ -1,0 +1,2593 @@
+{
+ "generated": "2026-11-19",
+ "chips": [
+  {
+   "chip": "BME280",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "in verino-drivers (bme280)",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/boschsensortec/BME280_SensorAPI.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Adafruit BME280 Library",
+     "author": "Adafruit",
+     "version": "2.3.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_BME280_Library-2.3.0.zip",
+     "repository": "https://github.com/adafruit/Adafruit_BME280_Library.git",
+     "score": 83.7,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 41"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SparkFun BME280",
+     "author": "SparkFun Electronics",
+     "version": "2.0.11",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_BME280-2.0.11.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_BME280_Arduino_Library.git",
+     "score": 78.4,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 569"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "Grove - Barometer Sensor BME280",
+     "author": "Seeed Studio",
+     "version": "1.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Seeed-Studio/Grove___Barometer_Sensor_BME280-1.0.2.zip",
+     "repository": "https://github.com/Seeed-Studio/Grove_BME280.git",
+     "score": 51.2,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 2956"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "License.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "BMP280",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/boschsensortec/BMP2_SensorAPI.git",
+    "licence": "unreachable",
+    "file": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+   },
+   "source": "Adafruit BMP280 Library",
+   "path": "native from the datasheet, Adafruit BMP280 Library as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit BMP280 Library",
+     "author": "Adafruit",
+     "version": "3.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_BMP280_Library-3.0.0.zip",
+     "repository": "https://github.com/adafruit/Adafruit_BMP280_Library.git",
+     "score": 83.7,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 48"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    },
+    {
+     "name": "Grove - Barometer Sensor BMP280",
+     "author": "Seeed Studio",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Seeed-Studio/Grove___Barometer_Sensor_BMP280-1.0.1.zip",
+     "repository": "https://github.com/Seeed-Studio/Grove_BMP280.git",
+     "score": 50.2,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 3268"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "License.txt"
+    },
+    {
+     "name": "DFRobot_BMP280",
+     "author": "DFRobot",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_BMP280-1.0.1.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_BMP280.git",
+     "score": 50.2,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 6096"
+     ],
+     "deps": [],
+     "licence": "LGPL",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "DFRobot_BMP280: LGPL"
+   ]
+  },
+  {
+   "chip": "BME680",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/boschsensortec/BME68x_SensorAPI.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Adafruit BME680 Library",
+     "author": "Adafruit",
+     "version": "2.0.6",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_BME680_Library-2.0.6.zip",
+     "repository": "https://github.com/adafruit/Adafruit_BME680.git",
+     "score": 74.1,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 100"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit GFX Library",
+      "Adafruit SSD1306",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "bme68x.h"
+    },
+    {
+     "name": "BSEC Software Library",
+     "author": "Bosch Sensortec",
+     "version": "1.8.1492",
+     "url": "https://downloads.arduino.cc/libraries/github.com/BoschSensortec/BSEC_Software_Library-1.8.1492.zip",
+     "repository": "https://github.com/BoschSensortec/BSEC-Arduino-library.git",
+     "score": 60.3,
+     "why": [
+      "description",
+      "author +25",
+      "pio rank 154"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "BME68x Sensor library",
+     "author": "Bosch Sensortec",
+     "version": "1.3.40408",
+     "url": "https://downloads.arduino.cc/libraries/github.com/BoschSensortec/BME68x_Sensor_library-1.3.40408.zip",
+     "repository": "https://github.com/BoschSensortec/Bosch-BME68x-Library.git",
+     "score": 54.7,
+     "why": [
+      "description",
+      "author +25",
+      "pio rank 207"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "BMP390",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/boschsensortec/BMP3_SensorAPI.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "BMP388_DEV",
+     "author": "Martin Lindupp",
+     "version": "1.0.11",
+     "url": "https://downloads.arduino.cc/libraries/github.com/MartinL1/BMP388_DEV-1.0.11.zip",
+     "repository": "https://github.com/MartinL1/BMP388_DEV.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "BMP390",
+     "author": "Mohammed Faisal I <ucantseemej@gmail.com>",
+     "version": "1.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/faisalill/BMP390-1.1.0.zip",
+     "repository": "https://github.com/faisalill/BMP390.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 3482"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    },
+    {
+     "name": "BMP390_LTSM",
+     "author": "Gavin Lyons <glyons66@hotmail.com>",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/gavinlyonsrepo/BMP390_LTSM-1.0.1.zip",
+     "repository": "https://github.com/gavinlyonsrepo/BMP390_LTSM.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 6621"
+     ],
+     "deps": [],
+     "licence": "GPL",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "BMP390_LTSM: GPL"
+   ]
+  },
+  {
+   "chip": "SHT4x",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/Sensirion/embedded-i2c-sht4x.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Sensirion I2C SHT4x",
+     "author": "Sensirion",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Sensirion/Sensirion_I2C_SHT4x-1.1.2.zip",
+     "repository": "https://github.com/Sensirion/arduino-i2c-sht4x.git",
+     "score": 81.9,
+     "why": [
+      "name",
+      "author +25",
+      "pio rank 135"
+     ],
+     "deps": [
+      "Sensirion Core"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Adafruit SHT4x Library",
+     "author": "Adafruit",
+     "version": "1.0.5",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_SHT4x_Library-1.0.5.zip",
+     "repository": "https://github.com/adafruit/Adafruit_SHT4X.git",
+     "score": 67.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 166"
+     ],
+     "deps": [
+      "Adafruit BusIO",
+      "Adafruit Unified Sensor",
+      "Adafruit SH110X",
+      "Adafruit SSD1306"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "SHT4x",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.1.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/SHT4x-0.1.3.zip",
+     "repository": "https://github.com/RobTillaart/SHT4x.git",
+     "score": 65.9,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 1415"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "SHT3x",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Sensirion I2C SHT3x",
+   "path": "native: port Sensirion I2C SHT3x onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Sensirion I2C SHT3x",
+     "author": "Sensirion",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Sensirion/Sensirion_I2C_SHT3x-1.0.1.zip",
+     "repository": "https://github.com/Sensirion/arduino-i2c-sht3x.git",
+     "score": 76.2,
+     "why": [
+      "name",
+      "author +25",
+      "pio rank 870"
+     ],
+     "deps": [
+      "Sensirion Core"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SHT31",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.5.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/SHT31-0.5.3.zip",
+     "repository": "https://github.com/RobTillaart/SHT31.git",
+     "score": 73.9,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 560"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Adafruit SHT31 Library",
+     "author": "Adafruit",
+     "version": "2.2.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_SHT31_Library-2.2.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit_SHT31.git",
+     "score": 57,
+     "why": [
+      "name",
+      "author +20"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "AHT20",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "DFRobot_AHT20",
+   "path": "native: port DFRobot_AHT20 onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "SparkFun Qwiic Humidity AHT20",
+     "author": "SparkFun Electronics",
+     "version": "1.0.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_Qwiic_Humidity_AHT20-1.0.3.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_Qwiic_Humidity_AHT20_Arduino_Library.git",
+     "score": 64.3,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 2067"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "DFRobot_AHT20",
+     "author": "DFRobot",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_AHT20-1.0.0.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_AHT20.git",
+     "score": 60.4,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 1440"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "AHT20",
+     "author": "dvarrel",
+     "version": "1.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/dvarrel/AHT20-1.0.2.zip",
+     "repository": "https://github.com/dvarrel/AHT20.git",
+     "score": 54.8,
+     "why": [
+      "name",
+      "pio rank 831"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    }
+   ],
+   "rejected": [
+    "SparkFun Qwiic Humidity AHT20: unknown",
+    "AHT20: unknown"
+   ]
+  },
+  {
+   "chip": "HTU21D",
+   "bus": "i2c",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit HTU21DF Library",
+   "path": "native from the datasheet, Adafruit HTU21DF Library as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit HTU21DF Library",
+     "author": "Adafruit",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_HTU21DF_Library-1.1.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit_HTU21DF_Library.git",
+     "score": 73.5,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 290"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-2-Clause",
+     "licence_file": "Adafruit_HTU21DF.cpp"
+    },
+    {
+     "name": "SparkFun HTU21D Humidity and Temperature Sensor Breakout",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "1.1.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_HTU21D_Humidity_and_Temperature_Sensor_Breakout-1.1.3.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_HTU21D_Breakout_Arduino_Library.git",
+     "score": 73.3,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 909"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "SparkFun Si7021 Humidity and Temperature Sensor",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "2.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_Si7021_Humidity_and_Temperature_Sensor-2.0.0.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_Si7021_Arduino_Library.git",
+     "score": 58,
+     "why": [
+      "name",
+      "author +18"
+     ],
+     "deps": [],
+     "licence": "GPL (in SparkFun_Si7021_Breakout_Library.cpp)",
+     "licence_file": "src/SparkFun_Si7021_Breakout_Library.cpp"
+    }
+   ],
+   "rejected": [
+    "SparkFun HTU21D Humidity and Temperature Sensor Breakout: unknown",
+    "SparkFun Si7021 Humidity and Temperature Sensor: GPL (in SparkFun_Si7021_Breakout_Library.cpp)"
+   ]
+  },
+  {
+   "chip": "SCD4x",
+   "bus": "i2c",
+   "category": "air",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/Sensirion/embedded-i2c-scd4x.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Sensirion I2C SCD4x",
+     "author": "Sensirion",
+     "version": "1.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Sensirion/Sensirion_I2C_SCD4x-1.1.0.zip",
+     "repository": "https://github.com/Sensirion/arduino-i2c-scd4x.git",
+     "score": 84.0,
+     "why": [
+      "name",
+      "author +25",
+      "pio rank 162"
+     ],
+     "deps": [
+      "Sensirion Core"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SparkFun SCD4x Arduino Library",
+     "author": "SparkFun Electronics",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_SCD4x_Arduino_Library-1.1.2.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_SCD4x_Arduino_Library.git",
+     "score": 74.9,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 527"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "DFRobot_SCD4X",
+     "author": "DFRobot",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_SCD4X-1.0.1.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_SCD4X.git",
+     "score": 58.1,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 1778"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "SGP40",
+   "bus": "i2c",
+   "category": "air",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/Sensirion/embedded-i2c-sgp40.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Sensirion I2C SGP40",
+     "author": "Sensirion",
+     "version": "0.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sensirion/Sensirion_I2C_SGP40-0.1.0.zip",
+     "repository": "https://github.com/sensirion/arduino-i2c-sgp40.git",
+     "score": 76.1,
+     "why": [
+      "name",
+      "author +25",
+      "pio rank 880"
+     ],
+     "deps": [
+      "Sensirion Core"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Adafruit SGP40 Sensor",
+     "author": "Adafruit",
+     "version": "1.1.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_SGP40_Sensor-1.1.4.zip",
+     "repository": "https://github.com/adafruit/Adafruit_SGP40.git",
+     "score": 69.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 815"
+     ],
+     "deps": [
+      "Adafruit BusIO",
+      "Adafruit SHT31 Library"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "Sensirion I2C SGP41",
+     "author": "Sensirion",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sensirion/Sensirion_I2C_SGP41-1.0.0.zip",
+     "repository": "https://github.com/sensirion/arduino-i2c-sgp41.git",
+     "score": 62,
+     "why": [
+      "name",
+      "author +25"
+     ],
+     "deps": [
+      "Sensirion Core"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "CCS811",
+   "bus": "i2c",
+   "category": "air",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "SparkFun CCS811 Arduino Library",
+   "path": "native: port SparkFun CCS811 Arduino Library onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Adafruit CCS811 Library",
+     "author": "Adafruit",
+     "version": "1.1.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_CCS811_Library-1.1.3.zip",
+     "repository": "https://github.com/adafruit/Adafruit_CCS811.git",
+     "score": 71.9,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 341"
+     ],
+     "deps": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library",
+      "Adafruit BusIO"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SparkFun CCS811 Arduino Library",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "2.0.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_CCS811_Arduino_Library-2.0.3.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_CCS811_Arduino_Library.git",
+     "score": 70.8,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 1362"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "DFRobot_CCS811",
+     "author": "DFRobot",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_CCS811-1.0.1.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_CCS811.git",
+     "score": 50.1,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 6053"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "PMS5003",
+   "bus": "uart",
+   "category": "air",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "Blinker_PMSX003ST",
+   "path": "native: port Blinker_PMSX003ST onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Blinker_PMSX003ST",
+     "author": "i3water",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/i3water/Blinker_PMSX003ST-1.0.0.zip",
+     "repository": "https://github.com/i3water/Blinker_PMSX003ST.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Soldered PMS7003 Arduino Library",
+     "author": "Soldered",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/SolderedElectronics/Soldered_PMS7003_Arduino_Library-1.0.0.zip",
+     "repository": "https://github.com/SolderedElectronics/Soldered-PMS7003-Particle-Sensor-Arduino-Library.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "GPL (in PMS7003-SOLDERED.cpp)",
+     "licence_file": "src/PMS7003-SOLDERED.cpp"
+    },
+    {
+     "name": "MCCI-Catena-PMS7003",
+     "author": "Terry Moore",
+     "version": "0.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/mcci-catena/MCCI_Catena_PMS7003-0.1.2.zip",
+     "repository": "https://github.com/mcci-catena/MCCI-Catena-PMS7003.git",
+     "score": 37,
+     "why": [
+      "name"
+     ],
+     "deps": [
+      "MCCI Catena Arduino Platform"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "Soldered PMS7003 Arduino Library: GPL (in PMS7003-SOLDERED.cpp)"
+   ]
+  },
+  {
+   "chip": "MH-Z19",
+   "bus": "uart",
+   "category": "air",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "Mhz19",
+   "path": "native: port Mhz19 onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "MH-Z19",
+     "author": "Jonathan Dempsey",
+     "version": "1.5.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/WifWaf/MH_Z19-1.5.4.zip",
+     "repository": "https://github.com/WifWaf/MH-Z19.git",
+     "score": 63.1,
+     "why": [
+      "name",
+      "pio rank 671"
+     ],
+     "deps": [],
+     "licence": "LGPL (in MHZ19.cpp)",
+     "licence_file": "src/MHZ19.cpp"
+    },
+    {
+     "name": "Mhz19",
+     "author": "Eduard Malokhvii <malokhvii.ee@gmail.com>",
+     "version": "2.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/malokhvii-eduard/Mhz19-2.0.2.zip",
+     "repository": "https://github.com/malokhvii-eduard/arduino-mhz19.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 13673"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "MHZ19_Universal",
+     "author": "Artek97",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/fikrielektro21/MHZ19_Universal-1.0.0.zip",
+     "repository": "https://github.com/fikrielektro21/MHZ19.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "MIT? (README only)",
+     "licence_file": "README.md"
+    }
+   ],
+   "rejected": [
+    "MH-Z19: LGPL (in MHZ19.cpp)",
+    "MHZ19_Universal: MIT? (README only)"
+   ]
+  },
+  {
+   "chip": "DS18B20",
+   "bus": "onewire",
+   "category": "environment",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "DS18B20_int",
+   "path": "wait: Core has no 1-Wire bus yet (phase B)",
+   "candidates": [
+    {
+     "name": "DS18B20_int",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.4.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/DS18B20_int-0.4.1.zip",
+     "repository": "https://github.com/RobTillaart/DS18B20_INT.git",
+     "score": 54.4,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 2715"
+     ],
+     "deps": [
+      "OneWire"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "DS18B20_RT",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.2.7",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/DS18B20_RT-0.2.7.zip",
+     "repository": "https://github.com/RobTillaart/DS18B20.git",
+     "score": 52,
+     "why": [
+      "name",
+      "author +15"
+     ],
+     "deps": [
+      "OneWire"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "esp32-ds18b20",
+     "author": "junkfix",
+     "version": "2.0.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/junkfix/esp32_ds18b20-2.0.3.zip",
+     "repository": "https://github.com/junkfix/esp32-ds18b20.git",
+     "score": 42.1,
+     "why": [
+      "name",
+      "pio rank 3802"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "BH1750",
+   "bus": "i2c",
+   "category": "light",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "BH1750_WE",
+   "path": "native: port BH1750_WE onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "BH1750_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "1.1.10",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/BH1750_WE-1.1.10.zip",
+     "repository": "https://github.com/wollewald/BH1750_WE.git",
+     "score": 69.9,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 362"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "BH1750FVI_RT",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.3.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/BH1750FVI_RT-0.3.4.zip",
+     "repository": "https://github.com/RobTillaart/BH1750FVI_RT.git",
+     "score": 63.4,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 1822"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "hp_BH1750",
+     "author": "Stefan Armborst",
+     "version": "1.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Starmbi/hp_BH1750-1.0.2.zip",
+     "repository": "https://github.com/Starmbi/hp_BH1750.git",
+     "score": 55.4,
+     "why": [
+      "name",
+      "pio rank 843"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "VEML7700",
+   "bus": "i2c",
+   "category": "light",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "SparkFun VEML7700 Arduino Library",
+   "path": "native: port SparkFun VEML7700 Arduino Library onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Adafruit VEML7700 Library",
+     "author": "Adafruit",
+     "version": "2.1.6",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_VEML7700_Library-2.1.6.zip",
+     "repository": "https://github.com/adafruit/Adafruit_VEML7700.git",
+     "score": 73.2,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 234"
+     ],
+     "deps": [
+      "Adafruit BusIO",
+      "Adafruit SSD1306"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "SparkFun VEML7700 Arduino Library",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "2.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_VEML7700_Arduino_Library-2.0.1.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_VEML7700_Arduino_Library.git",
+     "score": 62.3,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 1910"
+     ],
+     "deps": [
+      "SparkFun Toolkit"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "DFRobot_VEML7700",
+     "author": "DFRobot",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_VEML7700-1.0.0.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_VEML7700.git",
+     "score": 56.2,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 2079"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "TSL2591",
+   "bus": "i2c",
+   "category": "light",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit TSL2591 Library",
+   "path": "native from the datasheet, Adafruit TSL2591 Library as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit TSL2591 Library",
+     "author": "Adafruit",
+     "version": "1.4.5",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_TSL2591_Library-1.4.5.zip",
+     "repository": "https://github.com/adafruit/Adafruit_TSL2591_Library.git",
+     "score": 74.9,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 268"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "Adafruit_TSL2591.cpp"
+    },
+    {
+     "name": "BlueDot BME280 TSL2591",
+     "author": "BlueDot",
+     "version": "1.0.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/BlueDot-Arduino/BlueDot_BME280_TSL2591-1.0.4.zip",
+     "repository": "https://github.com/BlueDot-Arduino/BlueDot_BME280_TSL2591.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 8353"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "TSL2591MI",
+     "author": "Gregor Christandl <christandlg@yahoo.com>",
+     "version": "0.10.0",
+     "url": "https://downloads.arduino.cc/libraries/bitbucket.org/christandlg/TSL2591MI-0.10.0.zip",
+     "repository": "https://bitbucket.org/christandlg/tsl2591mi.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 3790"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    }
+   ],
+   "rejected": [
+    "BlueDot BME280 TSL2591: unknown",
+    "TSL2591MI: unknown"
+   ]
+  },
+  {
+   "chip": "TCS34725",
+   "bus": "i2c",
+   "category": "light",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit TCS34725",
+   "path": "native from the datasheet, Adafruit TCS34725 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit TCS34725",
+     "author": "Adafruit",
+     "version": "1.4.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_TCS34725-1.4.4.zip",
+     "repository": "https://github.com/adafruit/Adafruit_TCS34725.git",
+     "score": 82.2,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 246"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "DFRobot_TCS34725",
+     "author": "DFRobot",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_TCS34725-1.0.0.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_TCS34725.git",
+     "score": 50.0,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 3375"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "TCS34725AutoGain",
+     "author": "Kevin Stadler",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/kevinstadler/TCS34725AutoGain-1.0.0.zip",
+     "repository": "https://github.com/kevinstadler/TCS34725AutoGain.git",
+     "score": 40.2,
+     "why": [
+      "name",
+      "pio rank 13452"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "VL53L0X",
+   "bus": "i2c",
+   "category": "distance",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit_VL53L0X",
+   "path": "native from the datasheet, Adafruit_VL53L0X as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit_VL53L0X",
+     "author": "Adafruit",
+     "version": "1.2.5",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_VL53L0X-1.2.5.zip",
+     "repository": "https://github.com/adafruit/Adafruit_VL53L0X.git",
+     "score": 81.7,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 123"
+     ],
+     "deps": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "src/vl53l0x_def.h"
+    },
+    {
+     "name": "Grove Ranging sensor - VL53L0X",
+     "author": "Seeed Studio",
+     "version": "1.1.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Seeed-Studio/Grove_Ranging_sensor___VL53L0X-1.1.1.zip",
+     "repository": "https://github.com/Seeed-Studio/Grove-Ranging-sensor-VL53L0X.git",
+     "score": 60.6,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 1438"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "License.txt"
+    },
+    {
+     "name": "VL53L0X",
+     "author": "Pololu",
+     "version": "1.3.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/pololu/VL53L0X-1.3.1.zip",
+     "repository": "https://github.com/pololu/vl53l0x-arduino.git",
+     "score": 58.0,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 12623"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "VL53L1X",
+   "bus": "i2c",
+   "category": "distance",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "SparkFun VL53L1X 4m Laser Distance Sensor",
+   "path": "native: port SparkFun VL53L1X 4m Laser Distance Sensor onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "SparkFun VL53L1X 4m Laser Distance Sensor",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "1.2.12",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_VL53L1X_4m_Laser_Distance_Sensor-1.2.12.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_VL53L1X_Arduino_Library.git",
+     "score": 75.6,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 850"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "Adafruit VL53L1X",
+     "author": "Adafruit",
+     "version": "3.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_VL53L1X-3.1.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit_VL53L1X.git",
+     "score": 74.2,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 521"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "VL53L1X",
+     "author": "Pololu",
+     "version": "1.3.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/pololu/VL53L1X-1.3.1.zip",
+     "repository": "https://github.com/pololu/vl53l1x-arduino.git",
+     "score": 58.0,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 12550"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "LIS3DH",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "in verino-drivers (lis3dh)",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/STMicroelectronics/lis3dh-pid.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "Adafruit LIS3DH",
+     "author": "Adafruit <info@adafruit.com>",
+     "version": "1.3.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_LIS3DH-1.3.0.zip",
+     "repository": "https://github.com/adafruit/Adafruit_LIS3DH.git",
+     "score": 76.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 188"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "SparkFun LIS3DH Arduino Library",
+     "author": "SparkFun Electronics",
+     "version": "1.0.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_LIS3DH_Arduino_Library-1.0.3.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_LIS3DH_Arduino_Library.git",
+     "score": 71.5,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 1061"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "Grove-3-Axis-Digital-Accelerometer-2g-to-16g-LIS3DHTR",
+     "author": "Seeed Studio",
+     "version": "1.2.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Seeed-Studio/Grove_3_Axis_Digital_Accelerometer_2g_to_16g_LIS3DHTR-1.2.4.zip",
+     "repository": "https://github.com/Seeed-Studio/Seeed_Arduino_LIS3DHTR.git",
+     "score": 50,
+     "why": [
+      "name",
+      "author +10"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "LSM6DSO",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/STMicroelectronics/lsm6dso-pid.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "STM32duino LSM6DSO",
+     "author": "SRA",
+     "version": "2.3.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/stm32duino/STM32duino_LSM6DSO-2.3.0.zip",
+     "repository": "https://github.com/stm32duino/LSM6DSO.git",
+     "score": 55.9,
+     "why": [
+      "name",
+      "pio rank 774"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "src/lsm6dso_reg.c"
+    },
+    {
+     "name": "LSM6",
+     "author": "Pololu",
+     "version": "2.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/pololu/LSM6-2.0.1.zip",
+     "repository": "https://github.com/pololu/lsm6-arduino.git",
+     "score": 40.0,
+     "why": [
+      "description",
+      "author +18",
+      "pio rank 1058"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    },
+    {
+     "name": "STM32duino LSM6DSOX",
+     "author": "SRA",
+     "version": "2.4.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/stm32duino/STM32duino_LSM6DSOX-2.4.0.zip",
+     "repository": "https://github.com/stm32duino/LSM6DSOX.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "src/lsm6dsox_reg.h"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "LIS2DW12",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": {
+    "url": "https://github.com/STMicroelectronics/lis2dw12-pid.git",
+    "licence": "BSD-3-Clause",
+    "file": "LICENSE"
+   },
+   "source": "vendor",
+   "path": "vendor: copy the C driver unchanged, write the vr::I2cDevice/SpiDevice wrapper",
+   "candidates": [
+    {
+     "name": "STM32duino LIS2DW12",
+     "author": "SRA",
+     "version": "2.1.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/stm32duino/STM32duino_LIS2DW12-2.1.1.zip",
+     "repository": "https://github.com/stm32duino/LIS2DW12.git",
+     "score": 51.6,
+     "why": [
+      "name",
+      "pio rank 1319"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "src/lis2dw12_reg.h"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "MPU6050",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit MPU6050",
+   "path": "native from the datasheet, Adafruit MPU6050 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit MPU6050",
+     "author": "Adafruit",
+     "version": "2.2.9",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_MPU6050-2.2.9.zip",
+     "repository": "https://github.com/adafruit/Adafruit_MPU6050.git",
+     "score": 75.4,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 76"
+     ],
+     "deps": [
+      "Adafruit BusIO",
+      "Adafruit Unified Sensor",
+      "Adafruit GFX Library",
+      "Adafruit SSD1306"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "MPU6050_tockn",
+     "author": "tockn",
+     "version": "1.5.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Tockn/MPU6050_tockn-1.5.2.zip",
+     "repository": "https://github.com/Tockn/MPU6050_tockn.git",
+     "score": 60.9,
+     "why": [
+      "name",
+      "pio rank 597"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "MPU6050_light",
+     "author": "rfetick",
+     "version": "1.2.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/rfetick/MPU6050_light-1.2.1.zip",
+     "repository": "https://github.com/rfetick/MPU6050_light.git",
+     "score": 57.8,
+     "why": [
+      "name",
+      "pio rank 353"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "MPU6050_tockn: unknown"
+   ]
+  },
+  {
+   "chip": "ADXL345",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit ADXL345",
+   "path": "native from the datasheet, Adafruit ADXL345 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit ADXL345",
+     "author": "Adafruit",
+     "version": "1.3.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_ADXL345-1.3.4.zip",
+     "repository": "https://github.com/adafruit/Adafruit_ADXL345.git",
+     "score": 78.0,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 263"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "SparkFun ADXL345 Arduino Library",
+     "author": "SparkFun Electronics",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_ADXL345_Arduino_Library-1.0.0.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_ADXL345_Arduino_Library.git",
+     "score": 68.4,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 1595"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "ADXL345_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "3.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/ADXL345_WE-3.1.0.zip",
+     "repository": "https://github.com/wollewald/ADXL345_WE.git",
+     "score": 61.8,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 1901"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "SparkFun ADXL345 Arduino Library: unknown"
+   ]
+  },
+  {
+   "chip": "QMC5883L",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "DFRobot_QMC5883",
+   "path": "native: port DFRobot_QMC5883 onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "DFRobot_QMC5883",
+     "author": "DFRobot",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/DFRobot/DFRobot_QMC5883-1.0.0.zip",
+     "repository": "https://github.com/DFRobot/DFRobot_QMC5883.git",
+     "score": 62.6,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 1111"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "QMC5883LCompass",
+     "author": "MPrograms",
+     "version": "1.2.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/mprograms/QMC5883LCompass-1.2.3.zip",
+     "repository": "https://github.com/mprograms/QMC5883LCompass.git",
+     "score": 61.5,
+     "why": [
+      "name",
+      "pio rank 272"
+     ],
+     "deps": [],
+     "licence": "GPL (in QMC5883LCompass.cpp)",
+     "licence_file": "src/QMC5883LCompass.cpp"
+    },
+    {
+     "name": "Adafruit HMC5883 Unified",
+     "author": "Adafruit",
+     "version": "1.2.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_HMC5883_Unified-1.2.4.zip",
+     "repository": "https://github.com/adafruit/Adafruit_HMC5883_Unified.git",
+     "score": 57,
+     "why": [
+      "name",
+      "author +20"
+     ],
+     "deps": [
+      "Adafruit Unified Sensor"
+     ],
+     "licence": "BSD-2-Clause",
+     "licence_file": "Adafruit_HMC5883_U.cpp"
+    }
+   ],
+   "rejected": [
+    "QMC5883LCompass: GPL (in QMC5883LCompass.cpp)"
+   ]
+  },
+  {
+   "chip": "AS5600",
+   "bus": "i2c",
+   "category": "motion",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit AS5600 Library",
+   "path": "native from the datasheet, Adafruit AS5600 Library as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit AS5600 Library",
+     "author": "Adafruit",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_AS5600_Library-1.0.0.zip",
+     "repository": "https://github.com/adafruit/Adafruit_AS5600.git",
+     "score": 70.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 1004"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "MIT",
+     "licence_file": "Adafruit_AS5600.h"
+    },
+    {
+     "name": "AS5600",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.6.7",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/AS5600-0.6.7.zip",
+     "repository": "https://github.com/RobTillaart/AS5600.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 7983"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "AS5600_PsW",
+     "author": "Neo,ps777W@gmail.com",
+     "version": "1.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/ys1374/AS5600_PsW-1.1.0.zip",
+     "repository": "https://github.com/ys1374/AS5600_PsW.git",
+     "score": 40.0,
+     "why": [
+      "name",
+      "pio rank 15725"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "INA219",
+   "bus": "i2c",
+   "category": "power",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "INA219_WE",
+   "path": "native: port INA219_WE onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Adafruit INA219",
+     "author": "Adafruit",
+     "version": "1.2.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_INA219-1.2.3.zip",
+     "repository": "https://github.com/adafruit/Adafruit_INA219.git",
+     "score": 77.5,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 65"
+     ],
+     "deps": [
+      "Adafruit NeoPixel",
+      "Adafruit GFX Library",
+      "Adafruit SSD1306",
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "INA219_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "1.4.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/INA219_WE-1.4.1.zip",
+     "repository": "https://github.com/wollewald/INA219_WE.git",
+     "score": 70.7,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 578"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "INA219",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.4.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/INA219-0.4.2.zip",
+     "repository": "https://github.com/RobTillaart/INA219.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 12683"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "INA226",
+   "bus": "i2c",
+   "category": "power",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "INA226_WE",
+   "path": "native: port INA226_WE onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "INA226_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "1.3.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/INA226_WE-1.3.0.zip",
+     "repository": "https://github.com/wollewald/INA226_WE.git",
+     "score": 72.0,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 363"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "INA226",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.6.6",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/INA226-0.6.6.zip",
+     "repository": "https://github.com/RobTillaart/INA226.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 9059"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "INA226_USI",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.6.6",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/INA226_USI-0.6.6.zip",
+     "repository": "https://github.com/RobTillaart/INA226_USI.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 17332"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "ADS1115",
+   "bus": "i2c",
+   "category": "analog",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "ADS1115_WE",
+   "path": "native: port ADS1115_WE onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "ADS1115_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "1.5.8",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/ADS1115_WE-1.5.8.zip",
+     "repository": "https://github.com/wollewald/ADS1115_WE.git",
+     "score": 75.0,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 808"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SparkFun ADS1015 Arduino Library",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "2.3.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_ADS1015_Arduino_Library-2.3.2.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_ADS1015_Arduino_Library.git",
+     "score": 61.5,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 2494"
+     ],
+     "deps": [],
+     "licence": "GPL (in SparkFun_ADS1015_Arduino_Library.cpp)",
+     "licence_file": "src/SparkFun_ADS1015_Arduino_Library.cpp"
+    },
+    {
+     "name": "ADS1X15",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.6.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/ADS1X15-0.6.2.zip",
+     "repository": "https://github.com/RobTillaart/ADS1X15.git",
+     "score": 61.1,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 2086"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "SparkFun ADS1015 Arduino Library: GPL (in SparkFun_ADS1015_Arduino_Library.cpp)"
+   ]
+  },
+  {
+   "chip": "MCP4725",
+   "bus": "i2c",
+   "category": "analog",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit MCP4725",
+   "path": "native from the datasheet, Adafruit MCP4725 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit MCP4725",
+     "author": "Adafruit",
+     "version": "2.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_MCP4725-2.0.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit_MCP4725.git",
+     "score": 79.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 327"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "MCP4725",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.4.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/MCP4725-0.4.3.zip",
+     "repository": "https://github.com/RobTillaart/MCP4725.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 12651"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SparkFun MCP4725 Arduino Library",
+     "author": "SparkFun Electronics <techsupport@sparkfun.com>",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_MCP4725_Arduino_Library-1.0.0.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_MCP4725_Arduino_Library.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 17195"
+     ],
+     "deps": [
+      "SparkFun Toolkit"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "MCP3008",
+   "bus": "spi",
+   "category": "analog",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit MCP3008",
+   "path": "native from the datasheet, Adafruit MCP3008 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit MCP3008",
+     "author": "Adafruit",
+     "version": "1.3.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_MCP3008-1.3.3.zip",
+     "repository": "https://github.com/adafruit/Adafruit_MCP3008.git",
+     "score": 70.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 1188"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "MCP_ADC",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.5.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/MCP_ADC-0.5.3.zip",
+     "repository": "https://github.com/RobTillaart/MCP_ADC.git",
+     "score": 36.6,
+     "why": [
+      "description",
+      "author +15",
+      "pio rank 1127"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "MCP3208",
+     "author": "Rodolfo Prieto Maldonado",
+     "version": "1.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RodolfoPrieto/MCP3208-1.0.0.zip",
+     "repository": "https://github.com/RodolfoPrieto/MCP3208.git",
+     "score": 15.8,
+     "why": [
+      "description",
+      "pio rank 1830"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "MAX31855",
+   "bus": "spi",
+   "category": "analog",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit MAX31855 library",
+   "path": "native from the datasheet, Adafruit MAX31855 library as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit MAX31855 library",
+     "author": "Adafruit",
+     "version": "1.4.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_MAX31855_library-1.4.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit-MAX31855-library.git",
+     "score": 76.6,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 349"
+     ],
+     "deps": [
+      "Adafruit BusIO",
+      "LiquidCrystal"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "SparkFun MAX31855K Thermocouple Digitizer",
+     "author": "SparkFun Electronics",
+     "version": "1.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/sparkfun/SparkFun_MAX31855K_Thermocouple_Digitizer-1.0.1.zip",
+     "repository": "https://github.com/sparkfun/SparkFun_MAX31855K_Thermocouple_Breakout_Arduino_Library.git",
+     "score": 58.2,
+     "why": [
+      "name",
+      "author +18",
+      "pio rank 7134"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.md"
+    },
+    {
+     "name": "MAX31855_RT",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.6.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/MAX31855_RT-0.6.2.zip",
+     "repository": "https://github.com/RobTillaart/MAX31855_RT.git",
+     "score": 55,
+     "why": [
+      "name",
+      "author +15"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "MAX6675",
+   "bus": "spi",
+   "category": "analog",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "MAX6675 library",
+   "path": "native: port MAX6675 library onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "MAX6675 library",
+     "author": "Adafruit",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/MAX6675_library-1.1.2.zip",
+     "repository": "https://github.com/adafruit/MAX6675-library.git",
+     "score": 82.3,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 292"
+     ],
+     "deps": [
+      "LiquidCrystal"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "MAX6675",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.3.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/MAX6675-0.3.4.zip",
+     "repository": "https://github.com/RobTillaart/MAX6675.git",
+     "score": 55.0,
+     "why": [
+      "name",
+      "author +15",
+      "pio rank 12829"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "MAX6675_Thermocouple",
+     "author": "Yurii Salimov <yuriy.alex.salimov@gmail.com>",
+     "version": "2.0.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/YuriiSalimov/MAX6675_Thermocouple-2.0.2.zip",
+     "repository": "https://github.com/YuriiSalimov/MAX6675_Thermocouple.git",
+     "score": 51.4,
+     "why": [
+      "name",
+      "pio rank 1365"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "MCP23017",
+   "bus": "i2c",
+   "category": "io",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "MCP23017_WE",
+   "path": "native: port MCP23017_WE onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "MCP23017_WE",
+     "author": "Wolfgang Ewald <wolfgang.ewald@wolles-elektronikkiste.de>",
+     "version": "2.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/wollewald/MCP23017_WE-2.0.0.zip",
+     "repository": "https://github.com/wollewald/MCP23017_WE.git",
+     "score": 68.0,
+     "why": [
+      "name",
+      "author +12",
+      "pio rank 945"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Adafruit MCP23017 Arduino Library",
+     "author": "Adafruit",
+     "version": "2.3.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_MCP23017_Arduino_Library-2.3.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit-MCP23017-Arduino-Library.git",
+     "score": 67.0,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 5183"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "MCP23017_RT",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.9.3",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/MCP23017_RT-0.9.3.zip",
+     "repository": "https://github.com/RobTillaart/MCP23017_RT.git",
+     "score": 55,
+     "why": [
+      "name",
+      "author +15"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "PCF8574",
+   "bus": "i2c",
+   "category": "io",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "PCF8574 library",
+   "path": "native: port PCF8574 library onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "Adafruit PCF8574",
+     "author": "Adafruit",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_PCF8574-1.1.2.zip",
+     "repository": "https://github.com/adafruit/Adafruit_PCF8574.git",
+     "score": 73.4,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 616"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "PCF8574 library",
+     "author": "Renzo Mischianti <renzo.mischianti@gmail.com>",
+     "version": "2.4.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/xreef/PCF8574_library-2.4.0.zip",
+     "repository": "https://github.com/xreef/PCF8574_library.git",
+     "score": 68.1,
+     "why": [
+      "name",
+      "pio rank 280"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "LiquidCrystal_PCF8574",
+     "author": "Matthias Hertel",
+     "version": "2.3.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/mathertel/LiquidCrystal_PCF8574-2.3.0.zip",
+     "repository": "https://github.com/mathertel/LiquidCrystal_PCF8574.git",
+     "score": 64.2,
+     "why": [
+      "name",
+      "pio rank 473"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "PCA9685",
+   "bus": "i2c",
+   "category": "io",
+   "status": "to port",
+   "confidence": "high",
+   "vendor": null,
+   "source": "PCA9685_RT",
+   "path": "native: port PCA9685_RT onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "PCA9685_RT",
+     "author": "Rob Tillaart <rob.tillaart@gmail.com>",
+     "version": "0.7.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/RobTillaart/PCA9685_RT-0.7.4.zip",
+     "repository": "https://github.com/RobTillaart/PCA9685_RT.git",
+     "score": 55,
+     "why": [
+      "name",
+      "author +15"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Seeed-PCA9685",
+     "author": "Seeed Studio",
+     "version": "0.0.1",
+     "url": "https://downloads.arduino.cc/libraries/github.com/Seeed-Studio/Seeed_PCA9685-0.0.1.zip",
+     "repository": "https://github.com/Seeed-Studio/Seeed_PCA9685.git",
+     "score": 50.1,
+     "why": [
+      "name",
+      "author +10",
+      "pio rank 5753"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "License.txt"
+    },
+    {
+     "name": "PCA9685 16-Channel PWM Driver Module Library",
+     "author": "NachtRaveVL <nachtravevl@gmail.com>, Vitska, Kasper Sk\u00e5rh\u00f8j <kasperskaarhoj@gmail.com>",
+     "version": "1.2.15",
+     "url": "https://downloads.arduino.cc/libraries/github.com/NachtRaveVL/PCA9685_16_Channel_PWM_Driver_Module_Library-1.2.15.zip",
+     "repository": "https://github.com/NachtRaveVL/PCA9685-Arduino.git",
+     "score": 42.2,
+     "why": [
+      "name",
+      "pio rank 2677"
+     ],
+     "deps": [],
+     "licence": "GPL (in PCA9685.h)",
+     "licence_file": "src/PCA9685.h"
+    }
+   ],
+   "rejected": [
+    "PCA9685 16-Channel PWM Driver Module Library: GPL (in PCA9685.h)"
+   ]
+  },
+  {
+   "chip": "DS3231",
+   "bus": "i2c",
+   "category": "time",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "DS3231-RTC",
+   "path": "native: port DS3231-RTC onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "RTClib",
+     "author": "Adafruit",
+     "version": "2.1.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/RTClib-2.1.4.zip",
+     "repository": "https://github.com/adafruit/RTClib.git",
+     "score": 54.8,
+     "why": [
+      "description",
+      "author +20",
+      "pio rank 34"
+     ],
+     "deps": [
+      "Adafruit BusIO"
+     ],
+     "licence": "MIT",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "DS3231-RTC",
+     "author": "Frank H\u00e4fele <mail@frankhaefele.de>",
+     "version": "2.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/hasenradball/DS3231_RTC-2.0.0.zip",
+     "repository": "https://github.com/hasenradball/DS3231-RTC.git",
+     "score": 48.9,
+     "why": [
+      "name",
+      "pio rank 1786"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "Sodaq_DS3231",
+     "author": "keestux,SODAQ",
+     "version": "1.2.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/SodaqMoja/Sodaq_DS3231-1.2.2.zip",
+     "repository": "https://github.com/SodaqMoja/Sodaq_DS3231.git",
+     "score": 44.9,
+     "why": [
+      "name",
+      "pio rank 2459"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "src/Sodaq_DS3231.h"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "SSD1306",
+   "bus": "i2c",
+   "category": "display",
+   "status": "in verino-drivers (ssd1306)",
+   "confidence": "high",
+   "vendor": null,
+   "source": "Adafruit SSD1306",
+   "path": "native from the datasheet, Adafruit SSD1306 as reference (compat path needs the phase-B layer)",
+   "candidates": [
+    {
+     "name": "Adafruit SSD1306",
+     "author": "Adafruit",
+     "version": "2.5.17",
+     "url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_SSD1306-2.5.17.zip",
+     "repository": "https://github.com/adafruit/Adafruit_SSD1306.git",
+     "score": 86.9,
+     "why": [
+      "name",
+      "author +20",
+      "pio rank 12"
+     ],
+     "deps": [
+      "Adafruit GFX Library"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    },
+    {
+     "name": "ESP8266 and ESP32 OLED driver for SSD1306 displays",
+     "author": "ThingPulse, Fabrice Weinberg",
+     "version": "4.6.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/ThingPulse/ESP8266_and_ESP32_OLED_driver_for_SSD1306_displays-4.6.2.zip",
+     "repository": "https://github.com/ThingPulse/esp8266-oled-ssd1306.git",
+     "score": 69.1,
+     "why": [
+      "name",
+      "pio rank 133"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "license"
+    },
+    {
+     "name": "Adafruit SSD1306 Wemos Mini OLED",
+     "author": "Adafruit + mcauser",
+     "version": "1.1.2",
+     "url": "https://downloads.arduino.cc/libraries/github.com/stblassitude/Adafruit_SSD1306_Wemos_Mini_OLED-1.1.2.zip",
+     "repository": "https://github.com/stblassitude/Adafruit_SSD1306_Wemos_OLED.git",
+     "score": 51.2,
+     "why": [
+      "name",
+      "pio rank 1422"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "license.txt"
+    }
+   ],
+   "rejected": []
+  },
+  {
+   "chip": "SH1106",
+   "bus": "i2c",
+   "category": "display",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "PololuOLED",
+   "path": "native: port PololuOLED onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "OLED SSD1306 - SH1106",
+     "author": "Fabio Durigon - Stefan Frings",
+     "version": "1.0.7",
+     "url": "https://downloads.arduino.cc/libraries/github.com/durydevelop/OLED_SSD1306___SH1106-1.0.7.zip",
+     "repository": "https://github.com/durydevelop/arduino-lib-oled.git",
+     "score": 43.2,
+     "why": [
+      "name",
+      "pio rank 2687"
+     ],
+     "deps": [],
+     "licence": "unknown",
+     "licence_file": ""
+    },
+    {
+     "name": "PololuOLED",
+     "author": "Pololu",
+     "version": "2.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/pololu/PololuOLED-2.0.0.zip",
+     "repository": "https://github.com/pololu/pololu-oled-arduino.git",
+     "score": 41.2,
+     "why": [
+      "description",
+      "author +18",
+      "pio rank 721"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE.txt"
+    },
+    {
+     "name": "SH1106",
+     "author": "Laura Kirsch",
+     "version": "2.0.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/jakiki6/SH1106-2.0.0.zip",
+     "repository": "https://github.com/jakiki6/SH1106.git",
+     "score": 39.8,
+     "why": [
+      "name",
+      "pio rank 6887"
+     ],
+     "deps": [
+      "GFX Library for Arduino"
+     ],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "OLED SSD1306 - SH1106: unknown"
+   ]
+  },
+  {
+   "chip": "W25Q",
+   "bus": "spi",
+   "category": "storage",
+   "status": "to port",
+   "confidence": "review",
+   "vendor": null,
+   "source": "W25QxxFlash",
+   "path": "native: port W25QxxFlash onto the Verino API (keep its notice)",
+   "candidates": [
+    {
+     "name": "W25QxxFlash",
+     "author": "mumanchu",
+     "version": "1.0.4",
+     "url": "https://downloads.arduino.cc/libraries/github.com/mumanchu/W25QxxFlash-1.0.4.zip",
+     "repository": "https://github.com/mumanchu/W25QxxFlash.git",
+     "score": 40,
+     "why": [
+      "name"
+     ],
+     "deps": [],
+     "licence": "BSD-3-Clause",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SPI-FlashMem",
+     "author": "Hamza Ozkan",
+     "version": "1.3.6",
+     "url": "https://downloads.arduino.cc/libraries/github.com/hmz06967/SPI_FlashMem-1.3.6.zip",
+     "repository": "https://github.com/hmz06967/SPI-FlashMem.git",
+     "score": 8,
+     "why": [
+      "description"
+     ],
+     "deps": [],
+     "licence": "LGPL",
+     "licence_file": "LICENSE"
+    },
+    {
+     "name": "SimpleFlashAudio",
+     "author": "OrkaLxrd",
+     "version": "0.1.0",
+     "url": "https://downloads.arduino.cc/libraries/github.com/OrkaLxrd/SimpleFlashAudio-0.1.0.zip",
+     "repository": "https://github.com/OrkaLxrd/SimpleFlashAudio.git",
+     "score": 8.0,
+     "why": [
+      "description",
+      "pio rank 17162"
+     ],
+     "deps": [],
+     "licence": "MIT",
+     "licence_file": "LICENSE"
+    }
+   ],
+   "rejected": [
+    "SPI-FlashMem: LGPL"
+   ]
+  }
+ ]
+}
