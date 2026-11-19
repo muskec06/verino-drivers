@@ -1,0 +1,9 @@
+verino-drivers
+Copyright 2026 The Verino contributors
+
+drivers/lis3dh/src/st/ is an unchanged copy of STMicroelectronics lis3dh-pid
+(https://github.com/STMicroelectronics/lis3dh-pid), Copyright (c) 2019 STMicroelectronics,
+licensed under the BSD 3-Clause License (drivers/lis3dh/src/st/LICENSE).
+
+drivers/ssd1306/src/font5x8.h was generated from the built-in bitmap font of the Python Imaging
+Library (Pillow), licensed under the MIT-CMU (HPND) licence.

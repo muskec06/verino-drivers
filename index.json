@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "drivers": [
+    {
+      "name": "bme280",
+      "package": "verino-bme280",
+      "version": "0.1.0",
+      "description": "Bosch BME280 temperature, humidity and pressure sensor (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "temperature",
+        "humidity",
+        "pressure",
+        "bme280",
+        "bosch"
+      ],
+      "path": "drivers/bme280",
+      "chips": [
+        "BME280"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x76",
+        "0x77"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168775,
+          "ram": 13004
+        },
+        "blackpill_f411ce": {
+          "flash": 12440,
+          "ram": 916
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "lis3dh",
+      "package": "verino-lis3dh",
+      "version": "0.1.0",
+      "description": "ST LIS3DH 3-axis accelerometer (I2C); wraps ST's platform-independent C driver",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "accelerometer",
+        "imu",
+        "lis3dh",
+        "st"
+      ],
+      "path": "drivers/lis3dh",
+      "chips": [
+        "LIS3DH"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x18",
+        "0x19"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168695,
+          "ram": 12988
+        },
+        "blackpill_f411ce": {
+          "flash": 12344,
+          "ram": 904
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "ssd1306",
+      "package": "verino-ssd1306",
+      "version": "0.1.0",
+      "description": "SSD1306 128x64 monochrome OLED, text with a 5x8 font (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "display",
+        "oled",
+        "ssd1306"
+      ],
+      "path": "drivers/ssd1306",
+      "chips": [
+        "SSD1306"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x3C",
+        "0x3D"
+      ],
+      "io_voltage": "3.3",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168215,
+          "ram": 13996
+        },
+        "blackpill_f411ce": {
+          "flash": 9656,
+          "ram": 1908
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    }
+  ]
+}

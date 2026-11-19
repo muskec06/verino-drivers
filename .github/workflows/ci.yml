@@ -1,0 +1,38 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: muskec06/verino, path: .verino}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python .verino/tools/drivers.py check .
+      - run: for m in tests/models/ssd1306.py tests/models/lis3dh.py; do python $m --check; done
+
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: muskec06/verino, path: .verino}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install platformio
+      - run: cd tests/native && VERINO_DIR=$GITHUB_WORKSPACE/.verino pio test -e native
+
+  hw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: muskec06/verino, path: .verino}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.platformio, key: pio-${{ runner.os }}-${{ hashFiles('tests/hw/platformio.ini') }}}
+      - run: pip install platformio
+      - run: VERINO_DIR=$GITHUB_WORKSPACE/.verino tests/hw/run.sh

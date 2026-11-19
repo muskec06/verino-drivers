@@ -1,0 +1,6 @@
+The Verino wrapper (src/lis3dh.h, src/lis3dh.cpp, examples/) is licensed under the
+Apache License 2.0 (see the LICENSE file at the root of this repository).
+
+src/st/ is an unchanged copy of STMicroelectronics lis3dh-pid
+(https://github.com/STMicroelectronics/lis3dh-pid, see src/st/UPSTREAM_COMMIT) and keeps its
+own BSD 3-Clause licence: src/st/LICENSE.

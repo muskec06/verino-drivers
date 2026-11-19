@@ -1,0 +1,8 @@
+.pio/
+__pycache__/
+*.py[cod]
+tests/hw/sdkconfig.*
+!tests/hw/sdkconfig.defaults
+.vscode/
+.DS_Store
+.verino/

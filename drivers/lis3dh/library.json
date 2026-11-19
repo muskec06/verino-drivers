@@ -1,0 +1,55 @@
+{
+  "name": "verino-lis3dh",
+  "version": "0.1.0",
+  "description": "ST LIS3DH 3-axis accelerometer (I2C); wraps ST's platform-independent C driver",
+  "keywords": [
+    "sensor",
+    "accelerometer",
+    "imu",
+    "lis3dh",
+    "st"
+  ],
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x18",
+      "0x19"
+    ],
+    "io_voltage": "3.3",
+    "chips": [
+      "LIS3DH"
+    ],
+    "source": "vendor: STMicroelectronics lis3dh-pid (src/st, unchanged)",
+    "test": "native: tests/native/test/test_lis3dh against tests/models/lis3dh.py",
+    "vendored": [
+      "src/st"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168695,
+        "ram": 12988
+      },
+      "blackpill_f411ce": {
+        "flash": 12344,
+        "ram": 904
+      }
+    }
+  }
+}
