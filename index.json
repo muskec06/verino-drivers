@@ -27,11 +27,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172495,
-          "ram": 13964
+          "flash": 151259,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 11768,
+          "flash": 11848,
           "ram": 884
         }
       },
@@ -65,11 +65,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172755,
-          "ram": 13956
+          "flash": 151519,
+          "ram": 14112
         },
         "blackpill_f411ce": {
-          "flash": 11808,
+          "flash": 11888,
           "ram": 880
         }
       },
@@ -104,11 +104,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172303,
-          "ram": 13964
+          "flash": 151067,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 11496,
+          "flash": 11576,
           "ram": 884
         }
       },
@@ -145,11 +145,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 173211,
-          "ram": 13996
+          "flash": 151975,
+          "ram": 14152
         },
         "blackpill_f411ce": {
-          "flash": 12452,
+          "flash": 12532,
           "ram": 916
         }
       },
@@ -183,11 +183,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172799,
-          "ram": 13964
+          "flash": 151563,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 11116,
+          "flash": 11364,
           "ram": 884
         }
       },
@@ -237,11 +237,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172443,
-          "ram": 13964
+          "flash": 151207,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 11648,
+          "flash": 11896,
           "ram": 884
         }
       },
@@ -291,11 +291,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172463,
-          "ram": 13964
+          "flash": 151227,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 11676,
+          "flash": 11924,
           "ram": 884
         }
       },
@@ -331,11 +331,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 173131,
-          "ram": 13980
+          "flash": 151895,
+          "ram": 14136
         },
         "blackpill_f411ce": {
-          "flash": 12412,
+          "flash": 12660,
           "ram": 904
         }
       },
@@ -371,11 +371,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 173071,
-          "ram": 13980
+          "flash": 151835,
+          "ram": 14136
         },
         "blackpill_f411ce": {
-          "flash": 12356,
+          "flash": 12604,
           "ram": 904
         }
       },
@@ -412,11 +412,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 173451,
-          "ram": 13980
+          "flash": 152215,
+          "ram": 14136
         },
         "blackpill_f411ce": {
-          "flash": 12720,
+          "flash": 12972,
           "ram": 904
         }
       },
@@ -447,11 +447,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 178039,
-          "ram": 14444
+          "flash": 156807,
+          "ram": 14604
         },
         "blackpill_f411ce": {
-          "flash": 11196,
+          "flash": 11448,
           "ram": 1128
         }
       },
@@ -482,11 +482,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 177951,
-          "ram": 14444
+          "flash": 156719,
+          "ram": 14604
         },
         "blackpill_f411ce": {
-          "flash": 11128,
+          "flash": 11376,
           "ram": 1128
         }
       },
@@ -527,11 +527,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172535,
-          "ram": 13964
+          "flash": 151299,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 10908,
+          "flash": 11160,
           "ram": 888
         }
       },
@@ -561,11 +561,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 177863,
-          "ram": 14444
+          "flash": 156631,
+          "ram": 14604
         },
         "blackpill_f411ce": {
-          "flash": 11100,
+          "flash": 11352,
           "ram": 1132
         }
       },
@@ -605,11 +605,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172091,
-          "ram": 13964
+          "flash": 150855,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 10508,
+          "flash": 10756,
           "ram": 884
         }
       },
@@ -705,11 +705,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172383,
-          "ram": 13964
+          "flash": 151147,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 10828,
+          "flash": 11076,
           "ram": 884
         }
       },
@@ -759,11 +759,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172243,
-          "ram": 13964
+          "flash": 151007,
+          "ram": 14120
         },
         "blackpill_f411ce": {
-          "flash": 10628,
+          "flash": 10876,
           "ram": 884
         }
       },
@@ -803,11 +803,11 @@
       ],
       "size": {
         "esp32dev": {
-          "flash": 173511,
-          "ram": 13964
+          "flash": 152279,
+          "ram": 14128
         },
         "blackpill_f411ce": {
-          "flash": 12488,
+          "flash": 12740,
           "ram": 896
         }
       },
@@ -867,11 +867,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172807,
-          "ram": 13956
+          "flash": 151571,
+          "ram": 14112
         },
         "blackpill_f411ce": {
-          "flash": 11780,
+          "flash": 12028,
           "ram": 880
         }
       },
@@ -916,11 +916,11 @@
       ],
       "size": {
         "esp32dev": {
-          "flash": 173359,
-          "ram": 13972
+          "flash": 152123,
+          "ram": 14128
         },
         "blackpill_f411ce": {
-          "flash": 12228,
+          "flash": 12480,
           "ram": 896
         }
       },
@@ -954,11 +954,11 @@
       "level": "build",
       "size": {
         "esp32dev": {
-          "flash": 172419,
-          "ram": 14988
+          "flash": 151183,
+          "ram": 15144
         },
         "blackpill_f411ce": {
-          "flash": 9656,
+          "flash": 9908,
           "ram": 1908
         }
       },

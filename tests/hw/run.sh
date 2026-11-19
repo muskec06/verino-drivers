@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 export VERINO_DIR
 write=0; [ "${1:-}" = "--write" ] && { write=1; shift; }
 drivers=("$@")
+rm -f sdkconfig.esp32dev   # generated; an old one would carry an older ESP-IDF's settings into the sizes
 [ ${#drivers[@]} -gt 0 ] || drivers=($(ls ../../drivers))
 for d in "${drivers[@]}"; do
   ls ../../drivers/$d/examples/basic/*.cpp > /dev/null 2>&1 || continue   # support libraries have no example

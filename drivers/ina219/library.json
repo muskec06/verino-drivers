@@ -54,11 +54,11 @@
     "test": "native: tests/native/test/test_ina219 against tests/models/ina219.py",
     "size": {
       "esp32dev": {
-        "flash": 172443,
-        "ram": 13964
+        "flash": 151207,
+        "ram": 14120
       },
       "blackpill_f411ce": {
-        "flash": 11648,
+        "flash": 11896,
         "ram": 884
       }
     }

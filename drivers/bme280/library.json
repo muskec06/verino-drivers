@@ -41,11 +41,11 @@
     "test": "native: tests/native/test/test_bme280 against tests/models/bme280.py",
     "size": {
       "esp32dev": {
-        "flash": 173211,
-        "ram": 13996
+        "flash": 151975,
+        "ram": 14152
       },
       "blackpill_f411ce": {
-        "flash": 12452,
+        "flash": 12532,
         "ram": 916
       }
     }
