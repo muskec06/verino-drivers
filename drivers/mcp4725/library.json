@@ -1,0 +1,56 @@
+{
+  "name": "verino-mcp4725",
+  "version": "0.1.0",
+  "description": "Microchip MCP4725 12-bit DAC with EEPROM (I2C)",
+  "keywords": [
+    "dac",
+    "analog",
+    "mcp4725"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.7-5.5",
+    "chips": [
+      "MCP4725"
+    ],
+    "source": "native: written from the Microchip MCP4725 datasheet (DS22039D)",
+    "test": "native: tests/native/test/test_mcp4725 against tests/models/mcp4725.py",
+    "i2c_addresses": [
+      "0x60",
+      "0x61",
+      "0x62",
+      "0x63",
+      "0x64",
+      "0x65",
+      "0x66",
+      "0x67"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 167863,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 10508,
+        "ram": 884
+      }
+    }
+  }
+}

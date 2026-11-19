@@ -462,6 +462,41 @@
       ]
     },
     {
+      "name": "max6675",
+      "package": "verino-max6675",
+      "version": "0.1.0",
+      "description": "Maxim MAX6675 K-type thermocouple converter (SPI, read-only)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "thermocouple",
+        "temperature",
+        "max6675"
+      ],
+      "path": "drivers/max6675",
+      "chips": [
+        "MAX6675"
+      ],
+      "bus": "spi",
+      "io_voltage": "3.3-5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 172015,
+          "ram": 13976
+        },
+        "blackpill_f411ce": {
+          "flash": 11128,
+          "ram": 1128
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "mcp23017",
       "package": "verino-mcp23017",
       "version": "0.1.0",
@@ -498,6 +533,184 @@
         "blackpill_f411ce": {
           "flash": 10908,
           "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "mcp3008",
+      "package": "verino-mcp3008",
+      "version": "0.1.0",
+      "description": "Microchip MCP3008 10-bit 8-channel ADC (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "adc",
+        "analog",
+        "mcp3008"
+      ],
+      "path": "drivers/mcp3008",
+      "chips": [
+        "MCP3008"
+      ],
+      "bus": "spi",
+      "io_voltage": "2.7-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 171915,
+          "ram": 13976
+        },
+        "blackpill_f411ce": {
+          "flash": 11100,
+          "ram": 1132
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "mcp4725",
+      "package": "verino-mcp4725",
+      "version": "0.1.0",
+      "description": "Microchip MCP4725 12-bit DAC with EEPROM (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "dac",
+        "analog",
+        "mcp4725"
+      ],
+      "path": "drivers/mcp4725",
+      "chips": [
+        "MCP4725"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x60",
+        "0x61",
+        "0x62",
+        "0x63",
+        "0x64",
+        "0x65",
+        "0x66",
+        "0x67"
+      ],
+      "io_voltage": "2.7-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 167863,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 10508,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "pca9685",
+      "package": "verino-pca9685",
+      "version": "0.1.0",
+      "description": "NXP PCA9685 16-channel 12-bit PWM / servo driver (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "pwm",
+        "servo",
+        "led",
+        "pca9685"
+      ],
+      "path": "drivers/pca9685",
+      "chips": [
+        "PCA9685"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x40",
+        "0x41",
+        "0x42",
+        "0x43",
+        "0x44",
+        "0x45",
+        "0x46",
+        "0x47",
+        "0x48",
+        "0x49",
+        "0x4A",
+        "0x4B",
+        "0x4C",
+        "0x4D",
+        "0x4E",
+        "0x4F",
+        "0x50",
+        "0x51",
+        "0x52",
+        "0x53",
+        "0x54",
+        "0x55",
+        "0x56",
+        "0x57",
+        "0x58",
+        "0x59",
+        "0x5A",
+        "0x5B",
+        "0x5C",
+        "0x5D",
+        "0x5E",
+        "0x5F",
+        "0x60",
+        "0x61",
+        "0x62",
+        "0x63",
+        "0x64",
+        "0x65",
+        "0x66",
+        "0x67",
+        "0x68",
+        "0x69",
+        "0x6A",
+        "0x6B",
+        "0x6C",
+        "0x6D",
+        "0x6E",
+        "0x6F",
+        "0x71",
+        "0x72",
+        "0x73",
+        "0x74",
+        "0x75",
+        "0x76",
+        "0x77",
+        "0x78",
+        "0x79",
+        "0x7A",
+        "0x7B",
+        "0x7C",
+        "0x7D",
+        "0x7E",
+        "0x7F"
+      ],
+      "io_voltage": "2.3-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168163,
+          "ram": 12972
+        },
+        "blackpill_f411ce": {
+          "flash": 10828,
+          "ram": 884
         }
       },
       "platforms": [
@@ -619,6 +832,49 @@
       "bus": "i2c",
       "io_voltage": "any",
       "level": "build",
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "sht3x",
+      "package": "verino-sht3x",
+      "version": "0.1.0",
+      "description": "Sensirion SHT30/31/35 temperature and humidity sensor (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "temperature",
+        "humidity",
+        "sht30",
+        "sht31",
+        "sensirion"
+      ],
+      "path": "drivers/sht3x",
+      "chips": [
+        "SHT30",
+        "SHT31",
+        "SHT35"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x44",
+        "0x45"
+      ],
+      "io_voltage": "2.4-5.5",
+      "level": "build",
+      "size": {
+        "esp32dev": {
+          "flash": 168367,
+          "ram": 12964
+        },
+        "blackpill_f411ce": {
+          "flash": 11780,
+          "ram": 880
+        }
+      },
       "platforms": [
         "espressif32",
         "ststm32",

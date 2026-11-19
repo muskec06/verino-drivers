@@ -1,0 +1,55 @@
+{
+  "name": "verino-sht3x",
+  "version": "0.1.0",
+  "description": "Sensirion SHT30/31/35 temperature and humidity sensor (I2C)",
+  "keywords": [
+    "sensor",
+    "temperature",
+    "humidity",
+    "sht30",
+    "sht31",
+    "sensirion"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.4-5.5",
+    "chips": [
+      "SHT30",
+      "SHT31",
+      "SHT35"
+    ],
+    "source": "native: written from the Sensirion SHT3x-DIS datasheet (v7)",
+    "test": "native: tests/native/test/test_sht3x against tests/models/sht3x.py",
+    "i2c_addresses": [
+      "0x44",
+      "0x45"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168367,
+        "ram": 12964
+      },
+      "blackpill_f411ce": {
+        "flash": 11780,
+        "ram": 880
+      }
+    }
+  }
+}

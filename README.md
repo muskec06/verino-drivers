@@ -17,6 +17,11 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | build | written from the datasheet |
 | `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | build | written from the datasheet |
 | `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | build | written from the datasheet |
+| `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | build | written from the datasheet |
+| `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | build | written from the datasheet |
+| `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | build | written from the datasheet |
+| `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | build | written from the datasheet |
+| `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | build | written from the datasheet |
 | `mcp23017` | Microchip MCP23017 16-bit I/O expander | I2C | 0x20..0x27 | build | written from the datasheet |
 | `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | build | written from the datasheet |
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | build | written from the datasheet |

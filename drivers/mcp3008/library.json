@@ -1,0 +1,46 @@
+{
+  "name": "verino-mcp3008",
+  "version": "0.1.0",
+  "description": "Microchip MCP3008 10-bit 8-channel ADC (SPI)",
+  "keywords": [
+    "adc",
+    "analog",
+    "mcp3008"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "spi",
+    "io_voltage": "2.7-5.5",
+    "chips": [
+      "MCP3008"
+    ],
+    "source": "native: written from the Microchip MCP3008 datasheet (DS21295D)",
+    "test": "native: tests/native/test/test_mcp3008 against tests/models/mcp3008.py",
+    "size": {
+      "esp32dev": {
+        "flash": 171915,
+        "ram": 13976
+      },
+      "blackpill_f411ce": {
+        "flash": 11100,
+        "ram": 1132
+      }
+    }
+  }
+}

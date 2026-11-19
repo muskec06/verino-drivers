@@ -1,0 +1,112 @@
+{
+  "name": "verino-pca9685",
+  "version": "0.1.0",
+  "description": "NXP PCA9685 16-channel 12-bit PWM / servo driver (I2C)",
+  "keywords": [
+    "pwm",
+    "servo",
+    "led",
+    "pca9685"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "i2c",
+    "io_voltage": "2.3-5.5",
+    "chips": [
+      "PCA9685"
+    ],
+    "source": "native: written from the NXP PCA9685 datasheet (rev. 4)",
+    "test": "native: tests/native/test/test_pca9685 against tests/models/pca9685.py",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F",
+      "0x50",
+      "0x51",
+      "0x52",
+      "0x53",
+      "0x54",
+      "0x55",
+      "0x56",
+      "0x57",
+      "0x58",
+      "0x59",
+      "0x5A",
+      "0x5B",
+      "0x5C",
+      "0x5D",
+      "0x5E",
+      "0x5F",
+      "0x60",
+      "0x61",
+      "0x62",
+      "0x63",
+      "0x64",
+      "0x65",
+      "0x66",
+      "0x67",
+      "0x68",
+      "0x69",
+      "0x6A",
+      "0x6B",
+      "0x6C",
+      "0x6D",
+      "0x6E",
+      "0x6F",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77",
+      "0x78",
+      "0x79",
+      "0x7A",
+      "0x7B",
+      "0x7C",
+      "0x7D",
+      "0x7E",
+      "0x7F"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 168163,
+        "ram": 12972
+      },
+      "blackpill_f411ce": {
+        "flash": 10828,
+        "ram": 884
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "verino-max6675",
+  "version": "0.1.0",
+  "description": "Maxim MAX6675 K-type thermocouple converter (SPI, read-only)",
+  "keywords": [
+    "sensor",
+    "thermocouple",
+    "temperature",
+    "max6675"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "spi",
+    "io_voltage": "3.3-5",
+    "chips": [
+      "MAX6675"
+    ],
+    "source": "native: written from the Maxim MAX6675 datasheet (rev. 2)",
+    "test": "native: tests/native/test/test_max6675 against tests/models/max6675.py",
+    "size": {
+      "esp32dev": {
+        "flash": 172015,
+        "ram": 13976
+      },
+      "blackpill_f411ce": {
+        "flash": 11128,
+        "ram": 1128
+      }
+    }
+  }
+}

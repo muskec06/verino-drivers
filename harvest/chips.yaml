@@ -9,7 +9,7 @@ chips:
   - {name: BME680,  bus: i2c, category: environment, match: 'BME68[08]', vendor: https://github.com/boschsensortec/BME68x_SensorAPI.git}
   - {name: BMP390,  bus: i2c, category: environment, match: 'BMP3(88|90)', vendor: https://github.com/boschsensortec/BMP3_SensorAPI.git}
   - {name: SHT4x,   bus: i2c, category: environment, have: sht4x, match: 'SHT4[0-5x]', vendor: https://github.com/Sensirion/embedded-i2c-sht4x.git}
-  - {name: SHT3x,   bus: i2c, category: environment, match: 'SHT3[015x]'}
+  - {name: SHT3x,   bus: i2c, category: environment, have: sht3x, match: 'SHT3[015x]'}
   - {name: AHT20,   bus: i2c, category: environment, have: aht20, match: 'AHT[12][0x]'}
   - {name: HTU21D,  bus: i2c, category: environment, match: 'HTU21|SI70(13|20|21)'}
   - {name: SCD4x,   bus: i2c, category: air, have: scd4x,         match: 'SCD4[01x]', vendor: https://github.com/Sensirion/embedded-i2c-scd4x.git}
@@ -37,14 +37,14 @@ chips:
   - {name: INA219,  bus: i2c, category: power, have: ina219,  match: 'INA219'}
   - {name: INA226,  bus: i2c, category: power, have: ina226,  match: 'INA226'}
   - {name: ADS1115, bus: i2c, category: analog, have: ads1115, match: 'ADS1[01]15|ADS1X15'}
-  - {name: MCP4725, bus: i2c, category: analog, match: 'MCP4725'}
-  - {name: MCP3008, bus: spi, category: analog, match: 'MCP300[48]'}
+  - {name: MCP4725, bus: i2c, category: analog, have: mcp4725, match: 'MCP4725'}
+  - {name: MCP3008, bus: spi, category: analog, have: mcp3008, match: 'MCP300[48]'}
   - {name: MAX31855, bus: spi, category: analog, have: max31855, match: 'MAX31855'}
-  - {name: MAX6675, bus: spi, category: analog, match: 'MAX6675'}
+  - {name: MAX6675, bus: spi, category: analog, have: max6675, match: 'MAX6675'}
   # IO, time, displays
   - {name: MCP23017, bus: i2c, category: io, have: mcp23017,    match: 'MCP23017'}
   - {name: PCF8574, bus: i2c, category: io, have: pcf8574,     match: 'PCF8574'}
-  - {name: PCA9685, bus: i2c, category: io,     match: 'PCA9685'}
+  - {name: PCA9685, bus: i2c, category: io, have: pca9685,     match: 'PCA9685'}
   - {name: DS3231,  bus: i2c, category: time, have: ds3231,   match: 'DS3231'}
   - {name: SSD1306, bus: i2c, category: display, match: 'SSD1306', have: ssd1306}
   - {name: SH1106,  bus: i2c, category: display, match: 'SH1106'}
