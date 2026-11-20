@@ -967,6 +967,33 @@
         "ststm32",
         "native"
       ]
+    },
+    {
+      "name": "ws2812",
+      "package": "verino-ws2812",
+      "version": "0.1.0",
+      "description": "WS2812 / SK6812 addressable RGB LEDs, e.g. the on-board LED of ESP32-S3 boards (RMT)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "led",
+        "rgb",
+        "ws2812",
+        "sk6812",
+        "neopixel"
+      ],
+      "path": "drivers/ws2812",
+      "chips": [
+        "WS2812B",
+        "SK6812"
+      ],
+      "bus": "gpio",
+      "io_voltage": "3.3",
+      "level": "build",
+      "sdk": "espidf",
+      "platforms": [
+        "espressif32",
+        "native"
+      ]
     }
   ]
 }

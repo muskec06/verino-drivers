@@ -1,0 +1,39 @@
+{
+  "name": "verino-ws2812",
+  "version": "0.1.0",
+  "description": "WS2812 / SK6812 addressable RGB LEDs, e.g. the on-board LED of ESP32-S3 boards (RMT)",
+  "keywords": [
+    "led",
+    "rgb",
+    "ws2812",
+    "sk6812",
+    "neopixel"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "build",
+    "bus": "gpio",
+    "io_voltage": "3.3",
+    "chips": [
+      "WS2812B",
+      "SK6812"
+    ],
+    "source": "native: written from the WorldSemi WS2812B datasheet; ESP-IDF RMT bytes encoder",
+    "test": "native: tests/native/test/test_ws2812 (frame bytes, order, brightness)",
+    "sdk": "espidf"
+  }
+}

@@ -27,6 +27,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | build | written from the datasheet |
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | build | written from the datasheet |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | build | Sensirion's C driver + Verino wrapper |
+| `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | build | written from the datasheet |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
 `drivers.py fetch` bring it along.
