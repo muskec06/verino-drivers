@@ -82,6 +82,11 @@ python $VERINO_DIR/tools/drivers.py index .
 
 Only MIT, BSD, Apache-2.0, zlib and ISC licences; the original notice stays with the code.
 
+## Known issues (to do)
+
+- `ssd1306`: the 5x8 font (`src/font5x8.h`, generated from PIL's default font) loses the right column of many
+  glyphs. Tracked as Verino C-12; text is readable but not right.
+
 ## Licence
 
 Apache-2.0 for the Verino code; vendored third-party code keeps its own licence (see `NOTICE`
