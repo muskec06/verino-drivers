@@ -988,7 +988,7 @@
       ],
       "bus": "gpio",
       "io_voltage": "3.3",
-      "level": "build",
+      "level": "sim",
       "sdk": "espidf",
       "platforms": [
         "espressif32",

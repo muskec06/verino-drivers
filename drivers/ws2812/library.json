@@ -25,7 +25,7 @@
     "url": "https://github.com/muskec06/verino-drivers.git"
   },
   "verino": {
-    "level": "build",
+    "level": "sim",
     "bus": "gpio",
     "io_voltage": "3.3",
     "chips": [
@@ -34,6 +34,18 @@
     ],
     "source": "native: written from the WorldSemi WS2812B datasheet; ESP-IDF RMT bytes encoder",
     "test": "native: tests/native/test/test_ws2812 (frame bytes, order, brightness)",
-    "sdk": "espidf"
+    "sdk": "espidf",
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-ws2812",
+        "scenario": "scenario.yaml",
+        "tezgah": "0.0.1",
+        "models": {},
+        "example": "ws2812-chain",
+        "verino": "04cb068",
+        "date": "2026-11-20"
+      }
+    ]
   }
 }
