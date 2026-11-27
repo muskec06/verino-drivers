@@ -180,7 +180,7 @@
         "0x68"
       ],
       "io_voltage": "2.3-5.5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151563,
@@ -524,7 +524,7 @@
         "0x27"
       ],
       "io_voltage": "1.8-5.5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151299,
