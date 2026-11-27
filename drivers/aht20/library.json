@@ -25,7 +25,7 @@
     "url": "https://github.com/muskec06/verino-drivers.git"
   },
   "verino": {
-    "level": "build",
+    "level": "sim",
     "bus": "i2c",
     "io_voltage": "2.0-5.5",
     "chips": [
@@ -45,6 +45,34 @@
         "flash": 11888,
         "ram": 880
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-i2c-env",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sht3x": "0.1.0",
+          "aht20": "0.1.0"
+        },
+        "example": "i2c-env",
+        "verino": "5d7b105",
+        "date": "2026-11-27"
+      },
+      {
+        "engine": "Renode 1.17.0",
+        "board": "blackpill-i2c-env",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sht3x": "0.1.0",
+          "aht20": "0.1.0"
+        },
+        "example": "i2c-env",
+        "verino": "5d7b105",
+        "date": "2026-11-27"
+      }
+    ]
   }
 }
