@@ -42,7 +42,7 @@
         "scenario": "scenario.yaml",
         "simora": "0.0.1",
         "models": {},
-        "example": "ws2812-chain",
+        "example": "ws2812",
         "verino": "04cb068",
         "date": "2026-11-20"
       }
