@@ -16,8 +16,8 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `aht20` | Aosong AHT20 temperature, humidity | I2C | 0x38 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
 | `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
-| `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | build | written from the datasheet |
-| `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | build | written from the datasheet |
+| `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
+| `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | sim | written from the datasheet; conversions checked in Simora (BlackPill and ESP32) |
 | `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |

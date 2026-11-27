@@ -25,7 +25,7 @@
     "url": "https://github.com/muskec06/verino-drivers.git"
   },
   "verino": {
-    "level": "build",
+    "level": "sim",
     "bus": "spi",
     "io_voltage": "3.3",
     "chips": [
@@ -42,6 +42,34 @@
         "flash": 11448,
         "ram": 1128
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-spi-thermo",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "ba614dc",
+        "date": "2026-11-28"
+      },
+      {
+        "engine": "Renode 1.17.0",
+        "board": "blackpill-spi-thermo",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "ba614dc",
+        "date": "2026-11-28"
+      }
+    ]
   }
 }

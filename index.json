@@ -444,7 +444,7 @@
       ],
       "bus": "spi",
       "io_voltage": "3.3",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 156807,
@@ -479,7 +479,7 @@
       ],
       "bus": "spi",
       "io_voltage": "3.3-5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 156719,
