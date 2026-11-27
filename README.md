@@ -15,16 +15,16 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ads1115` | TI ADS1115 16-bit 4-channel ADC | I2C | 0x48..0x4B | sim | written from the datasheet; readings checked in Simora (BlackPill and ESP32) |
 | `aht20` | Aosong AHT20 temperature, humidity | I2C | 0x38 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
-| `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | build | written from the datasheet |
+| `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | build | written from the datasheet |
 | `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | build | written from the datasheet |
 | `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | sim | written from the datasheet; conversions checked in Simora (BlackPill and ESP32) |
-| `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | build | written from the datasheet |
-| `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | build | written from the datasheet |
+| `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
+| `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `mcp23017` | Microchip MCP23017 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
 | `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | build | written from the datasheet |
-| `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | build | written from the datasheet |
+| `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | build | Sensirion's C driver + Verino wrapper |
 | `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | sim | written from the datasheet; frames checked from the pin in Simora (QEMU RMT model) |

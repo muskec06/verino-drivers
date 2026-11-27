@@ -101,7 +101,7 @@
         "0x5C"
       ],
       "io_voltage": "3.3",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151067,
@@ -288,7 +288,7 @@
         "0x4F"
       ],
       "io_voltage": "2.7-5.5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151227,
@@ -602,7 +602,7 @@
         "0x67"
       ],
       "io_voltage": "2.7-5.5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 150855,
@@ -702,7 +702,7 @@
         "0x7F"
       ],
       "io_voltage": "2.3-5.5",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151147,
