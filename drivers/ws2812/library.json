@@ -40,7 +40,7 @@
         "engine": "QEMU emulator version 9.2.2",
         "board": "esp32-ws2812",
         "scenario": "scenario.yaml",
-        "tezgah": "0.0.1",
+        "simora": "0.0.1",
         "models": {},
         "example": "ws2812-chain",
         "verino": "04cb068",
