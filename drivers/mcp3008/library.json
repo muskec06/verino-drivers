@@ -24,7 +24,7 @@
     "url": "https://github.com/muskec06/verino-drivers.git"
   },
   "verino": {
-    "level": "build",
+    "level": "sim",
     "bus": "spi",
     "io_voltage": "2.7-5.5",
     "chips": [
@@ -41,6 +41,34 @@
         "flash": 11352,
         "ram": 1132
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-spi",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp3008": "0.1.0",
+          "w25q32": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "3b35a16",
+        "date": "2026-11-27"
+      },
+      {
+        "engine": "Renode 1.17.0",
+        "board": "blackpill-spi",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp3008": "0.1.0",
+          "w25q32": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "3b35a16",
+        "date": "2026-11-27"
+      }
+    ]
   }
 }

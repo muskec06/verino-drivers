@@ -6,9 +6,9 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 
 | Driver | Chip | Bus | Address | Level | Source |
 | --- | --- | --- | --- | --- | --- |
-| `bme280` | Bosch BME280 temperature, humidity, pressure | I2C | 0x76, 0x77 | build | written from the datasheet |
-| `ssd1306` | SSD1306 128x64 OLED (text) | I2C | 0x3C, 0x3D | build | written from the datasheet |
-| `lis3dh` | ST LIS3DH accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
+| `bme280` | Bosch BME280 temperature, humidity, pressure | I2C | 0x76, 0x77 | sim | written from the datasheet; readings and OLED page checked in Simora (examples/weather on BlackPill and ESP32) |
+| `ssd1306` | SSD1306 128x64 OLED (text) | I2C | 0x3C, 0x3D | sim | written from the datasheet; display contents checked in Simora (BlackPill and ESP32) |
+| `lis3dh` | ST LIS3DH accelerometer | I2C | 0x18, 0x19 | sim | ST's C driver + Verino wrapper; readings and interrupt line checked in Simora (BlackPill and ESP32) |
 | `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
 | `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | build | ST's C driver + Verino wrapper |
 | `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | build | Sensirion's C driver + Verino wrapper |
@@ -18,7 +18,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | build | written from the datasheet |
 | `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | build | written from the datasheet |
 | `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | build | written from the datasheet |
-| `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | build | written from the datasheet |
+| `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | sim | written from the datasheet; conversions checked in Simora (BlackPill and ESP32) |
 | `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | build | written from the datasheet |
 | `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | build | written from the datasheet |
 | `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | build | written from the datasheet |
