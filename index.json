@@ -756,7 +756,7 @@
         "0x3F"
       ],
       "io_voltage": "2.5-6",
-      "level": "build",
+      "level": "sim",
       "size": {
         "esp32dev": {
           "flash": 151007,
@@ -797,7 +797,7 @@
         "0x62"
       ],
       "io_voltage": "2.4-5.5",
-      "level": "build",
+      "level": "sim",
       "requires": [
         "sensirion-i2c"
       ],
@@ -910,7 +910,7 @@
         "0x46"
       ],
       "io_voltage": "3.3",
-      "level": "build",
+      "level": "sim",
       "requires": [
         "sensirion-i2c"
       ],

@@ -11,7 +11,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `lis3dh` | ST LIS3DH accelerometer | I2C | 0x18, 0x19 | sim | ST's C driver + Verino wrapper; readings and interrupt line checked in Simora (BlackPill and ESP32) |
 | `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
 | `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | build | ST's C driver + Verino wrapper |
-| `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | build | Sensirion's C driver + Verino wrapper |
+| `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ads1115` | TI ADS1115 16-bit 4-channel ADC | I2C | 0x48..0x4B | sim | written from the datasheet; readings checked in Simora (BlackPill and ESP32) |
 | `aht20` | Aosong AHT20 temperature, humidity | I2C | 0x38 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
@@ -23,10 +23,10 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `mcp23017` | Microchip MCP23017 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
-| `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | build | written from the datasheet |
+| `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |
-| `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | build | Sensirion's C driver + Verino wrapper |
+| `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | sim | written from the datasheet; frames checked from the pin in Simora (QEMU RMT model) |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
