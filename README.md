@@ -9,8 +9,8 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `bme280` | Bosch BME280 temperature, humidity, pressure | I2C | 0x76, 0x77 | sim | written from the datasheet; readings and OLED page checked in Simora (examples/weather on BlackPill and ESP32) |
 | `ssd1306` | SSD1306 128x64 OLED (text) | I2C | 0x3C, 0x3D | sim | written from the datasheet; display contents checked in Simora (BlackPill and ESP32) |
 | `lis3dh` | ST LIS3DH accelerometer | I2C | 0x18, 0x19 | sim | ST's C driver + Verino wrapper; readings and interrupt line checked in Simora (BlackPill and ESP32) |
-| `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | build | ST's C driver + Verino wrapper |
-| `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | build | ST's C driver + Verino wrapper |
+| `lis2dw12` | ST LIS2DW12 low-power accelerometer | I2C | 0x18, 0x19 | sim | ST's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
+| `lsm6dso` | ST LSM6DSO accelerometer + gyroscope | I2C | 0x6A, 0x6B | sim | ST's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ads1115` | TI ADS1115 16-bit 4-channel ADC | I2C | 0x48..0x4B | sim | written from the datasheet; readings checked in Simora (BlackPill and ESP32) |
 | `aht20` | Aosong AHT20 temperature, humidity | I2C | 0x38 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
