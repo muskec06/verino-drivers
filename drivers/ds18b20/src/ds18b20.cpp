@@ -5,6 +5,8 @@
 // slots >= 60 us with >= 1 us recovery. ROM: 33h read ROM (family 28h, 48-bit serial, CRC), CCh skip ROM;
 // functions: 44h convert T (read slots give 0 until done), BEh read scratchpad (9 bytes, byte 8 = CRC).
 // Temperature: signed 16-bit, 1/16 C at 12 bits (default resolution at power-up).
+// vr::delay_us(n) may end up to 1 us short (microsecond clock), so the minimum lows get a margin: reset 500 us,
+// write 0 65 us (both well inside the datasheet windows).
 static constexpr uint32_t kConvMaxMs = 1000;
 
 static uint8_t crc8(const uint8_t* d, int n) {   // Dallas/Maxim CRC-8: x^8 + x^5 + x^4 + 1, LSB first
@@ -19,7 +21,7 @@ static uint8_t crc8(const uint8_t* d, int n) {   // Dallas/Maxim CRC-8: x^8 + x^
 bool Ds18b20::reset() {
   bool present;
   pin_.low();
-  vr::delay_us(480);
+  vr::delay_us(500);
   {
     vr::NoIrq quiet;
     pin_.high();
@@ -34,9 +36,9 @@ void Ds18b20::write_byte(uint8_t b) {
   for (int i = 0; i < 8; ++i, b >>= 1) {
     vr::NoIrq quiet;
     pin_.low();
-    vr::delay_us(b & 1 ? 6 : 60);
+    vr::delay_us(b & 1 ? 6 : 65);
     pin_.high();
-    vr::delay_us(b & 1 ? 64 : 10);
+    vr::delay_us(b & 1 ? 64 : 5);
   }
 }
 
