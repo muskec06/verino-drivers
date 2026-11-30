@@ -1,0 +1,74 @@
+{
+  "name": "verino-hcsr04",
+  "version": "0.1.0",
+  "description": "HC-SR04 ultrasonic distance sensor (trigger and echo pins)",
+  "keywords": [
+    "sensor",
+    "distance",
+    "ultrasonic",
+    "hcsr04",
+    "sonar"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "5",
+    "chips": [
+      "HC-SR04"
+    ],
+    "source": "native: written from the Elecfreaks HC-SR04 datasheet",
+    "test": "sim: Simora scenarios spikes/gpio-sonar (pulse timing on two pins)",
+    "size": {
+      "esp32dev": {
+        "flash": 135951,
+        "ram": 13200
+      },
+      "blackpill_f411ce": {
+        "flash": 8832,
+        "ram": 636
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-gpio-sonar",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "d24ad85",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-gpio-sonar",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "d24ad85",
+        "date": "2026-11-30"
+      }
+    ]
+  }
+}

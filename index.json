@@ -237,6 +237,42 @@
       ]
     },
     {
+      "name": "hcsr04",
+      "package": "verino-hcsr04",
+      "version": "0.1.0",
+      "description": "HC-SR04 ultrasonic distance sensor (trigger and echo pins)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "distance",
+        "ultrasonic",
+        "hcsr04",
+        "sonar"
+      ],
+      "path": "drivers/hcsr04",
+      "chips": [
+        "HC-SR04"
+      ],
+      "bus": "gpio",
+      "io_voltage": "5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 135951,
+          "ram": 13200
+        },
+        "blackpill_f411ce": {
+          "flash": 8832,
+          "ram": 636
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ina219",
       "package": "verino-ina219",
       "version": "0.1.0",
