@@ -1,10 +1,13 @@
 #pragma once
 #include <verino.h>
 
+// Bosch BME280 (id 60h) and BMP280 (id 58h, no humidity: humidity_pct is NAN), same calibration and data layout
+// for temperature and pressure (BST-BME280-DS002, BST-BMP280-DS001).
 class Bme280 {
  public:
   static constexpr const char* kName = "BME280";
   struct Measurement { float temperature_c, humidity_pct, pressure_pa; };
+  bool has_humidity() const { return humid_; }
   explicit Bme280(vr::I2c& bus, uint8_t addr = 0x76) : dev_(bus, addr) {}
   bool begin();
   std::optional<Measurement> read();   // blocking: one I2C transaction (~0.3 ms at 400 kHz)
@@ -17,4 +20,5 @@ class Bme280 {
   uint8_t h1_ = 0, h3_ = 0;
   int16_t h2_ = 0, h4_ = 0, h5_ = 0;
   int8_t h6_ = 0;
+  bool humid_ = true;
 };

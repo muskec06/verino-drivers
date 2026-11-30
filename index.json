@@ -122,7 +122,7 @@
       "name": "bme280",
       "package": "verino-bme280",
       "version": "0.1.0",
-      "description": "Bosch BME280 temperature, humidity and pressure sensor (I2C)",
+      "description": "Bosch BME280 humidity, pressure and temperature sensor; also the BMP280 (no humidity) (I2C)",
       "license": "Apache-2.0",
       "keywords": [
         "sensor",
@@ -130,11 +130,13 @@
         "humidity",
         "pressure",
         "bme280",
-        "bosch"
+        "bosch",
+        "bmp280"
       ],
       "path": "drivers/bme280",
       "chips": [
-        "BME280"
+        "BME280",
+        "BMP280"
       ],
       "bus": "i2c",
       "i2c_addresses": [

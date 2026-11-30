@@ -5,20 +5,22 @@ static int16_t s16(const uint8_t* b) { return int16_t(u16(b)); }
 
 bool Bme280::begin() {
   uint8_t id = 0, c[26], h[7];
-  if (dev_.read_reg(0xD0, &id, 1) != vr::Err::Ok || id != 0x60) return false;
-  if (dev_.read_reg(0x88, c, 26) != vr::Err::Ok || dev_.read_reg(0xE1, h, 7) != vr::Err::Ok) return false;
+  if (dev_.read_reg(0xD0, &id, 1) != vr::Err::Ok || (id != 0x60 && id != 0x58)) return false;
+  humid_ = id == 0x60;
+  if (dev_.read_reg(0x88, c, 26) != vr::Err::Ok || (humid_ && dev_.read_reg(0xE1, h, 7) != vr::Err::Ok)) return false;
   t1_ = u16(c); t2_ = s16(c + 2); t3_ = s16(c + 4);
   p1_ = u16(c + 6); p2_ = s16(c + 8); p3_ = s16(c + 10); p4_ = s16(c + 12); p5_ = s16(c + 14);
   p6_ = s16(c + 16); p7_ = s16(c + 18); p8_ = s16(c + 20); p9_ = s16(c + 22); h1_ = c[25];
+  if (!humid_) h[0] = h[1] = h[2] = h[3] = h[4] = h[5] = h[6] = 0;
   h2_ = s16(h); h3_ = h[2]; h4_ = int16_t(h[3] << 4 | (h[4] & 0x0F)); h5_ = int16_t(h[5] << 4 | h[4] >> 4); h6_ = int8_t(h[6]);
-  dev_.write_reg(0xF2, 0x01);  // humidity x1
+  if (humid_) dev_.write_reg(0xF2, 0x01);  // humidity x1 (the BMP280 has no ctrl_hum)
   dev_.write_reg(0xF5, 0xA0);  // standby 1000 ms
   return dev_.write_reg(0xF4, 0x27) == vr::Err::Ok;  // temp x1, press x1, normal mode
 }
 
 std::optional<Bme280::Measurement> Bme280::read() {
-  uint8_t d[8];
-  if (dev_.read_reg(0xF7, d, 8) != vr::Err::Ok) return std::nullopt;
+  uint8_t d[8] = {};
+  if (dev_.read_reg(0xF7, d, humid_ ? 8 : 6) != vr::Err::Ok) return std::nullopt;
   int32_t ap = int32_t(d[0]) << 12 | d[1] << 4 | d[2] >> 4;
   int32_t at = int32_t(d[3]) << 12 | d[4] << 4 | d[5] >> 4;
   int32_t ah = int32_t(d[6]) << 8 | d[7];
@@ -43,7 +45,7 @@ std::optional<Bme280::Measurement> Bme280::read() {
   h = (ah - (h4_ * 64.0f + h5_ / 16384.0f * h)) *
       (h2_ / 65536.0f * (1.0f + h6_ / 67108864.0f * h * (1.0f + h3_ / 67108864.0f * h)));
   h = h * (1.0f - h1_ * h / 524288.0f);
-  m.humidity_pct = h < 0 ? 0 : h > 100 ? 100 : h;
+  m.humidity_pct = !humid_ ? __builtin_nanf("") : h < 0 ? 0 : h > 100 ? 100 : h;
   return m;
 }
 

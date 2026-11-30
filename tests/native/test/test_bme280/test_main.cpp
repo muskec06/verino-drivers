@@ -45,9 +45,28 @@ static void test_read_matches_reference_model() {
 
 static void test_wrong_chip_id_fails_by_name() {
   Bme280 env{bus, 0x76};
-  native::script_load("R 76 D0 > 58\n");  // a BMP280 answers 0x58
+  native::script_load("R 76 D0 > 55\n");  // neither a BME280 (60h) nor a BMP280 (58h)
   TEST_ASSERT_FALSE(vr::begin(env));
   TEST_ASSERT_EQUAL_STRING("[I] VR_SELFTEST BME280 FAIL\n[E] BME280 failed to start\n", native::log_text());
+}
+
+// BMP280: id 58h, the same calibration at 88h, no E1h block and no ctrl_hum write, 6 data bytes.
+static void test_bmp280_has_no_humidity() {
+  Bme280 env{bus, 0x76};
+  native::script_load(
+      "R 76 D0 > 58\n"
+      "R 76 88 > 70 6B 43 67 18 FC 7D 8E 43 D6 D0 0B 27 0B 8C 00 F9 FF 8C 3C F8 C6 70 17 00 4B\n"
+      "W 76 F5 A0\n"
+      "W 76 F4 27\n"
+      "R 76 F7 > 65 5A C0 7E ED 00\n");
+  TEST_ASSERT_TRUE(env.begin());
+  TEST_ASSERT_FALSE(env.has_humidity());
+  auto m = env.read();
+  TEST_ASSERT_TRUE(m.has_value());
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 25.0825f, m->temperature_c);
+  TEST_ASSERT_FLOAT_WITHIN(2.0f, 100653.267f, m->pressure_pa);
+  TEST_ASSERT_TRUE(m->humidity_pct != m->humidity_pct);   // NAN
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
 }
 
 static void test_missing_device() {
@@ -77,6 +96,7 @@ int main() {
   RUN_TEST(test_begin_reads_calibration_and_configures);
   RUN_TEST(test_read_matches_reference_model);
   RUN_TEST(test_wrong_chip_id_fails_by_name);
+  RUN_TEST(test_bmp280_has_no_humidity);
   RUN_TEST(test_missing_device);
   RUN_TEST(test_non_blocking_measurement);
   return UNITY_END();
