@@ -1,0 +1,74 @@
+{
+  "name": "verino-ds18b20",
+  "version": "0.1.0",
+  "description": "Maxim DS18B20 1-Wire temperature sensor (one sensor per pin)",
+  "keywords": [
+    "sensor",
+    "temperature",
+    "ds18b20",
+    "1-wire",
+    "onewire"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "3.3-5",
+    "chips": [
+      "DS18B20"
+    ],
+    "source": "native: written from the Maxim DS18B20 datasheet",
+    "test": "sim: Simora scenarios spikes/gpio-ds18b20 (1-Wire slots on one open-drain pin)",
+    "size": {
+      "esp32dev": {
+        "flash": 136503,
+        "ram": 13208
+      },
+      "blackpill_f411ce": {
+        "flash": 9300,
+        "ram": 628
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-gpio-ds18b20",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "ds18b20": "0.1.0"
+        },
+        "example": "gpio-ds18b20",
+        "verino": "7247e89",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-gpio-ds18b20",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "ds18b20": "0.1.0"
+        },
+        "example": "gpio-ds18b20",
+        "verino": "7247e89",
+        "date": "2026-11-30"
+      }
+    ]
+  }
+}
