@@ -1164,6 +1164,43 @@
       ]
     },
     {
+      "name": "tft",
+      "package": "verino-tft",
+      "version": "0.1.0",
+      "description": "SPI colour TFTs: Sitronix ST7789 (240x240) and Ilitek ILI9341 (240x320), RGB565",
+      "license": "Apache-2.0",
+      "keywords": [
+        "display",
+        "tft",
+        "st7789",
+        "ili9341",
+        "spi"
+      ],
+      "path": "drivers/tft",
+      "chips": [
+        "ST7789V",
+        "ILI9341"
+      ],
+      "bus": "spi",
+      "io_voltage": "3.3",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 162531,
+          "ram": 14644
+        },
+        "blackpill_f411ce": {
+          "flash": 10748,
+          "ram": 1352
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ws2812",
       "package": "verino-ws2812",
       "version": "0.1.0",
