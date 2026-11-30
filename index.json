@@ -620,6 +620,46 @@
       ]
     },
     {
+      "name": "mpu6050",
+      "package": "verino-mpu6050",
+      "version": "0.1.0",
+      "description": "InvenSense MPU-6050 6-axis IMU: accelerometer, gyroscope, temperature (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "imu",
+        "accelerometer",
+        "gyroscope",
+        "mpu6050"
+      ],
+      "path": "drivers/mpu6050",
+      "chips": [
+        "MPU-6050"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x68",
+        "0x69"
+      ],
+      "io_voltage": "3.3",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 152459,
+          "ram": 13504
+        },
+        "blackpill_f411ce": {
+          "flash": 12344,
+          "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "pca9685",
       "package": "verino-pca9685",
       "version": "0.1.0",
