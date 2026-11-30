@@ -1,0 +1,92 @@
+{
+  "name": "verino-lcd1602",
+  "version": "0.1.0",
+  "description": "16x2 character LCD (HD44780) on a PCF8574 I2C backpack",
+  "keywords": [
+    "display",
+    "lcd",
+    "hd44780",
+    "lcd1602",
+    "pcf8574"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x27",
+      "0x3F"
+    ],
+    "io_voltage": "5",
+    "chips": [
+      "HD44780",
+      "PCF8574",
+      "PCF8574A"
+    ],
+    "source": "native: written from the Hitachi HD44780U datasheet; backpack wiring as in the LiquidCrystal_I2C library",
+    "test": "native: tests/native/test/test_lcd1602 against tests/models/lcd1602.py",
+    "size": {
+      "esp32dev": {
+        "flash": 151595,
+        "ram": 13504
+      },
+      "blackpill_f411ce": {
+        "flash": 9548,
+        "ram": 888
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-i2c-lcd",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "lcd1602": "0.1.0"
+        },
+        "example": "i2c-lcd",
+        "verino": "d24ad85",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-lcd",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "lcd1602": "0.1.0"
+        },
+        "example": "i2c-lcd",
+        "verino": "d24ad85",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "Renode 1.17.0",
+        "board": "blackpill-i2c-lcd",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "lcd1602": "0.1.0"
+        },
+        "example": "i2c-lcd",
+        "verino": "d24ad85",
+        "date": "2026-11-30"
+      }
+    ]
+  }
+}

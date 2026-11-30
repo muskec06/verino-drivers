@@ -381,6 +381,48 @@
       ]
     },
     {
+      "name": "lcd1602",
+      "package": "verino-lcd1602",
+      "version": "0.1.0",
+      "description": "16x2 character LCD (HD44780) on a PCF8574 I2C backpack",
+      "license": "Apache-2.0",
+      "keywords": [
+        "display",
+        "lcd",
+        "hd44780",
+        "lcd1602",
+        "pcf8574"
+      ],
+      "path": "drivers/lcd1602",
+      "chips": [
+        "HD44780",
+        "PCF8574",
+        "PCF8574A"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x27",
+        "0x3F"
+      ],
+      "io_voltage": "5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 151595,
+          "ram": 13504
+        },
+        "blackpill_f411ce": {
+          "flash": 9548,
+          "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "lis2dw12",
       "package": "verino-lis2dw12",
       "version": "0.1.0",
