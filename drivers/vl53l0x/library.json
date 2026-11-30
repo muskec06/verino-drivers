@@ -1,0 +1,95 @@
+{
+  "name": "verino-vl53l0x",
+  "version": "0.1.0",
+  "description": "ST VL53L0X time-of-flight distance sensor (I2C); wraps Pololu vl53l0x-arduino through the Verino Arduino layer",
+  "keywords": [
+    "sensor",
+    "distance",
+    "time-of-flight",
+    "tof",
+    "lidar",
+    "vl53l0x",
+    "st"
+  ],
+  "license": "Apache-2.0 AND MIT AND BSD-3-Clause",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x29"
+    ],
+    "io_voltage": "3.3",
+    "chips": [
+      "VL53L0X"
+    ],
+    "arduino": true,
+    "source": "compat: Pololu vl53l0x-arduino (src/pololu, unchanged) on the Verino Arduino layer (custom_verino_arduino = yes)",
+    "test": "sim: Simora spike i2c-vl53l0x against a behavioural model derived from the driver's register use (tests the driver flow, not the chip)",
+    "vendored": [
+      "src/pololu"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 175741,
+        "ram": 14796
+      },
+      "blackpill_f411ce": {
+        "flash": 15800,
+        "ram": 3024
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-i2c-vl53l0x",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "tof": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "7247e89",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-vl53l0x",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "tof": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "7247e89",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-i2c-vl53l0x",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "tof": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "7247e89",
+        "date": "2026-11-30"
+      }
+    ]
+  }
+}

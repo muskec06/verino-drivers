@@ -1,0 +1,6 @@
+The Verino facade (src/vl53l0x.h, src/vl53l0x.cpp, examples/) is licensed under the
+Apache License 2.0 (see the LICENSE file at the root of this repository).
+
+src/pololu/ is an unchanged copy of Pololu vl53l0x-arduino (see src/pololu/UPSTREAM_COMMIT).
+It keeps its own licence, src/pololu/LICENSE: MIT for the Pololu code, and the
+BSD 3-Clause notice of STMicroelectronics for the parts derived from the ST VL53L0X API.

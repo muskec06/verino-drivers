@@ -1201,6 +1201,47 @@
       ]
     },
     {
+      "name": "vl53l0x",
+      "package": "verino-vl53l0x",
+      "version": "0.1.0",
+      "description": "ST VL53L0X time-of-flight distance sensor (I2C); wraps Pololu vl53l0x-arduino through the Verino Arduino layer",
+      "license": "Apache-2.0 AND MIT AND BSD-3-Clause",
+      "keywords": [
+        "sensor",
+        "distance",
+        "time-of-flight",
+        "tof",
+        "lidar",
+        "vl53l0x",
+        "st"
+      ],
+      "path": "drivers/vl53l0x",
+      "chips": [
+        "VL53L0X"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x29"
+      ],
+      "io_voltage": "3.3",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 175741,
+          "ram": 14796
+        },
+        "blackpill_f411ce": {
+          "flash": 15800,
+          "ram": 3024
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ws2812",
       "package": "verino-ws2812",
       "version": "0.1.0",
