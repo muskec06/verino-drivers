@@ -39,8 +39,12 @@ std::optional<Dht::Measurement> Dht::read() {
   return Measurement{(b[2] & 0x80 ? -t : t) / 10.0f, uint16_t(b[0] << 8 | b[1]) / 10.0f};
 }
 
+// A sensor that is still settling may miss the first start signal: one more try after its sampling
+// period (2 s for the DHT22, 1 s for the DHT11) before begin() reports it missing.
 bool Dht::begin() {
   if (pin_.begin() != vr::Err::Ok) return false;
   while (vr::micros() < kPowerUpUs) vr::delay_ms(10);
+  if (read().has_value()) return true;
+  vr::delay_ms(type_ == Type::dht11 ? 1000 : 2000);
   return read().has_value();
 }

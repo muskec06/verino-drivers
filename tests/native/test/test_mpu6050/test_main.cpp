@@ -35,7 +35,8 @@ static void test_other_chip_fails() {
   Mpu6050 imu{bus};
   native::script_load("R 68 75 > 70\n");   // an MPU-6500 answers 70h
   TEST_ASSERT_FALSE(vr::begin(imu));
-  TEST_ASSERT_EQUAL_STRING("[I] VR_SELFTEST MPU6050 FAIL\n[E] MPU6050 failed to start\n", native::log_text());
+  TEST_ASSERT_EQUAL_STRING("[W] MPU6050: WHO_AM_I 70, expected 68\n[I] VR_SELFTEST MPU6050 FAIL\n[E] MPU6050 failed to start\n",
+                           native::log_text());
 }
 
 int main() {

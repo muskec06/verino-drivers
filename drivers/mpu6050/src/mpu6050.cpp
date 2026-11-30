@@ -13,7 +13,11 @@ static constexpr float kGyroLsbPerDps[4] = {131.0f, 65.5f, 32.8f, 16.4f};
 
 bool Mpu6050::begin() {
   uint8_t id = 0;
-  if (dev_.read_reg(kWhoAmI, &id, 1) != vr::Err::Ok || id != kWhoAmIValue) return false;
+  if (dev_.read_reg(kWhoAmI, &id, 1) != vr::Err::Ok) return false;
+  if (id != kWhoAmIValue) {   // another chip at this address (an MPU-6500 answers 70h): say which
+    vr::log::warn("MPU6050: WHO_AM_I %02X, expected 68", id);
+    return false;
+  }
   const uint8_t wake[2] = {kPwrMgmt1, kClockPllXGyro};
   const uint8_t ranges[3] = {kGyroConfig, uint8_t(uint8_t(gyro_) << 3), uint8_t(uint8_t(accel_) << 3)};
   uint8_t back[2] = {0, 0};
