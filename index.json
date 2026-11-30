@@ -160,6 +160,45 @@
       ]
     },
     {
+      "name": "dht",
+      "package": "verino-dht",
+      "version": "0.1.0",
+      "description": "Aosong DHT22 (AM2302) and DHT11 humidity and temperature sensors (single wire)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "humidity",
+        "temperature",
+        "dht22",
+        "dht11",
+        "am2302"
+      ],
+      "path": "drivers/dht",
+      "chips": [
+        "DHT22",
+        "AM2302",
+        "DHT11"
+      ],
+      "bus": "gpio",
+      "io_voltage": "3.3-5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 136471,
+          "ram": 13208
+        },
+        "blackpill_f411ce": {
+          "flash": 9176,
+          "ram": 624
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ds3231",
       "package": "verino-ds3231",
       "version": "0.1.0",
