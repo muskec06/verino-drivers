@@ -73,6 +73,19 @@
         "example": "gpio-dht",
         "verino": "d24ad85",
         "date": "2026-11-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-gpio-dht",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "room": "0.1.0",
+          "shed": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "f30ff46",
+        "date": "2026-11-30"
       }
     ]
   }

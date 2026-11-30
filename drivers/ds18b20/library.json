@@ -51,10 +51,10 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "ds18b20": "0.1.0"
+          "probe": "0.1.0"
         },
         "example": "gpio-ds18b20",
-        "verino": "7247e89",
+        "verino": "f30ff46",
         "date": "2026-11-30"
       },
       {
@@ -63,10 +63,22 @@
         "scenario": "scenario-esp32c3.yaml",
         "simora": "0.0.1",
         "models": {
-          "ds18b20": "0.1.0"
+          "probe": "0.1.0"
         },
         "example": "gpio-ds18b20",
-        "verino": "7247e89",
+        "verino": "f30ff46",
+        "date": "2026-11-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-gpio-ds18b20",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "probe": "0.1.0"
+        },
+        "example": "gpio-ds18b20",
+        "verino": "f30ff46",
         "date": "2026-11-30"
       }
     ]
