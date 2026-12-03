@@ -32,7 +32,7 @@
       "TM1637"
     ],
     "source": "native: written from the Titan Micro TM1637 datasheet; io_voltage as 4-digit modules are sold (3.3-5 V), not from the datasheet",
-    "test": "sim: Simora spikes/tm1637, a workbench session on the ESP32-C3: the display decoded from the pins reads the count the log prints (a bit-order mutant reads blank); the ACK is not answered there",
+    "test": "sim: Simora spikes/tm1637, workbench sessions on the ESP32-C3 (QEMU) and BlackPill (Renode): the display decoded from the pins reads the count the log prints and naks() stays 0 (the engines answer the ACK); a bit-order mutant reads blank",
     "size": {
       "esp32dev": {
         "flash": 137319,
