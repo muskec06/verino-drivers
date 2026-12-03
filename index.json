@@ -311,6 +311,43 @@
       ]
     },
     {
+      "name": "hx711",
+      "package": "verino-hx711",
+      "version": "0.1.0",
+      "description": "HX711 24-bit ADC for load cells (PD_SCK and DOUT pins)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "adc",
+        "load cell",
+        "scale",
+        "weight",
+        "hx711"
+      ],
+      "path": "drivers/hx711",
+      "chips": [
+        "HX711"
+      ],
+      "bus": "gpio",
+      "io_voltage": "2.6-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 137343,
+          "ram": 13224
+        },
+        "blackpill_f411ce": {
+          "flash": 9248,
+          "ram": 656
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ina219",
       "package": "verino-ina219",
       "version": "0.1.0",

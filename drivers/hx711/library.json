@@ -1,0 +1,87 @@
+{
+  "name": "verino-hx711",
+  "version": "0.1.0",
+  "description": "HX711 24-bit ADC for load cells (PD_SCK and DOUT pins)",
+  "keywords": [
+    "sensor",
+    "adc",
+    "load cell",
+    "scale",
+    "weight",
+    "hx711"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "2.6-5.5",
+    "chips": [
+      "HX711"
+    ],
+    "source": "native: written from the Avia Semiconductor HX711 datasheet",
+    "test": "sim: Simora scenarios spikes/gpio-scale (gain 128 and 64, power-down reset; ESP32, ESP32-C3, BlackPill)",
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-gpio-scale",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "scale": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "d10a3de",
+        "date": "2026-12-03"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-gpio-scale",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "scale": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "d10a3de",
+        "date": "2026-12-03"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-gpio-scale",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "scale": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "d10a3de",
+        "date": "2026-12-03"
+      }
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 137343,
+        "ram": 13224
+      },
+      "blackpill_f411ce": {
+        "flash": 9248,
+        "ram": 656
+      }
+    }
+  }
+}

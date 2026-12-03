@@ -28,6 +28,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | sim | written from the datasheet; frames checked from the pin in Simora (QEMU RMT model) |
+| `hx711` | Avia HX711 24-bit ADC for load cells | GPIO | — | sim | written from the datasheet; gain 128/64, power-down reset and readings checked in Simora (ESP32, ESP32-C3, BlackPill) |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
 `drivers.py fetch` bring it along.
