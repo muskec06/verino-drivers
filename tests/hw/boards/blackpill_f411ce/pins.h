@@ -8,4 +8,5 @@ constexpr vr::PinId SPI_CS = 0 * 16 + 4;                                   // PA
 constexpr vr::PinId SONAR_TRIG = 1 * 16 + 0, SONAR_ECHO = 1 * 16 + 1;   // PB0, PB1: GPIO drivers (hcsr04, dht, hx711)
 constexpr vr::PinId DHT_DATA = 1 * 16 + 10;                             // PB10
 constexpr vr::PinId SCALE_SCK = 1 * 16 + 12, SCALE_DOUT = 1 * 16 + 13;  // PB12, PB13
+constexpr vr::PinId DISP_CLK = 1 * 16 + 14, DISP_DIO = 1 * 16 + 15;    // PB14, PB15
 }  // namespace pins

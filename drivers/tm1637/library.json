@@ -1,0 +1,47 @@
+{
+  "name": "verino-tm1637",
+  "version": "0.1.0",
+  "description": "TM1637 7-segment LED display driver (CLK and DIO pins)",
+  "keywords": [
+    "display",
+    "7-segment",
+    "led",
+    "tm1637"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "3.3-5",
+    "chips": [
+      "TM1637"
+    ],
+    "source": "native: written from the Titan Micro TM1637 datasheet; io_voltage as 4-digit modules are sold (3.3-5 V), not from the datasheet",
+    "test": "sim: Simora spikes/tm1637, a workbench session on the ESP32-C3: the display decoded from the pins reads the count the log prints (a bit-order mutant reads blank); the ACK is not answered there",
+    "size": {
+      "esp32dev": {
+        "flash": 137319,
+        "ram": 13208
+      },
+      "blackpill_f411ce": {
+        "flash": 8448,
+        "ram": 660
+      }
+    }
+  }
+}

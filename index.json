@@ -1238,6 +1238,41 @@
       ]
     },
     {
+      "name": "tm1637",
+      "package": "verino-tm1637",
+      "version": "0.1.0",
+      "description": "TM1637 7-segment LED display driver (CLK and DIO pins)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "display",
+        "7-segment",
+        "led",
+        "tm1637"
+      ],
+      "path": "drivers/tm1637",
+      "chips": [
+        "TM1637"
+      ],
+      "bus": "gpio",
+      "io_voltage": "3.3-5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 137319,
+          "ram": 13208
+        },
+        "blackpill_f411ce": {
+          "flash": 8448,
+          "ram": 660
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "vl53l0x",
       "package": "verino-vl53l0x",
       "version": "0.1.0",

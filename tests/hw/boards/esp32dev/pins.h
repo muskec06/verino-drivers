@@ -8,4 +8,5 @@ constexpr vr::PinId SPI_CS = 5;
 constexpr vr::PinId SONAR_TRIG = 25, SONAR_ECHO = 26;   // GPIO drivers (hcsr04, dht, hx711): any free pins
 constexpr vr::PinId DHT_DATA = 27;
 constexpr vr::PinId SCALE_SCK = 32, SCALE_DOUT = 33;
+constexpr vr::PinId DISP_CLK = 16, DISP_DIO = 17;
 }  // namespace pins
