@@ -759,6 +759,51 @@
       ]
     },
     {
+      "name": "mcp23008",
+      "package": "verino-mcp23008",
+      "version": "0.1.0",
+      "description": "Microchip MCP23008 8-bit I/O expander (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "io",
+        "expander",
+        "gpio",
+        "mcp23008"
+      ],
+      "path": "drivers/mcp23008",
+      "chips": [
+        "MCP23008"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27"
+      ],
+      "io_voltage": "1.8-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 153099,
+          "ram": 13504
+        },
+        "blackpill_f411ce": {
+          "flash": 11232,
+          "ram": 892
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "mcp23017",
       "package": "verino-mcp23017",
       "version": "0.2.0",
@@ -795,6 +840,42 @@
         "blackpill_f411ce": {
           "flash": 11160,
           "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "mcp23s17",
+      "package": "verino-mcp23s17",
+      "version": "0.1.0",
+      "description": "Microchip MCP23S17 16-bit I/O expander (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "io",
+        "expander",
+        "gpio",
+        "mcp23s17",
+        "spi"
+      ],
+      "path": "drivers/mcp23s17",
+      "chips": [
+        "MCP23S17"
+      ],
+      "bus": "spi",
+      "io_voltage": "1.8-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 158371,
+          "ram": 14468
+        },
+        "blackpill_f411ce": {
+          "flash": 10332,
+          "ram": 1184
         }
       },
       "platforms": [
@@ -912,6 +993,53 @@
         },
         "blackpill_f411ce": {
           "flash": 12344,
+          "ram": 888
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "pca9555",
+      "package": "verino-pca9555",
+      "version": "0.1.0",
+      "description": "NXP PCA9555 / TI TCA9555 16-bit I/O expander (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "io",
+        "expander",
+        "gpio",
+        "pca9555",
+        "tca9555"
+      ],
+      "path": "drivers/pca9555",
+      "chips": [
+        "PCA9555",
+        "TCA9555"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x20",
+        "0x21",
+        "0x22",
+        "0x23",
+        "0x24",
+        "0x25",
+        "0x26",
+        "0x27"
+      ],
+      "io_voltage": "2.3-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 152999,
+          "ram": 13504
+        },
+        "blackpill_f411ce": {
+          "flash": 11152,
           "ram": 888
         }
       },

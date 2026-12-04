@@ -1,0 +1,48 @@
+{
+  "name": "verino-mcp23s17",
+  "version": "0.1.0",
+  "description": "Microchip MCP23S17 16-bit I/O expander (SPI)",
+  "keywords": [
+    "io",
+    "expander",
+    "gpio",
+    "mcp23s17",
+    "spi"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "spi",
+    "io_voltage": "1.8-5.5",
+    "chips": [
+      "MCP23S17"
+    ],
+    "source": "native: written from the Microchip MCP23017/MCP23S17 datasheet (DS20001952C)",
+    "test": "native: tests/native/test/test_mcp23s17",
+    "size": {
+      "esp32dev": {
+        "flash": 158371,
+        "ram": 14468
+      },
+      "blackpill_f411ce": {
+        "flash": 10332,
+        "ram": 1184
+      }
+    }
+  }
+}

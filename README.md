@@ -22,7 +22,10 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
+| `mcp23008` | Microchip MCP23008 8-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; outputs checked in Simora (ESP32-C3 and BlackPill), interrupts in the native test |
 | `mcp23017` | Microchip MCP23017 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
+| `mcp23s17` | Microchip MCP23S17 16-bit I/O expander | SPI | A2..A0 in the opcode | sim | written from the datasheet; pins and INTA checked in Simora (ESP32-C3 and BlackPill) |
+| `pca9555` | NXP PCA9555 / TI TCA9555 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pins and INT checked in Simora (ESP32-C3 and BlackPill) |
 | `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `tca9548a` | TI TCA9548A 8-channel I2C switch (multiplexer) | I2C | 0x70..0x77 | sim | written from the datasheet; checked in Simora (two SHT3x at 0x44, ESP32-C3 and BlackPill) |
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
