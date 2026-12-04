@@ -1,0 +1,46 @@
+{
+  "name": "verino-hc165",
+  "version": "0.1.0",
+  "description": "74HC165 parallel-in shift register (8 inputs on 3 pins, chainable)",
+  "keywords": [
+    "input",
+    "shift register",
+    "74hc165"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "2.0-6.0",
+    "chips": [
+      "74HC165"
+    ],
+    "source": "native: written from the TI SN74HC165 datasheet",
+    "test": "sim: Simora spikes/shift165 on the ESP32-C3 (QEMU) and BlackPill (Renode) against the engines' 74HC165 model",
+    "size": {
+      "esp32dev": {
+        "flash": 137095,
+        "ram": 13232
+      },
+      "blackpill_f411ce": {
+        "flash": 8040,
+        "ram": 668
+      }
+    }
+  }
+}

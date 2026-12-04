@@ -275,6 +275,40 @@
       ]
     },
     {
+      "name": "hc165",
+      "package": "verino-hc165",
+      "version": "0.1.0",
+      "description": "74HC165 parallel-in shift register (8 inputs on 3 pins, chainable)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "input",
+        "shift register",
+        "74hc165"
+      ],
+      "path": "drivers/hc165",
+      "chips": [
+        "74HC165"
+      ],
+      "bus": "gpio",
+      "io_voltage": "2.0-6.0",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 137095,
+          "ram": 13232
+        },
+        "blackpill_f411ce": {
+          "flash": 8040,
+          "ram": 668
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "hcsr04",
       "package": "verino-hcsr04",
       "version": "0.1.0",
@@ -447,6 +481,42 @@
         "blackpill_f411ce": {
           "flash": 11924,
           "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
+      "name": "keypad",
+      "package": "verino-keypad",
+      "version": "0.1.0",
+      "description": "Key matrix (4x4 and 4x3 membrane keypads) scanned on GPIO pins",
+      "license": "Apache-2.0",
+      "keywords": [
+        "input",
+        "keypad",
+        "keys",
+        "matrix"
+      ],
+      "path": "drivers/keypad",
+      "chips": [
+        "4x4 keypad",
+        "4x3 keypad"
+      ],
+      "bus": "gpio",
+      "io_voltage": "any",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 137387,
+          "ram": 13336
+        },
+        "blackpill_f411ce": {
+          "flash": 8220,
+          "ram": 772
         }
       },
       "platforms": [

@@ -30,6 +30,8 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | sim | written from the datasheet; frames checked from the pin in Simora (QEMU RMT model) |
 | `hx711` | Avia HX711 24-bit ADC for load cells | GPIO | — | sim | written from the datasheet; gain 128/64, power-down reset and readings checked in Simora (ESP32, ESP32-C3, BlackPill) |
 | `tm1637` | Titan Micro TM1637 4/6-digit 7-segment LED display | GPIO | — | sim | written from the datasheet; display frames and the ACK checked in Simora (ESP32-C3, BlackPill) |
+| `keypad` | 4x4 and 4x3 membrane keypads (key matrix) | GPIO | — | sim | written from the matrix wiring; scan and debounce checked in Simora (ESP32, BlackPill) |
+| `hc165` | TI 74HC165 parallel-in shift register (8 inputs, chainable) | GPIO | — | sim | written from the datasheet; checked in Simora against the 74HC165 model (ESP32-C3, BlackPill) |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
 `drivers.py fetch` bring it along.

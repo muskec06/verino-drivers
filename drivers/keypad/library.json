@@ -1,0 +1,48 @@
+{
+  "name": "verino-keypad",
+  "version": "0.1.0",
+  "description": "Key matrix (4x4 and 4x3 membrane keypads) scanned on GPIO pins",
+  "keywords": [
+    "input",
+    "keypad",
+    "keys",
+    "matrix"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "gpio",
+    "io_voltage": "any",
+    "chips": [
+      "4x4 keypad",
+      "4x3 keypad"
+    ],
+    "source": "native: a switch matrix, no chip; scan and debounce as in the header",
+    "test": "sim: Simora spikes/keypad on the ESP32 (QEMU) and BlackPill (Renode), keys 5, #, A, 1 from the engines' key matrix model",
+    "size": {
+      "esp32dev": {
+        "flash": 137387,
+        "ram": 13336
+      },
+      "blackpill_f411ce": {
+        "flash": 8220,
+        "ram": 772
+      }
+    }
+  }
+}
