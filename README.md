@@ -24,6 +24,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `sht3x` | Sensirion SHT30/31/35 temperature, humidity | I2C | 0x44, 0x45 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
 | `mcp23017` | Microchip MCP23017 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
 | `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
+| `tca9548a` | TI TCA9548A 8-channel I2C switch (multiplexer) | I2C | 0x70..0x77 | sim | written from the datasheet; checked in Simora (two SHT3x at 0x44, ESP32-C3 and BlackPill) |
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |

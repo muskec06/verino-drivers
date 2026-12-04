@@ -1,0 +1,57 @@
+{
+  "name": "verino-tca9548a",
+  "version": "0.1.0",
+  "description": "TI TCA9548A 8-channel I2C switch (multiplexer)",
+  "keywords": [
+    "i2c",
+    "multiplexer",
+    "switch",
+    "tca9548a"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "io_voltage": "1.65-5.5",
+    "chips": [
+      "TCA9548A"
+    ],
+    "source": "native: written from the TI TCA9548A datasheet (SCPS207)",
+    "test": "native: tests/native/test/test_tca9548a",
+    "i2c_addresses": [
+      "0x70",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 152751,
+        "ram": 13512
+      },
+      "blackpill_f411ce": {
+        "flash": 10956,
+        "ram": 892
+      }
+    }
+  }
+}
