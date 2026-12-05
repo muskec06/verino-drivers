@@ -43,13 +43,15 @@ bool Quectel::next_line(uint32_t deadline) {
 
 // URCs from the TCP/IP note 2.5 and the registration URCs; the rest of a line is not a URC.
 bool Quectel::urc(const char* l) {
-  if (starts(l, "+QIURC: \"recv\",")) {
-    int id = atoi(l + 15);
+  // TCP (TCP/IP note 2.5) and TLS (SSL note 2.3) sockets share the ids; the URCs differ only in their prefix
+  const char* rest = starts(l, "+QIURC: ") ? l + 8 : starts(l, "+QSSLURC: ") ? l + 10 : nullptr;
+  if (rest && starts(rest, "\"recv\",")) {
+    int id = atoi(rest + 7);
     if (id >= 0 && id < kSockets) sock_[id].data = true;
     return true;
   }
-  if (starts(l, "+QIURC: \"closed\",")) {
-    int id = atoi(l + 17);
+  if (rest && starts(rest, "\"closed\",")) {
+    int id = atoi(rest + 9);
     if (id >= 0 && id < kSockets) sock_[id].closed = true;
     return true;
   }
@@ -58,14 +60,14 @@ bool Quectel::urc(const char* l) {
     for (auto& s : sock_) if (s.open) s.closed = true;
     return true;
   }
-  if (starts(l, "+QIOPEN: ")) {
-    int id = atoi(l + 9);
+  if (starts(l, "+QIOPEN: ") || starts(l, "+QSSLOPEN: ")) {
+    int id = atoi(l + (l[2] == 'I' ? 9 : 11));
     const char* comma = strchr(l, ',');
     if (id >= 0 && id < kSockets && comma) open_result_[id] = atoi(comma + 1);
     return true;
   }
   if (mqtt_urc(l)) return true;
-  return starts(l, "+QIURC:") || starts(l, "+CREG: ") || starts(l, "+CEREG: ") || starts(l, "+CGREG: ") ||
+  return starts(l, "+QIURC:") || starts(l, "+QSSLURC:") || starts(l, "+CREG: ") || starts(l, "+CEREG: ") || starts(l, "+CGREG: ") ||
          starts(l, "+CPIN: ") || starts(l, "+QIND:") || starts(l, "+QUSIM:") || strcmp(l, "RDY") == 0;
 }
 
@@ -204,6 +206,32 @@ Quectel::Status Quectel::open(uint8_t id, const char* host, uint16_t port, uint3
   if (id >= kSockets) return Status::Error;
   char cmd[128];
   vr::format(cmd, sizeof cmd, "AT+QIOPEN=1,%u,\"TCP\",\"%s\",%u,0,0", id, host, port);
+  return finish_open(id, cmd, timeout_ms, false);
+}
+
+Quectel::Status Quectel::ssl_config(uint8_t ctx, uint8_t seclevel, const char* cacert, const char* clientcert,
+                                    const char* clientkey) {
+  char cmd[120];
+  vr::format(cmd, sizeof cmd, "AT+QSSLCFG=\"seclevel\",%u,%u", ctx, seclevel);
+  Status s = command(cmd, nullptr, nullptr, 0, 300);
+  const char* names[3] = {"cacert", "clientcert", "clientkey"};
+  const char* paths[3] = {cacert, clientcert, clientkey};
+  for (int i = 0; i < 3 && s == Status::Ok; i++) {
+    if (!paths[i]) continue;
+    vr::format(cmd, sizeof cmd, "AT+QSSLCFG=\"%s\",%u,\"%s\"", names[i], ctx, paths[i]);
+    s = command(cmd, nullptr, nullptr, 0, 300);
+  }
+  return s;
+}
+
+Quectel::Status Quectel::open_tls(uint8_t id, uint8_t ctx, const char* host, uint16_t port, uint32_t timeout_ms) {
+  if (id >= kSockets) return Status::Error;
+  char cmd[128];
+  vr::format(cmd, sizeof cmd, "AT+QSSLOPEN=1,%u,%u,\"%s\",%u,0", ctx, id, host, port);
+  return finish_open(id, cmd, timeout_ms, true);
+}
+
+Quectel::Status Quectel::finish_open(uint8_t id, const char* cmd, uint32_t timeout_ms, bool tls) {
   open_result_[id] = -1;
   uint32_t deadline = vr::millis() + timeout_ms;
   Status s = command(cmd, nullptr, nullptr, 0, 5000);
@@ -216,7 +244,7 @@ Quectel::Status Quectel::open(uint8_t id, const char* host, uint16_t port, uint3
   int err = -1;
   if (!wait_open_urc(id, deadline, &err)) {   // note 2.4.7: no URC in time -> close the socket
     char c[24];
-    vr::format(c, sizeof c, "AT+QICLOSE=%u", id);
+    vr::format(c, sizeof c, tls ? "AT+QSSLCLOSE=%u" : "AT+QICLOSE=%u", id);
     command(c, nullptr, nullptr, 0, 10000);
     return Status::Timeout;
   }
@@ -226,13 +254,14 @@ Quectel::Status Quectel::open(uint8_t id, const char* host, uint16_t port, uint3
   }
   sock_[id] = Sock{};
   sock_[id].open = true;
+  sock_[id].tls = tls;
   return Status::Ok;
 }
 
 int Quectel::send(uint8_t id, const uint8_t* data, size_t n, uint32_t timeout_ms) {
   if (!connected(id) || n == 0 || n > kMaxSend) return -1;
   char cmd[32];
-  vr::format(cmd, sizeof cmd, "AT+QISEND=%u,%u", id, static_cast<unsigned>(n));
+  vr::format(cmd, sizeof cmd, sock_[id].tls ? "AT+QSSLSEND=%u,%u" : "AT+QISEND=%u,%u", id, static_cast<unsigned>(n));
   poll();
   write_line(cmd);
   uint32_t deadline = vr::millis() + timeout_ms;
@@ -268,12 +297,13 @@ int Quectel::read(uint8_t id, uint8_t* buf, size_t n, uint32_t timeout_ms) {
   if (!sock_[id].data) return sock_[id].closed ? -1 : 0;
   if (n > kMaxRead) n = kMaxRead;
   char cmd[32];
-  vr::format(cmd, sizeof cmd, "AT+QIRD=%u,%u", id, static_cast<unsigned>(n));
+  bool tls = sock_[id].tls;   // +QSSLRECV: <n> frames the bytes like +QIRD (SSL note 2.2.4)
+  vr::format(cmd, sizeof cmd, tls ? "AT+QSSLRECV=%u,%u" : "AT+QIRD=%u,%u", id, static_cast<unsigned>(n));
   write_line(cmd);
   uint32_t deadline = vr::millis() + 5000;
   int len = -1;
   while (len < 0 && next_line(deadline)) {
-    if (starts(line_, "+QIRD: ")) len = atoi(line_ + 7);
+    if (starts(line_, tls ? "+QSSLRECV: " : "+QIRD: ")) len = atoi(line_ + (tls ? 11 : 7));
     else if (strcmp(line_, "ERROR") == 0 || starts(line_, "+CME ERROR: ")) return -1;
     else urc(line_);
   }
@@ -290,7 +320,7 @@ int Quectel::read(uint8_t id, uint8_t* buf, size_t n, uint32_t timeout_ms) {
 Quectel::Status Quectel::close(uint8_t id, uint32_t timeout_ms) {
   if (id >= kSockets) return Status::Error;
   char cmd[24];
-  vr::format(cmd, sizeof cmd, "AT+QICLOSE=%u", id);
+  vr::format(cmd, sizeof cmd, sock_[id].tls ? "AT+QSSLCLOSE=%u" : "AT+QICLOSE=%u", id);
   Status s = command(cmd, nullptr, nullptr, 0, timeout_ms);
   sock_[id] = Sock{};
   return s;
@@ -382,6 +412,13 @@ Quectel::Status Quectel::mqtt_config(uint8_t idx, uint16_t keepalive_s, uint8_t 
   Status s = command(cmd, nullptr, nullptr, 0, 300);
   if (s != Status::Ok) return s;
   vr::format(cmd, sizeof cmd, "AT+QMTCFG=\"timeout\",%u,%u,%u,0", idx, pkt_timeout_s, retries);
+  return command(cmd, nullptr, nullptr, 0, 300);
+}
+
+Quectel::Status Quectel::mqtt_tls(uint8_t idx, uint8_t ctx) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[40];
+  vr::format(cmd, sizeof cmd, "AT+QMTCFG=\"ssl\",%u,1,%u", idx, ctx);
   return command(cmd, nullptr, nullptr, 0, 300);
 }
 

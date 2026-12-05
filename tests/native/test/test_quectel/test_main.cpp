@@ -175,6 +175,27 @@ static void test_mqtt_qos1_failure_after_the_resend_notice() {
   done(s);
 }
 
+static void test_tls_socket_and_handshake_failure() {
+  Session s = start(kTls);
+  native::uart_on_write(2, on_write, &s);
+  Quectel m{uart};
+  TEST_ASSERT_TRUE(m.begin(2000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.ssl_config(1, 1, "UFS:ca.pem"));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.open_tls(2, 1, "api.example.com", 443, 5000));
+  TEST_ASSERT_EQUAL(4, m.send(2, "ping"));                 // QSSLSEND, not QISEND
+  uint8_t buf[64];
+  TEST_ASSERT_EQUAL(4, m.read(2, buf, sizeof buf));        // QSSLRECV framing
+  TEST_ASSERT_EQUAL_MEMORY("pong", buf, 4);
+  TEST_ASSERT_EQUAL(0, m.read(2, buf, sizeof buf));
+  m.poll();
+  TEST_ASSERT_FALSE(m.connected(2));                       // +QSSLURC: "closed"
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.close(2));      // QSSLCLOSE
+  TEST_ASSERT_EQUAL(Quectel::Status::Error, m.open_tls(3, 1, "api.example.com", 80, 5000));
+  TEST_ASSERT_EQUAL(579, m.last_error());
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_tls(1, 1));
+  done(s);
+}
+
 static void test_silent_module_times_out() {
   Quectel m{uart};
   uint32_t t0 = vr::millis();
@@ -192,6 +213,7 @@ int main() {
   RUN_TEST(test_mqtt_connect_publish_receive_and_loss);
   RUN_TEST(test_mqtt_refused_connection_reports_the_return_code);
   RUN_TEST(test_mqtt_qos1_failure_after_the_resend_notice);
+  RUN_TEST(test_tls_socket_and_handshake_failure);
   RUN_TEST(test_silent_module_times_out);
   return UNITY_END();
 }

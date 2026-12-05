@@ -48,6 +48,12 @@ class Quectel {
 
   // TCP client in buffer access mode. open() waits for +QIOPEN (up to 150 s, note 2.4.7).
   Status open(uint8_t id, const char* host, uint16_t port, uint32_t timeout_ms = 150000);
+  // TLS (EC200U&EG915U SSL Application Note V1.1): an SSL context 0..5 (seclevel 0 none, 1 server, 2 server and
+  // client; certificate paths are module files such as "UFS:ca.pem"; nullptr leaves one unset), then a TLS
+  // socket that send(), read() and close() use like a TCP one. Last error 579: the handshake failed.
+  Status ssl_config(uint8_t ctx, uint8_t seclevel, const char* cacert = nullptr, const char* clientcert = nullptr,
+                    const char* clientkey = nullptr);
+  Status open_tls(uint8_t id, uint8_t ctx, const char* host, uint16_t port, uint32_t timeout_ms = 150000);
   int send(uint8_t id, const uint8_t* data, size_t n, uint32_t timeout_ms = 5000);   // bytes, -1 on error
   int send(uint8_t id, const char* text, uint32_t timeout_ms = 5000);
   // Bytes the module holds for the socket, read into buf (at most n, at most kMaxRead per call); 0 when none,
@@ -64,6 +70,7 @@ class Quectel {
   // Before mqtt_open: keep-alive in s (0..3600, default 120) and the packet timeout in s with its retries
   // (1..60 and 0..10, default 5 and 3): a QoS 1 packet without its ACK fails after pkt_timeout x (1 + retries).
   Status mqtt_config(uint8_t idx, uint16_t keepalive_s, uint8_t pkt_timeout_s = 5, uint8_t retries = 3);
+  Status mqtt_tls(uint8_t idx, uint8_t ctx);   // before mqtt_open: TLS with that SSL context (ssl_config)
   Status mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms = 120000);
   Status mqtt_connect(uint8_t idx, const char* client_id, const char* user = nullptr, const char* password = nullptr,
                       uint32_t timeout_ms = 20000);
@@ -97,6 +104,7 @@ class Quectel {
     bool open = false;
     bool closed = false;       // +QIURC: "closed" seen
     bool data = false;         // +QIURC: "recv" seen and not read empty since
+    bool tls = false;          // opened with AT+QSSLOPEN: QSSLSEND / QSSLRECV / QSSLCLOSE
   };
   void write_line(const char* cmd);
   bool next_line(uint32_t deadline);       // a line into line_ (without CR/LF); false on timeout
@@ -104,6 +112,7 @@ class Quectel {
   Status command(const char* cmd, const char* prefix, char* out, size_t out_n, uint32_t timeout_ms);
   Status final_status(const char* l);
   bool wait_open_urc(uint8_t id, uint32_t deadline, int* err);
+  Status finish_open(uint8_t id, const char* cmd, uint32_t timeout_ms, bool tls);
   static bool expired(uint32_t deadline);
 
   vr::Uart& uart_;

@@ -85,6 +85,23 @@ static const Step kMqttDropped[] = {
     {"AT+QMTCLOSE=0\r", "\r\nOK\r\n\r\n+QMTCLOSE: 0,0\r\n"},
 };
 
+static const Step kTls[] = {
+    {"AT\r", "AT\r\r\nOK\r\n"},
+    {"ATE0\r", "ATE0\r\r\nOK\r\n"},
+    {"AT+CMEE=1\r", "\r\nOK\r\n"},
+    {"AT+QISDE=0\r", "\r\nOK\r\n"},
+    {"AT+QSSLCFG=\"seclevel\",1,1\r", "\r\nOK\r\n"},
+    {"AT+QSSLCFG=\"cacert\",1,\"UFS:ca.pem\"\r", "\r\nOK\r\n"},
+    {"AT+QSSLOPEN=1,1,2,\"api.example.com\",443,0\r", "\r\nOK\r\n\r\n+QSSLOPEN: 2,0\r\n"},
+    {"AT+QSSLSEND=2,4\r", "\r\n>"},
+    {"ping", "\r\nSEND OK\r\n\r\n+QSSLURC: \"recv\",2\r\n"},
+    {"AT+QSSLRECV=2,64\r", "\r\n+QSSLRECV: 4\r\npong\r\n\r\nOK\r\n"},
+    {"AT+QSSLRECV=2,64\r", "\r\n+QSSLRECV: 0\r\n\r\nOK\r\n\r\n+QSSLURC: \"closed\",2\r\n"},
+    {"AT+QSSLCLOSE=2\r", "\r\nOK\r\n"},
+    {"AT+QSSLOPEN=1,1,3,\"api.example.com\",80,0\r", "\r\nOK\r\n\r\n+QSSLOPEN: 3,579\r\n"},
+    {"AT+QMTCFG=\"ssl\",1,1,1\r", "\r\nOK\r\n"},
+};
+
 static const Step kNetworkLost[] = {
     {"AT\r", "AT\r\r\nOK\r\n"},
     {"ATE0\r", "ATE0\r\r\nOK\r\n"},
