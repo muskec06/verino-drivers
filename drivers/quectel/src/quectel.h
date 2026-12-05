@@ -67,9 +67,8 @@ class Quectel {
   Status mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms = 120000);
   Status mqtt_connect(uint8_t idx, const char* client_id, const char* user = nullptr, const char* password = nullptr,
                       uint32_t timeout_ms = 20000);
-  // QoS 1 waits for the server's ACK: Error with last_error() 2 when the module gave up (a connection the
-  // network dropped without a word looks like this; QoS 0 never notices). The default timeout covers the
-  // module's 5 s x 4 tries.
+  // QoS 1 waits for the server's ACK: Error with last_error() 2 when the module gave up after its retries.
+  // The default timeout covers the module's 5 s x 4 tries.
   Status mqtt_subscribe(uint8_t idx, const char* topic, uint8_t qos = 0, uint32_t timeout_ms = 30000);
   Status mqtt_publish(uint8_t idx, const char* topic, const char* payload, uint8_t qos = 0, bool retain = false,
                       uint32_t timeout_ms = 30000);
