@@ -1,0 +1,53 @@
+{
+  "name": "verino-quectel",
+  "version": "0.1.0",
+  "description": "Quectel LTE modules over AT with the module's TCP/IP stack: EG91xN (EG915N, EC200N/A) and EC200U (EC200U, EG915U)",
+  "keywords": [
+    "lte",
+    "cellular",
+    "modem",
+    "quectel",
+    "eg915n",
+    "ec200u"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "uart",
+    "io_voltage": "1.8",
+    "chips": [
+      "EG915N",
+      "EC200N",
+      "EC200A",
+      "EC200U",
+      "EG915U"
+    ],
+    "source": "native: written from the Quectel EG91xN AT Commands Manual V1.5 and the EC200U&EG915U TCP/IP Application Note V1.1",
+    "test": "native: tests/native/test/test_quectel",
+    "size": {
+      "esp32dev": {
+        "flash": 156343,
+        "ram": 13448
+      },
+      "blackpill_f411ce": {
+        "flash": 12396,
+        "ram": 1984
+      }
+    }
+  }
+}

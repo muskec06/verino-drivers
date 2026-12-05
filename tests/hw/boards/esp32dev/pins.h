@@ -12,4 +12,5 @@ constexpr vr::PinId DISP_CLK = 16, DISP_DIO = 17;
 constexpr vr::PinId PAD_R1 = 13, PAD_R2 = 14, PAD_R3 = 15, PAD_R4 = 2;    // keypad rows
 constexpr vr::PinId PAD_C1 = 4, PAD_C2 = 12, PAD_C3 = 26, PAD_C4 = 27;   // keypad columns (pull-ups: not 34-39)
 constexpr vr::PinId KEYS_SH_LD = 16, KEYS_CLK = 17, KEYS_QH = 34;      // 74HC165
+constexpr vr::UartBus UART_MODEM{2, 17, 16};       // U2TXD=GPIO17, U2RXD=GPIO16 (quectel)
 }  // namespace pins

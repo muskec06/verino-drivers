@@ -27,6 +27,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `mcp23s17` | Microchip MCP23S17 16-bit I/O expander | SPI | A2..A0 in the opcode | sim | written from the datasheet; pins and INTA checked in Simora (ESP32-C3 and BlackPill) |
 | `pca9555` | NXP PCA9555 / TI TCA9555 16-bit I/O expander | I2C | 0x20..0x27 | sim | written from the datasheet; pins and INT checked in Simora (ESP32-C3 and BlackPill) |
 | `pcf8574` | NXP PCF8574/A 8-bit I/O expander | I2C | 0x20..0x27, 0x38..0x3F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
+| `quectel` | Quectel LTE Cat 1 over AT (EG91xN: EG915N, EC200N/A; EC200U, EG915U), the module's TCP stack | UART | - | sim | written from the AT manual and TCP/IP note; checked in Simora against its modem model (ESP32 and BlackPill), reconnect after coverage loss |
 | `tca9548a` | TI TCA9548A 8-channel I2C switch (multiplexer) | I2C | 0x70..0x77 | sim | written from the datasheet; checked in Simora (two SHT3x at 0x44, ESP32-C3 and BlackPill) |
 | `bh1750` | ROHM BH1750 ambient light, lux | I2C | 0x23, 0x5C | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |

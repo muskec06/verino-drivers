@@ -12,4 +12,5 @@ constexpr vr::PinId DISP_CLK = 1 * 16 + 14, DISP_DIO = 1 * 16 + 15;    // PB14, 
 constexpr vr::PinId PAD_R1 = 0 * 16 + 0, PAD_R2 = 0 * 16 + 1, PAD_R3 = 0 * 16 + 2, PAD_R4 = 0 * 16 + 3;  // PA0..PA3
 constexpr vr::PinId PAD_C1 = 0 * 16 + 8, PAD_C2 = 0 * 16 + 9, PAD_C3 = 0 * 16 + 10, PAD_C4 = 0 * 16 + 15;  // PA8..PA10, PA15
 constexpr vr::PinId KEYS_SH_LD = 1 * 16 + 12, KEYS_CLK = 1 * 16 + 13, KEYS_QH = 1 * 16 + 14;  // PB12..PB14
+constexpr vr::UartBus UART_MODEM{2, 0 * 16 + 2, 0 * 16 + 3};   // USART2: TX=PA2, RX=PA3 (quectel)
 }  // namespace pins
