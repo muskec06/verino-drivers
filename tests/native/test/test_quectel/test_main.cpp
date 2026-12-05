@@ -125,6 +125,41 @@ static void test_pdp_loss_closes_sockets() {
   done(s);
 }
 
+static void test_mqtt_connect_publish_receive_and_loss() {
+  Session s = start(kMqtt);
+  native::uart_on_write(2, on_write, &s);
+  Quectel m{uart};
+  TEST_ASSERT_TRUE(m.begin(2000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_open(0, "broker.example.com", 1883, 5000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_connect(0, "dev1"));
+  TEST_ASSERT_TRUE(m.mqtt_connected(0));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_subscribe(0, "cmd/#", 1));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_publish(0, "tele/t", "21.5"));
+  const char* topic = nullptr;
+  const char* payload = nullptr;
+  TEST_ASSERT_TRUE(m.mqtt_message(0, &topic, &payload));   // the URC came with the publish answer
+  TEST_ASSERT_EQUAL_STRING("cmd/led", topic);
+  TEST_ASSERT_EQUAL_STRING("on, please", payload);         // a comma inside the payload stays
+  TEST_ASSERT_FALSE(m.mqtt_message(0, &topic, &payload));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_publish(0, "tele/t", "ok", 1));   // QoS 1: msgid 2
+  TEST_ASSERT_EQUAL(20, m.csq());
+  TEST_ASSERT_FALSE(m.mqtt_connected(0));                  // +QMTSTAT arrived inside the CSQ answer
+  TEST_ASSERT_EQUAL(Quectel::Status::Closed, m.mqtt_publish(0, "tele/t", "x"));
+  done(s);
+}
+
+static void test_mqtt_refused_connection_reports_the_return_code() {
+  Session s = start(kMqttRefused);
+  native::uart_on_write(2, on_write, &s);
+  Quectel m{uart};
+  TEST_ASSERT_TRUE(m.begin(2000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_open(1, "b", 1883, 5000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Error, m.mqtt_connect(1, "dev2", "user", "bad"));
+  TEST_ASSERT_EQUAL(4, m.last_error());
+  TEST_ASSERT_FALSE(m.mqtt_connected(1));
+  done(s);
+}
+
 static void test_silent_module_times_out() {
   Quectel m{uart};
   uint32_t t0 = vr::millis();
@@ -139,6 +174,8 @@ int main() {
   RUN_TEST(test_full_send_buffer_fails_at_once);
   RUN_TEST(test_no_sim_is_its_own_status);
   RUN_TEST(test_pdp_loss_closes_sockets);
+  RUN_TEST(test_mqtt_connect_publish_receive_and_loss);
+  RUN_TEST(test_mqtt_refused_connection_reports_the_return_code);
   RUN_TEST(test_silent_module_times_out);
   return UNITY_END();
 }

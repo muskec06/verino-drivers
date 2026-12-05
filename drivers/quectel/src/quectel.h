@@ -56,10 +56,37 @@ class Quectel {
   bool connected(uint8_t id) const { return id < kSockets && sock_[id].open && !sock_[id].closed; }
   Status close(uint8_t id, uint32_t timeout_ms = 10000);
 
+  // MQTT client of the module (MQTT application notes of both families; defaults MQTT 3.1, keep-alive 120 s,
+  // clean session, received messages inside the +QMTRECV URC). Client index 0..kMqttClients-1. Each call waits
+  // for the module's result URC; last_error() then holds its <result> or CONNACK <ret_code>.
+  static constexpr uint8_t kMqttClients = 2;
+  static constexpr uint16_t kMaxPayload = 160;   // received payloads are cut to this (the URC line is limited)
+  Status mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms = 120000);
+  Status mqtt_connect(uint8_t idx, const char* client_id, const char* user = nullptr, const char* password = nullptr,
+                      uint32_t timeout_ms = 20000);
+  Status mqtt_subscribe(uint8_t idx, const char* topic, uint8_t qos = 0, uint32_t timeout_ms = 20000);
+  Status mqtt_publish(uint8_t idx, const char* topic, const char* payload, uint8_t qos = 0, bool retain = false,
+                      uint32_t timeout_ms = 20000);
+  Status mqtt_disconnect(uint8_t idx, uint32_t timeout_ms = 30000);
+  bool mqtt_connected(uint8_t idx) const { return idx < kMqttClients && mqtt_[idx].connected; }
+  // A message the server published to a subscription: true once, topic and payload stay valid until the next
+  // poll or command. Only the latest message is kept; read it every loop.
+  bool mqtt_message(uint8_t idx, const char** topic, const char** payload);
+
   void poll();                 // take pending URCs without sending a command
   int last_error() const { return last_error_; }   // CME code or TCP/IP <err> (e.g. 566 connect failed)
 
  private:
+  struct Mqtt {
+    bool connected = false;
+    bool message = false;
+    int open = -2, conn = -2, ret = 0, sub = -2, pub = -2, disc = -2;   // -2: no URC yet
+    uint16_t sub_id = 0, pub_id = 0;
+    char topic[64] = {};
+    char payload[kMaxPayload + 1] = {};
+  };
+  bool wait_mqtt(int Mqtt::*field, uint8_t idx, uint32_t deadline);
+  bool mqtt_urc(const char* l);
   struct Sock {
     bool open = false;
     bool closed = false;       // +QIURC: "closed" seen
@@ -76,9 +103,11 @@ class Quectel {
   vr::Uart& uart_;
   Family family_;
   Sock sock_[kSockets];
-  char line_[96];
+  char line_[256];
   uint8_t len_ = 0;
   int last_error_ = 0;
   bool pdp_lost_ = false;
   int open_result_[kSockets] = {-1, -1, -1, -1};   // <err> of +QIOPEN, -1 until it comes
+  Mqtt mqtt_[kMqttClients];
+  uint16_t msgid_ = 0;
 };

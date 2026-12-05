@@ -64,6 +64,7 @@ bool Quectel::urc(const char* l) {
     if (id >= 0 && id < kSockets && comma) open_result_[id] = atoi(comma + 1);
     return true;
   }
+  if (mqtt_urc(l)) return true;
   return starts(l, "+QIURC:") || starts(l, "+CREG: ") || starts(l, "+CEREG: ") || starts(l, "+CGREG: ") ||
          starts(l, "+CPIN: ") || starts(l, "+QIND:") || starts(l, "+QUSIM:") || strcmp(l, "RDY") == 0;
 }
@@ -293,4 +294,187 @@ Quectel::Status Quectel::close(uint8_t id, uint32_t timeout_ms) {
   Status s = command(cmd, nullptr, nullptr, 0, timeout_ms);
   sock_[id] = Sock{};
   return s;
+}
+
+// --- MQTT ---------------------------------------------------------------------------------------------------
+// URCs: +QMTOPEN: <idx>,<result>  +QMTCONN: <idx>,<result>[,<ret_code>]  +QMTSUB: <idx>,<msgid>,<result>[,..]
+// +QMTPUBEX: <idx>,<msgid>,<result>  +QMTDISC: <idx>,<result>  +QMTSTAT: <idx>,<err_code>
+// +QMTRECV: <idx>,<msgid>,"<topic>","<payload>" (recv/mode 0, no length: the defaults of both notes).
+namespace {
+const char* field(const char* l, int n) {   // after the n-th comma
+  for (; n > 0 && l; n--) {
+    l = strchr(l, ',');
+    if (l) l++;
+  }
+  return l;
+}
+}  // namespace
+
+bool Quectel::mqtt_urc(const char* l) {
+  struct { const char* p; int Mqtt::*f; int at; } simple[] = {
+      {"+QMTOPEN: ", &Mqtt::open, 1}, {"+QMTDISC: ", &Mqtt::disc, 1}};
+  for (auto& s : simple) {
+    if (!starts(l, s.p)) continue;
+    int idx = atoi(l + strlen(s.p));
+    const char* v = field(l, s.at);
+    if (idx >= 0 && idx < kMqttClients && v) mqtt_[idx].*(s.f) = atoi(v);
+    return true;
+  }
+  int idx = -1;
+  if (starts(l, "+QMTCONN: ")) {
+    idx = atoi(l + 10);
+    if (idx < 0 || idx >= kMqttClients) return true;
+    const char* r = field(l, 1);
+    const char* c = field(l, 2);
+    mqtt_[idx].ret = c ? atoi(c) : 0;
+    mqtt_[idx].conn = r ? atoi(r) : 2;
+    mqtt_[idx].connected = mqtt_[idx].conn == 0 && mqtt_[idx].ret == 0;
+    return true;
+  }
+  if (starts(l, "+QMTSUB: ") || starts(l, "+QMTPUBEX: ")) {
+    bool sub = l[4] == 'S';
+    idx = atoi(l + (sub ? 9 : 11));
+    const char* id = field(l, 1);
+    const char* r = field(l, 2);
+    if (idx < 0 || idx >= kMqttClients || !id || !r) return true;
+    if (sub && static_cast<uint16_t>(atoi(id)) == mqtt_[idx].sub_id) mqtt_[idx].sub = atoi(r);
+    if (!sub && static_cast<uint16_t>(atoi(id)) == mqtt_[idx].pub_id) mqtt_[idx].pub = atoi(r);
+    return true;
+  }
+  if (starts(l, "+QMTSTAT: ")) {
+    idx = atoi(l + 10);
+    if (idx >= 0 && idx < kMqttClients) mqtt_[idx].connected = false;
+    return true;
+  }
+  if (starts(l, "+QMTRECV: ")) {
+    idx = atoi(l + 10);
+    const char* q1 = strchr(l, '"');
+    const char* q2 = q1 ? strchr(q1 + 1, '"') : nullptr;
+    const char* p1 = q2 ? strchr(q2 + 1, '"') : nullptr;
+    const char* p2 = strrchr(l, '"');
+    if (idx < 0 || idx >= kMqttClients || !p1 || p2 <= p1) return true;
+    Mqtt& m = mqtt_[idx];
+    size_t tn = static_cast<size_t>(q2 - q1 - 1), pn = static_cast<size_t>(p2 - p1 - 1);
+    if (tn > sizeof m.topic - 1) tn = sizeof m.topic - 1;
+    if (pn > kMaxPayload) pn = kMaxPayload;
+    memcpy(m.topic, q1 + 1, tn);
+    m.topic[tn] = 0;
+    memcpy(m.payload, p1 + 1, pn);
+    m.payload[pn] = 0;
+    m.message = true;
+    return true;
+  }
+  return false;
+}
+
+bool Quectel::wait_mqtt(int Mqtt::*f, uint8_t idx, uint32_t deadline) {
+  while (mqtt_[idx].*f == -2) {
+    if (!next_line(deadline)) return false;
+    urc(line_);
+  }
+  return true;
+}
+
+Quectel::Status Quectel::mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[140];
+  vr::format(cmd, sizeof cmd, "AT+QMTOPEN=%u,\"%s\",%u", idx, host, port);
+  mqtt_[idx] = Mqtt{};
+  uint32_t deadline = vr::millis() + timeout_ms;
+  Status s = command(cmd, nullptr, nullptr, 0, 5000);
+  if (s != Status::Ok) return s;
+  if (!wait_mqtt(&Mqtt::open, idx, deadline)) return Status::Timeout;
+  last_error_ = mqtt_[idx].open;
+  return mqtt_[idx].open == 0 ? Status::Ok : Status::Error;
+}
+
+Quectel::Status Quectel::mqtt_connect(uint8_t idx, const char* client_id, const char* user, const char* password,
+                                      uint32_t timeout_ms) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[200];
+  if (user)
+    vr::format(cmd, sizeof cmd, "AT+QMTCONN=%u,\"%s\",\"%s\",\"%s\"", idx, client_id, user, password ? password : "");
+  else
+    vr::format(cmd, sizeof cmd, "AT+QMTCONN=%u,\"%s\"", idx, client_id);
+  mqtt_[idx].conn = -2;
+  uint32_t deadline = vr::millis() + timeout_ms;
+  Status s = command(cmd, nullptr, nullptr, 0, 5000);
+  if (s != Status::Ok) return s;
+  if (!wait_mqtt(&Mqtt::conn, idx, deadline)) return Status::Timeout;
+  last_error_ = mqtt_[idx].conn != 0 ? mqtt_[idx].conn : mqtt_[idx].ret;
+  return mqtt_[idx].connected ? Status::Ok : Status::Error;
+}
+
+Quectel::Status Quectel::mqtt_subscribe(uint8_t idx, const char* topic, uint8_t qos, uint32_t timeout_ms) {
+  if (!mqtt_connected(idx)) return Status::Closed;
+  uint16_t id = ++msgid_ ? msgid_ : ++msgid_;   // 1..65535 (note 3.3.6)
+  char cmd[120];
+  vr::format(cmd, sizeof cmd, "AT+QMTSUB=%u,%u,\"%s\",%u", idx, id, topic, qos);
+  mqtt_[idx].sub = -2;
+  mqtt_[idx].sub_id = id;
+  uint32_t deadline = vr::millis() + timeout_ms;
+  Status s = command(cmd, nullptr, nullptr, 0, 5000);
+  if (s != Status::Ok) return s;
+  if (!wait_mqtt(&Mqtt::sub, idx, deadline)) return Status::Timeout;
+  last_error_ = mqtt_[idx].sub;
+  return mqtt_[idx].sub == 0 ? Status::Ok : Status::Error;
+}
+
+Quectel::Status Quectel::mqtt_publish(uint8_t idx, const char* topic, const char* payload, uint8_t qos, bool retain,
+                                      uint32_t timeout_ms) {
+  if (!mqtt_connected(idx) || qos > 1) return qos > 1 ? Status::Error : Status::Closed;
+  size_t n = strlen(payload);
+  if (n == 0 || n > kMaxRead) return Status::Error;
+  uint16_t id = 0;
+  if (qos) id = ++msgid_ ? msgid_ : ++msgid_;   // 0 only with QoS 0 (note 3.3.8)
+  char cmd[120];
+  vr::format(cmd, sizeof cmd, "AT+QMTPUBEX=%u,%u,%u,%u,\"%s\",%u", idx, id, qos, retain ? 1 : 0, topic,
+             static_cast<unsigned>(n));
+  mqtt_[idx].pub = -2;
+  mqtt_[idx].pub_id = id;
+  poll();
+  write_line(cmd);
+  uint32_t deadline = vr::millis() + timeout_ms;
+  bool prompt = false;
+  while (!prompt && next_line(deadline)) {
+    if (strcmp(line_, ">") == 0) prompt = true;
+    else if (strcmp(line_, "ERROR") == 0 || starts(line_, "+CME ERROR: ")) return final_status(line_);
+    else urc(line_);
+  }
+  if (!prompt) return Status::Timeout;
+  uart_.write(reinterpret_cast<const uint8_t*>(payload), n);
+  Status s = Status::Timeout;
+  while (next_line(deadline)) {
+    if (strcmp(line_, "OK") == 0 || strcmp(line_, "ERROR") == 0 || starts(line_, "+CME ERROR: ")) {
+      s = final_status(line_);
+      break;
+    }
+    urc(line_);
+  }
+  if (s != Status::Ok) return s;
+  if (!wait_mqtt(&Mqtt::pub, idx, deadline)) return Status::Timeout;
+  last_error_ = mqtt_[idx].pub;
+  return mqtt_[idx].pub == 0 ? Status::Ok : Status::Error;
+}
+
+Quectel::Status Quectel::mqtt_disconnect(uint8_t idx, uint32_t timeout_ms) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[24];
+  vr::format(cmd, sizeof cmd, "AT+QMTDISC=%u", idx);
+  mqtt_[idx].disc = -2;
+  uint32_t deadline = vr::millis() + timeout_ms;
+  Status s = command(cmd, nullptr, nullptr, 0, 5000);
+  mqtt_[idx].connected = false;
+  if (s != Status::Ok) return s;
+  return wait_mqtt(&Mqtt::disc, idx, deadline) && mqtt_[idx].disc == 0 ? Status::Ok : Status::Timeout;
+}
+
+bool Quectel::mqtt_message(uint8_t idx, const char** topic, const char** payload) {
+  if (idx >= kMqttClients) return false;
+  poll();
+  if (!mqtt_[idx].message) return false;
+  mqtt_[idx].message = false;
+  *topic = mqtt_[idx].topic;
+  *payload = mqtt_[idx].payload;
+  return true;
 }

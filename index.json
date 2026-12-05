@@ -1206,8 +1206,8 @@
     {
       "name": "quectel",
       "package": "verino-quectel",
-      "version": "0.1.0",
-      "description": "Quectel LTE modules over AT with the module's TCP/IP stack: EG91xN (EG915N, EC200N/A) and EC200U (EC200U, EG915U)",
+      "version": "0.2.0",
+      "description": "Quectel LTE modules over AT with the module's TCP and MQTT clients: EG91xN (EG915N, EC200N/A) and EC200U (EC200U, EG915U)",
       "license": "Apache-2.0",
       "keywords": [
         "lte",
@@ -1230,12 +1230,12 @@
       "level": "sim",
       "size": {
         "esp32dev": {
-          "flash": 156343,
-          "ram": 13448
+          "flash": 157247,
+          "ram": 14128
         },
         "blackpill_f411ce": {
-          "flash": 12396,
-          "ram": 1984
+          "flash": 13336,
+          "ram": 2668
         }
       },
       "platforms": [

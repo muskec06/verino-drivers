@@ -47,6 +47,30 @@ static const Step kNoSim[] = {
     {"AT+CPIN?\r", "\r\n+CME ERROR: 10\r\n"},
 };
 
+static const Step kMqtt[] = {
+    {"AT\r", "AT\r\r\nOK\r\n"},
+    {"ATE0\r", "ATE0\r\r\nOK\r\n"},
+    {"AT+CMEE=1\r", "\r\nOK\r\n"},
+    {"AT+QISDE=0\r", "\r\nOK\r\n"},
+    {"AT+QMTOPEN=0,\"broker.example.com\",1883\r", "\r\nOK\r\n\r\n+QMTOPEN: 0,0\r\n"},
+    {"AT+QMTCONN=0,\"dev1\"\r", "\r\nOK\r\n\r\n+QMTCONN: 0,0,0\r\n"},
+    {"AT+QMTSUB=0,1,\"cmd/#\",1\r", "\r\nOK\r\n\r\n+QMTSUB: 0,1,0,1\r\n"},
+    {"AT+QMTPUBEX=0,0,0,0,\"tele/t\",4\r", "\r\n>"},
+    {"21.5", "\r\nOK\r\n\r\n+QMTPUBEX: 0,0,0\r\n\r\n+QMTRECV: 0,0,\"cmd/led\",\"on, please\"\r\n"},
+    {"AT+QMTPUBEX=0,2,1,0,\"tele/t\",2\r", "\r\n>"},
+    {"ok", "\r\nOK\r\n\r\n+QMTPUBEX: 0,2,0\r\n"},
+    {"AT+CSQ\r", "\r\n+QMTSTAT: 0,1\r\n\r\n+CSQ: 20,99\r\n\r\nOK\r\n"},
+};
+
+static const Step kMqttRefused[] = {
+    {"AT\r", "AT\r\r\nOK\r\n"},
+    {"ATE0\r", "ATE0\r\r\nOK\r\n"},
+    {"AT+CMEE=1\r", "\r\nOK\r\n"},
+    {"AT+QISDE=0\r", "\r\nOK\r\n"},
+    {"AT+QMTOPEN=1,\"b\",1883\r", "\r\nOK\r\n\r\n+QMTOPEN: 1,0\r\n"},
+    {"AT+QMTCONN=1,\"dev2\",\"user\",\"bad\"\r", "\r\nOK\r\n\r\n+QMTCONN: 1,0,4\r\n"},
+};
+
 static const Step kNetworkLost[] = {
     {"AT\r", "AT\r\r\nOK\r\n"},
     {"ATE0\r", "ATE0\r\r\nOK\r\n"},
