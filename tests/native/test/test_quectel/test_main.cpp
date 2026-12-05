@@ -160,6 +160,21 @@ static void test_mqtt_refused_connection_reports_the_return_code() {
   done(s);
 }
 
+static void test_mqtt_qos1_failure_after_the_resend_notice() {
+  Session s = start(kMqttDropped);
+  native::uart_on_write(2, on_write, &s);
+  Quectel m{uart};
+  TEST_ASSERT_TRUE(m.begin(2000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_config(0, 30));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_open(0, "b", 1883, 5000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_connect(0, "dev"));
+  TEST_ASSERT_EQUAL(Quectel::Status::Error, m.mqtt_publish(0, "t", "x", 1));
+  TEST_ASSERT_EQUAL(2, m.last_error());                   // failed to send, not the resend notice (1)
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.mqtt_close(0));
+  TEST_ASSERT_FALSE(m.mqtt_connected(0));
+  done(s);
+}
+
 static void test_silent_module_times_out() {
   Quectel m{uart};
   uint32_t t0 = vr::millis();
@@ -176,6 +191,7 @@ int main() {
   RUN_TEST(test_pdp_loss_closes_sockets);
   RUN_TEST(test_mqtt_connect_publish_receive_and_loss);
   RUN_TEST(test_mqtt_refused_connection_reports_the_return_code);
+  RUN_TEST(test_mqtt_qos1_failure_after_the_resend_notice);
   RUN_TEST(test_silent_module_times_out);
   return UNITY_END();
 }

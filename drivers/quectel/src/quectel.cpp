@@ -312,7 +312,7 @@ const char* field(const char* l, int n) {   // after the n-th comma
 
 bool Quectel::mqtt_urc(const char* l) {
   struct { const char* p; int Mqtt::*f; int at; } simple[] = {
-      {"+QMTOPEN: ", &Mqtt::open, 1}, {"+QMTDISC: ", &Mqtt::disc, 1}};
+      {"+QMTOPEN: ", &Mqtt::open, 1}, {"+QMTDISC: ", &Mqtt::disc, 1}, {"+QMTCLOSE: ", &Mqtt::close, 1}};
   for (auto& s : simple) {
     if (!starts(l, s.p)) continue;
     int idx = atoi(l + strlen(s.p));
@@ -336,7 +336,7 @@ bool Quectel::mqtt_urc(const char* l) {
     idx = atoi(l + (sub ? 9 : 11));
     const char* id = field(l, 1);
     const char* r = field(l, 2);
-    if (idx < 0 || idx >= kMqttClients || !id || !r) return true;
+    if (idx < 0 || idx >= kMqttClients || !id || !r || atoi(r) == 1) return true;   // 1: a resend notice
     if (sub && static_cast<uint16_t>(atoi(id)) == mqtt_[idx].sub_id) mqtt_[idx].sub = atoi(r);
     if (!sub && static_cast<uint16_t>(atoi(id)) == mqtt_[idx].pub_id) mqtt_[idx].pub = atoi(r);
     return true;
@@ -373,6 +373,16 @@ bool Quectel::wait_mqtt(int Mqtt::*f, uint8_t idx, uint32_t deadline) {
     urc(line_);
   }
   return true;
+}
+
+Quectel::Status Quectel::mqtt_config(uint8_t idx, uint16_t keepalive_s, uint8_t pkt_timeout_s, uint8_t retries) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[64];
+  vr::format(cmd, sizeof cmd, "AT+QMTCFG=\"keepalive\",%u,%u", idx, keepalive_s);
+  Status s = command(cmd, nullptr, nullptr, 0, 300);
+  if (s != Status::Ok) return s;
+  vr::format(cmd, sizeof cmd, "AT+QMTCFG=\"timeout\",%u,%u,%u,0", idx, pkt_timeout_s, retries);
+  return command(cmd, nullptr, nullptr, 0, 300);
 }
 
 Quectel::Status Quectel::mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms) {
@@ -467,6 +477,18 @@ Quectel::Status Quectel::mqtt_disconnect(uint8_t idx, uint32_t timeout_ms) {
   mqtt_[idx].connected = false;
   if (s != Status::Ok) return s;
   return wait_mqtt(&Mqtt::disc, idx, deadline) && mqtt_[idx].disc == 0 ? Status::Ok : Status::Timeout;
+}
+
+Quectel::Status Quectel::mqtt_close(uint8_t idx, uint32_t timeout_ms) {
+  if (idx >= kMqttClients) return Status::Error;
+  char cmd[24];
+  vr::format(cmd, sizeof cmd, "AT+QMTCLOSE=%u", idx);
+  mqtt_[idx].close = -2;
+  uint32_t deadline = vr::millis() + timeout_ms;
+  Status s = command(cmd, nullptr, nullptr, 0, 5000);
+  mqtt_[idx].connected = false;
+  if (s != Status::Ok) return s;
+  return wait_mqtt(&Mqtt::close, idx, deadline) && mqtt_[idx].close == 0 ? Status::Ok : Status::Timeout;
 }
 
 bool Quectel::mqtt_message(uint8_t idx, const char** topic, const char** payload) {

@@ -61,13 +61,20 @@ class Quectel {
   // for the module's result URC; last_error() then holds its <result> or CONNACK <ret_code>.
   static constexpr uint8_t kMqttClients = 2;
   static constexpr uint16_t kMaxPayload = 160;   // received payloads are cut to this (the URC line is limited)
+  // Before mqtt_open: keep-alive in s (0..3600, default 120) and the packet timeout in s with its retries
+  // (1..60 and 0..10, default 5 and 3): a QoS 1 packet without its ACK fails after pkt_timeout x (1 + retries).
+  Status mqtt_config(uint8_t idx, uint16_t keepalive_s, uint8_t pkt_timeout_s = 5, uint8_t retries = 3);
   Status mqtt_open(uint8_t idx, const char* host, uint16_t port, uint32_t timeout_ms = 120000);
   Status mqtt_connect(uint8_t idx, const char* client_id, const char* user = nullptr, const char* password = nullptr,
                       uint32_t timeout_ms = 20000);
-  Status mqtt_subscribe(uint8_t idx, const char* topic, uint8_t qos = 0, uint32_t timeout_ms = 20000);
+  // QoS 1 waits for the server's ACK: Error with last_error() 2 when the module gave up (a connection the
+  // network dropped without a word looks like this; QoS 0 never notices). The default timeout covers the
+  // module's 5 s x 4 tries.
+  Status mqtt_subscribe(uint8_t idx, const char* topic, uint8_t qos = 0, uint32_t timeout_ms = 30000);
   Status mqtt_publish(uint8_t idx, const char* topic, const char* payload, uint8_t qos = 0, bool retain = false,
-                      uint32_t timeout_ms = 20000);
+                      uint32_t timeout_ms = 30000);
   Status mqtt_disconnect(uint8_t idx, uint32_t timeout_ms = 30000);
+  Status mqtt_close(uint8_t idx, uint32_t timeout_ms = 30000);   // AT+QMTCLOSE: drops the TCP connection
   bool mqtt_connected(uint8_t idx) const { return idx < kMqttClients && mqtt_[idx].connected; }
   // A message the server published to a subscription: true once, topic and payload stay valid until the next
   // poll or command. Only the latest message is kept; read it every loop.
@@ -80,7 +87,7 @@ class Quectel {
   struct Mqtt {
     bool connected = false;
     bool message = false;
-    int open = -2, conn = -2, ret = 0, sub = -2, pub = -2, disc = -2;   // -2: no URC yet
+    int open = -2, conn = -2, ret = 0, sub = -2, pub = -2, disc = -2, close = -2;   // -2: no URC yet
     uint16_t sub_id = 0, pub_id = 0;
     char topic[64] = {};
     char payload[kMaxPayload + 1] = {};

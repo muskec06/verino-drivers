@@ -1,6 +1,6 @@
 {
   "name": "verino-quectel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Quectel LTE modules over AT with the module's TCP and MQTT clients: EG91xN (EG915N, EC200N/A) and EC200U (EC200U, EG915U)",
   "keywords": [
     "lte",

@@ -71,6 +71,20 @@ static const Step kMqttRefused[] = {
     {"AT+QMTCONN=1,\"dev2\",\"user\",\"bad\"\r", "\r\nOK\r\n\r\n+QMTCONN: 1,0,4\r\n"},
 };
 
+static const Step kMqttDropped[] = {
+    {"AT\r", "AT\r\r\nOK\r\n"},
+    {"ATE0\r", "ATE0\r\r\nOK\r\n"},
+    {"AT+CMEE=1\r", "\r\nOK\r\n"},
+    {"AT+QISDE=0\r", "\r\nOK\r\n"},
+    {"AT+QMTCFG=\"keepalive\",0,30\r", "\r\nOK\r\n"},
+    {"AT+QMTCFG=\"timeout\",0,5,3,0\r", "\r\nOK\r\n"},
+    {"AT+QMTOPEN=0,\"b\",1883\r", "\r\nOK\r\n\r\n+QMTOPEN: 0,0\r\n"},
+    {"AT+QMTCONN=0,\"dev\"\r", "\r\nOK\r\n\r\n+QMTCONN: 0,0,0\r\n"},
+    {"AT+QMTPUBEX=0,1,1,0,\"t\",1\r", "\r\n>"},
+    {"x", "\r\nOK\r\n\r\n+QMTPUBEX: 0,1,1,1\r\n\r\n+QMTPUBEX: 0,1,2\r\n"},
+    {"AT+QMTCLOSE=0\r", "\r\nOK\r\n\r\n+QMTCLOSE: 0,0\r\n"},
+};
+
 static const Step kNetworkLost[] = {
     {"AT\r", "AT\r\r\nOK\r\n"},
     {"ATE0\r", "ATE0\r\r\nOK\r\n"},
