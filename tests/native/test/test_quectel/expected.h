@@ -14,7 +14,7 @@ static const Step kOnline[] = {
     {"AT+QICSGP=1,1,\"internet\",\"\",\"\",0\r", "\r\nOK\r\n"},
     {"AT+QIACT=1\r", "\r\nOK\r\n"},
     {"AT+QIOPEN=1,0,\"TCP\",\"api.example.com\",80,0,0\r", "\r\nOK\r\n\r\n+QIOPEN: 0,0\r\n"},
-    {"AT+QISEND=0,5\r", "\r\n> "},
+    {"AT+QISEND=0,5\r", "\r\n>"},
     {"hello", "\r\nSEND OK\r\n\r\n+QIURC: \"recv\",0\r\n"},
     {"AT+QIRD=0,64\r", "\r\n+QIRD: 8\r\nre:hello\r\n\r\nOK\r\n"},
     {"AT+QIRD=0,64\r", "\r\n+QIRD: 0\r\n\r\nOK\r\n\r\n+QIURC: \"closed\",0\r\n"},
@@ -27,6 +27,16 @@ static const Step kOpenFails[] = {
     {"AT+CMEE=1\r", "\r\nOK\r\n"},
     {"AT+QISDE=0\r", "\r\nOK\r\n"},
     {"AT+QIOPEN=1,1,\"TCP\",\"10.0.0.9\",8080,0,0\r", "\r\nOK\r\n\r\n+QIOPEN: 1,566\r\n"},
+};
+
+static const Step kSendFull[] = {
+    {"AT\r", "AT\r\r\nOK\r\n"},
+    {"ATE0\r", "ATE0\r\r\nOK\r\n"},
+    {"AT+CMEE=1\r", "\r\nOK\r\n"},
+    {"AT+QISDE=0\r", "\r\nOK\r\n"},
+    {"AT+QIOPEN=1,3,\"TCP\",\"x\",80,0,0\r", "\r\nOK\r\n\r\n+QIOPEN: 3,0\r\n"},
+    {"AT+QISEND=3,2\r", "\r\n>"},
+    {"ab", "\r\nSEND ERROR\r\n"},
 };
 
 static const Step kNoSim[] = {

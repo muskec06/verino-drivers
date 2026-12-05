@@ -245,7 +245,8 @@ int Quectel::send(uint8_t id, const uint8_t* data, size_t n, uint32_t timeout_ms
   uart_.write(data, n);
   while (next_line(deadline)) {
     if (strcmp(line_, "SEND OK") == 0) return static_cast<int>(n);
-    if (strcmp(line_, "SEND FAIL") == 0 || strcmp(line_, "ERROR") == 0) return -1;
+    // buffer full: SEND ERROR (EG91xN note 2.3.8) or SEND FAIL (EC200U note 2.4.10); ERROR otherwise
+    if (strcmp(line_, "SEND ERROR") == 0 || strcmp(line_, "SEND FAIL") == 0 || strcmp(line_, "ERROR") == 0) return -1;
     urc(line_);
   }
   return -1;

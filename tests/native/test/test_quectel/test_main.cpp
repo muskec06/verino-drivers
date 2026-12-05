@@ -90,6 +90,18 @@ static void test_open_failure_reports_the_module_error() {
   done(s);
 }
 
+static void test_full_send_buffer_fails_at_once() {
+  Session s = start(kSendFull);
+  native::uart_on_write(2, on_write, &s);
+  Quectel m{uart};
+  TEST_ASSERT_TRUE(m.begin(2000));
+  TEST_ASSERT_EQUAL(Quectel::Status::Ok, m.open(3, "x", 80, 5000));
+  uint32_t t0 = vr::millis();
+  TEST_ASSERT_EQUAL(-1, m.send(3, "ab"));
+  TEST_ASSERT_LESS_THAN_UINT32(100, vr::millis() - t0);   // SEND ERROR is an answer, not a timeout
+  done(s);
+}
+
 static void test_no_sim_is_its_own_status() {
   Session s = start(kNoSim);
   native::uart_on_write(2, on_write, &s);
@@ -124,6 +136,7 @@ int main() {
   UNITY_BEGIN();
   RUN_TEST(test_online_send_read_and_peer_close);
   RUN_TEST(test_open_failure_reports_the_module_error);
+  RUN_TEST(test_full_send_buffer_fails_at_once);
   RUN_TEST(test_no_sim_is_its_own_status);
   RUN_TEST(test_pdp_loss_closes_sockets);
   RUN_TEST(test_silent_module_times_out);

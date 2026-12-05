@@ -2,9 +2,10 @@
 // EC200U family (EC200U, EG915U). No heap; every call has a timeout; URCs that arrive between commands are
 // taken by poll() and by every command.
 //
-// Sources: EG91xN AT Commands Manual V1.5 (general commands, CME codes 12.5), EC200U&EG915U TCP/IP Application
-// Note V1.1 (sockets; the EG91xN TCP/IP note is taken to use the same commands, unverified). Sockets use buffer
-// access mode: data waits in the module until read() asks for it (AT+QIRD), so a slow loop loses nothing.
+// Sources: EG91xN AT Commands Manual V1.5 (general commands, CME codes 12.5) and each family's TCP/IP Application
+// Note (EG91xN V1.5, EC200U&EG915U V1.1): the socket commands and frames used here are the same in both. Sockets
+// use buffer access mode: data waits in the module until read() asks for it (AT+QIRD), so a slow loop loses
+// nothing. Timeouts follow the notes' flow chart: QIACT and QIOPEN 150 s, QIDEACT 40 s, QICLOSE 10 s.
 #pragma once
 #include <verino.h>
 
