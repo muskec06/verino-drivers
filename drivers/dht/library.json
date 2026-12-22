@@ -58,8 +58,8 @@
           "dht11": "0.1.0"
         },
         "example": "gpio-dht",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "QEMU emulator version 9.2.2",
@@ -71,8 +71,8 @@
           "dht11": "0.1.0"
         },
         "example": "gpio-dht",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "Renode",
@@ -84,8 +84,60 @@
           "dht11": "0.1.0"
         },
         "example": "gpio-dht",
-        "verino": "f30ff46",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-gpio-dht",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-gpio-dht",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-gpio-dht",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-gpio-dht",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

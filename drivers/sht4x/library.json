@@ -70,27 +70,97 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "pcf8574": "0.1.0",
+          "pcf8574": "0.2.0",
           "sht4x": "0.1.0",
           "scd4x": "0.1.0"
         },
         "example": "i2c-air",
-        "verino": "bfdf622",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
-        "engine": "Renode 1.17.0",
+        "engine": "Renode",
         "board": "blackpill-i2c-air",
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "pcf8574": "0.1.0",
+          "pcf8574": "0.2.0",
           "sht4x": "0.1.0",
           "scd4x": "0.1.0"
         },
         "example": "i2c-air",
-        "verino": "bfdf622",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-i2c-air",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-i2c-air",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-i2c-air",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-i2c-air",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-air",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

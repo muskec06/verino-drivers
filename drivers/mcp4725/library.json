@@ -65,11 +65,11 @@
           "pca9685": "0.1.0"
         },
         "example": "i2c-misc",
-        "verino": "9f36910",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
-        "engine": "Renode 1.17.0",
+        "engine": "Renode",
         "board": "blackpill-i2c-misc",
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
@@ -80,8 +80,83 @@
           "pca9685": "0.1.0"
         },
         "example": "i2c-misc",
-        "verino": "9f36910",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-i2c-misc",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-i2c-misc",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-i2c-misc",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-i2c-misc",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-misc",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

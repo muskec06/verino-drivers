@@ -81,6 +81,62 @@
         "example": "expanders",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-expanders",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-expanders",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-expanders",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-expanders",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

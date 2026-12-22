@@ -53,6 +53,46 @@
         "example": "tm1637",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU",
+        "board": "esp32",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo_g071rb",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill_f103c8",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

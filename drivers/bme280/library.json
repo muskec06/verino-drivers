@@ -85,8 +85,8 @@
           "bmp280": "0.1.0"
         },
         "example": "i2c-bmp280",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "QEMU emulator version 9.2.2",
@@ -97,11 +97,11 @@
           "bmp280": "0.1.0"
         },
         "example": "i2c-bmp280",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
-        "engine": "Renode 1.17.0",
+        "engine": "Renode",
         "board": "blackpill-i2c-bmp280",
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
@@ -109,8 +109,44 @@
           "bmp280": "0.1.0"
         },
         "example": "i2c-bmp280",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-i2c-bmp280",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bmp280": "0.1.0"
+        },
+        "example": "i2c-bmp280",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-i2c-bmp280",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bmp280": "0.1.0"
+        },
+        "example": "i2c-bmp280",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-i2c-bmp280",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bmp280": "0.1.0"
+        },
+        "example": "i2c-bmp280",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

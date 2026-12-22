@@ -45,8 +45,8 @@
           "hx711": "0.1.0"
         },
         "example": "gpio-scale",
-        "verino": "d10a3de",
-        "date": "2026-12-03"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "QEMU emulator version 9.2.2",
@@ -57,8 +57,8 @@
           "hx711": "0.1.0"
         },
         "example": "gpio-scale",
-        "verino": "d10a3de",
-        "date": "2026-12-03"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "Renode",
@@ -69,8 +69,56 @@
           "hx711": "0.1.0"
         },
         "example": "gpio-scale",
-        "verino": "d10a3de",
-        "date": "2026-12-03"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-gpio-scale",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hx711": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-gpio-scale",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hx711": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-gpio-scale",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hx711": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-gpio-scale",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hx711": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ],
     "size": {

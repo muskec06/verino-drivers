@@ -55,8 +55,8 @@
           "st7789": "0.2.0"
         },
         "example": "spi-tft",
-        "verino": "b260bb7-dirty",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "QEMU emulator version 9.2.2",
@@ -67,8 +67,8 @@
           "st7789": "0.2.0"
         },
         "example": "spi-tft",
-        "verino": "b260bb7-dirty",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "Renode",
@@ -79,8 +79,44 @@
           "st7789": "0.2.0"
         },
         "example": "spi-tft",
-        "verino": "f30ff46",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-spi-tft",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "st7789": "0.2.0"
+        },
+        "example": "spi-tft",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-spi-tft",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "st7789": "0.2.0"
+        },
+        "example": "spi-tft",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-spi-tft",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "st7789": "0.2.0"
+        },
+        "example": "spi-tft",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

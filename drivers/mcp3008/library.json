@@ -49,25 +49,103 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "mcp3008": "0.1.0",
-          "w25q32": "0.1.0"
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
         },
         "example": "spi",
-        "verino": "3b35a16",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
-        "engine": "Renode 1.17.0",
+        "engine": "Renode",
         "board": "blackpill-spi",
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "mcp3008": "0.1.0",
-          "w25q32": "0.1.0"
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
         },
         "example": "spi",
-        "verino": "3b35a16",
-        "date": "2026-11-27"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-spi",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-spi",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-spi",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-spi",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-spi",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-spi",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

@@ -79,6 +79,66 @@
         "example": "cellular",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-cellular",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-cellular",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-cellular",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-cellular",
+        "scenario": "scenario-esp32-mqtt.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-cellular",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-cellular",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

@@ -54,11 +54,11 @@
           "max6675": "0.1.0"
         },
         "example": "spi-thermo",
-        "verino": "ba614dc",
-        "date": "2026-11-28"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
-        "engine": "Renode 1.17.0",
+        "engine": "Renode",
         "board": "blackpill-spi-thermo",
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
@@ -67,8 +67,86 @@
           "max6675": "0.1.0"
         },
         "example": "spi-thermo",
-        "verino": "ba614dc",
-        "date": "2026-11-28"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-spi-thermo",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-f767zi-spi-thermo",
+        "scenario": "scenario-f767.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-spi-thermo",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-spi-thermo",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-spi-thermo",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-spi-thermo",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }

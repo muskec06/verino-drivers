@@ -54,8 +54,8 @@
           "hcsr04": "0.1.0"
         },
         "example": "gpio-sonar",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "QEMU emulator version 9.2.2",
@@ -66,8 +66,8 @@
           "hcsr04": "0.1.0"
         },
         "example": "gpio-sonar",
-        "verino": "d24ad85",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       },
       {
         "engine": "Renode",
@@ -78,8 +78,56 @@
           "hcsr04": "0.1.0"
         },
         "example": "gpio-sonar",
-        "verino": "f30ff46",
-        "date": "2026-11-30"
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-gpio-sonar",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-gpio-sonar",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-gpio-sonar",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-gpio-sonar",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
       }
     ]
   }
