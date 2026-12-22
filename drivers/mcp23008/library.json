@@ -52,6 +52,36 @@
         "flash": 11232,
         "ram": 892
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "Renode",
+        "board": "blackpill-expanders",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-expanders",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      }
+    ]
   }
 }

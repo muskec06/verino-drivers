@@ -42,6 +42,18 @@
         "flash": 8448,
         "ram": 660
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU",
+        "board": "esp32c3",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      }
+    ]
   }
 }

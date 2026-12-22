@@ -60,7 +60,7 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "tof": "0.1.0"
+          "vl53l0x": "0.1.0"
         },
         "example": "i2c-vl53l0x",
         "verino": "7247e89",
@@ -72,7 +72,7 @@
         "scenario": "scenario-esp32c3.yaml",
         "simora": "0.0.1",
         "models": {
-          "tof": "0.1.0"
+          "vl53l0x": "0.1.0"
         },
         "example": "i2c-vl53l0x",
         "verino": "7247e89",
@@ -84,7 +84,7 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "tof": "0.1.0"
+          "vl53l0x": "0.1.0"
         },
         "example": "i2c-vl53l0x",
         "verino": "7247e89",

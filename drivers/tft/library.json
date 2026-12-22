@@ -52,7 +52,7 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "tft": "0.2.0"
+          "st7789": "0.2.0"
         },
         "example": "spi-tft",
         "verino": "b260bb7-dirty",
@@ -64,7 +64,7 @@
         "scenario": "scenario-esp32c3.yaml",
         "simora": "0.0.1",
         "models": {
-          "tft": "0.2.0"
+          "st7789": "0.2.0"
         },
         "example": "spi-tft",
         "verino": "b260bb7-dirty",
@@ -76,7 +76,7 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "tft": "0.2.0"
+          "st7789": "0.2.0"
         },
         "example": "spi-tft",
         "verino": "f30ff46",

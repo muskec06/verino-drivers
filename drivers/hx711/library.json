@@ -42,7 +42,7 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "scale": "0.1.0"
+          "hx711": "0.1.0"
         },
         "example": "gpio-scale",
         "verino": "d10a3de",
@@ -54,7 +54,7 @@
         "scenario": "scenario-esp32c3.yaml",
         "simora": "0.0.1",
         "models": {
-          "scale": "0.1.0"
+          "hx711": "0.1.0"
         },
         "example": "gpio-scale",
         "verino": "d10a3de",
@@ -66,7 +66,7 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "scale": "0.1.0"
+          "hx711": "0.1.0"
         },
         "example": "gpio-scale",
         "verino": "d10a3de",

@@ -80,8 +80,8 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "room": "0.1.0",
-          "shed": "0.1.0"
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
         },
         "example": "gpio-dht",
         "verino": "f30ff46",

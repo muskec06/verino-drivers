@@ -41,6 +41,18 @@
         "flash": 8040,
         "ram": 668
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU",
+        "board": "esp32c3",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "shift165",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      }
+    ]
   }
 }

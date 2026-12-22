@@ -37,6 +37,13 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `tm1637` | Titan Micro TM1637 4/6-digit 7-segment LED display | GPIO | — | sim | written from the datasheet; display frames and the ACK checked in Simora (ESP32-C3, BlackPill) |
 | `keypad` | 4x4 and 4x3 membrane keypads (key matrix) | GPIO | — | sim | written from the matrix wiring; scan and debounce checked in Simora (ESP32, BlackPill) |
 | `hc165` | TI 74HC165 parallel-in shift register (8 inputs, chainable) | GPIO | — | sim | written from the datasheet; checked in Simora against the 74HC165 model (ESP32-C3, BlackPill) |
+| `dht` | Aosong DHT22 (AM2302) and DHT11 humidity and temperature sensors (single wire) | GPIO | — | sim | written from the Aosong AM2302 and DHT11 datasheets; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `ds18b20` | Maxim DS18B20 1-Wire temperature sensor (one sensor per pin) | GPIO | — | sim | written from the Maxim DS18B20 datasheet; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `hcsr04` | HC-SR04 ultrasonic distance sensor (trigger and echo pins) | GPIO | — | sim | written from the Elecfreaks HC-SR04 datasheet; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `lcd1602` | 16x2 character LCD (HD44780) on a PCF8574 I2C backpack | I2C | 0x27, 0x3F | sim | written from the Hitachi HD44780U datasheet; backpack wiring as in the LiquidCrystal_I2C library; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `mpu6050` | InvenSense MPU-6050 6-axis IMU: accelerometer, gyroscope, temperature | I2C | 0x68, 0x69 | sim | written from the InvenSense register map RM-MPU-6000A-00; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `tft` | SPI colour TFTs: Sitronix ST7789 (240x240) and Ilitek ILI9341 (240x320), RGB565 | SPI | — | sim | written from the Sitronix ST7789V and Ilitek ILI9341 datasheets; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `vl53l0x` | ST VL53L0X time-of-flight distance sensor (I2C); wraps Pololu vl53l0x-arduino through the Verino Arduino layer | I2C | 0x29 | sim | compat: Pololu vl53l0x-arduino (src/pololu, unchanged) on the Verino Arduino layer (custom_verino_arduino = yes); checked in Simora (BlackPill, ESP32, ESP32-C3) |
 
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
 `drivers.py fetch` bring it along.

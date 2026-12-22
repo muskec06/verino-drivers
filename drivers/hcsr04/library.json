@@ -75,7 +75,7 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "sonar": "0.1.0"
+          "hcsr04": "0.1.0"
         },
         "example": "gpio-sonar",
         "verino": "f30ff46",

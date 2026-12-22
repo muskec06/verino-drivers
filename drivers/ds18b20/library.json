@@ -51,7 +51,7 @@
         "scenario": "scenario-esp32.yaml",
         "simora": "0.0.1",
         "models": {
-          "probe": "0.1.0"
+          "ds18b20": "0.1.0"
         },
         "example": "gpio-ds18b20",
         "verino": "f30ff46",
@@ -63,7 +63,7 @@
         "scenario": "scenario-esp32c3.yaml",
         "simora": "0.0.1",
         "models": {
-          "probe": "0.1.0"
+          "ds18b20": "0.1.0"
         },
         "example": "gpio-ds18b20",
         "verino": "f30ff46",
@@ -75,7 +75,7 @@
         "scenario": "scenario-blackpill.yaml",
         "simora": "0.0.1",
         "models": {
-          "probe": "0.1.0"
+          "ds18b20": "0.1.0"
         },
         "example": "gpio-ds18b20",
         "verino": "f30ff46",

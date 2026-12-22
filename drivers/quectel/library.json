@@ -48,6 +48,38 @@
         "flash": 13668,
         "ram": 2680
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "Renode",
+        "board": "blackpill-cellular",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-cellular",
+        "scenario": "scenario-blackpill-mqtt.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-cellular",
+        "scenario": "scenario-blackpill-tls.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      }
+    ]
   }
 }

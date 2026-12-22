@@ -52,6 +52,21 @@
         "flash": 10956,
         "ram": 892
       }
-    }
+    },
+    "sim": [
+      {
+        "engine": "QEMU",
+        "board": "esp32c3",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {
+          "tca9548a": "0.1.0",
+          "sht3x": "0.1.0"
+        },
+        "example": "i2c-mux",
+        "verino": "93a3f83",
+        "date": "2026-12-22"
+      }
+    ]
   }
 }
