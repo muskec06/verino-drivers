@@ -1,0 +1,145 @@
+{
+  "name": "verino-drv8830",
+  "version": "0.1.0",
+  "description": "TI DRV8830 DC motor driver with voltage regulation (I2C)",
+  "keywords": [
+    "motor",
+    "driver",
+    "h-bridge",
+    "drv8830",
+    "i2c"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "io_voltage": "2.75-6.8",
+    "chips": [
+      "DRV8830"
+    ],
+    "source": "native: written from the TI DRV8830 data sheet (SLVSAB2G)",
+    "test": "native: tests/native/test/test_drv8830 against tests/models/drv8830.py",
+    "i2c_addresses": [
+      "0x60",
+      "0x61",
+      "0x62",
+      "0x63",
+      "0x64",
+      "0x65",
+      "0x66",
+      "0x67",
+      "0x68"
+    ],
+    "sim": [
+      {
+        "engine": "Renode",
+        "board": "blackpill-i2c-motor",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "f103-i2c-motor",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-i2c-motor",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-i2c-motor",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-i2c-motor",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-motor",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-i2c-motor",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      }
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 153227,
+        "ram": 13496
+      },
+      "blackpill_f411ce": {
+        "flash": 11336,
+        "ram": 884
+      }
+    }
+  }
+}

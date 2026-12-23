@@ -14,6 +14,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `sht4x` | Sensirion SHT40/41/43/45 temperature, humidity | I2C | 0x44, 0x45, 0x46 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ads1115` | TI ADS1115 16-bit 4-channel ADC | I2C | 0x48..0x4B | sim | written from the datasheet; readings checked in Simora (BlackPill and ESP32) |
 | `aht20` | Aosong AHT20 temperature, humidity | I2C | 0x38 | sim | written from the datasheet; temperature and humidity checked in Simora (BlackPill and ESP32) |
+| `drv8830` | TI DRV8830 DC motor driver (1 A, regulated voltage) | I2C | 0x60..0x68 | sim | written from the datasheet; speed, brake, reverse and stall fault checked in Simora (ESP32, C3, C6 and four STM32 families) |
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
 | `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |

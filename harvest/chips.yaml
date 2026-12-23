@@ -45,6 +45,7 @@ chips:
   - {name: MCP23017, bus: i2c, category: io, have: mcp23017,    match: 'MCP23017'}
   - {name: PCF8574, bus: i2c, category: io, have: pcf8574,     match: 'PCF8574'}
   - {name: PCA9685, bus: i2c, category: io, have: pca9685,     match: 'PCA9685'}
+  - {name: DRV8830, bus: i2c, category: motor, have: drv8830, match: 'DRV8830'}
   - {name: DS3231,  bus: i2c, category: time, have: ds3231,   match: 'DS3231'}
   - {name: SSD1306, bus: i2c, category: display, match: 'SSD1306', have: ssd1306}
   - {name: SH1106,  bus: i2c, category: display, match: 'SH1106'}

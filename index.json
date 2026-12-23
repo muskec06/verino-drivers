@@ -201,6 +201,53 @@
       ]
     },
     {
+      "name": "drv8830",
+      "package": "verino-drv8830",
+      "version": "0.1.0",
+      "description": "TI DRV8830 DC motor driver with voltage regulation (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "motor",
+        "driver",
+        "h-bridge",
+        "drv8830",
+        "i2c"
+      ],
+      "path": "drivers/drv8830",
+      "chips": [
+        "DRV8830"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x60",
+        "0x61",
+        "0x62",
+        "0x63",
+        "0x64",
+        "0x65",
+        "0x66",
+        "0x67",
+        "0x68"
+      ],
+      "io_voltage": "2.75-6.8",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 153227,
+          "ram": 13496
+        },
+        "blackpill_f411ce": {
+          "flash": 11336,
+          "ram": 884
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "ds18b20",
       "package": "verino-ds18b20",
       "version": "0.1.0",
