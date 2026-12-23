@@ -20,6 +20,7 @@
   "platforms": [
     "espressif32",
     "ststm32",
+    "nordicnrf52",
     "native"
   ],
   "repository": {
@@ -119,6 +120,18 @@
         "example": "gpio-scale",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-gpio-scale",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hx711": "0.1.0"
+        },
+        "example": "gpio-scale",
+        "verino": "73d316f",
+        "date": "2026-12-23"
       }
     ],
     "size": {

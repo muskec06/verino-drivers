@@ -19,6 +19,7 @@
   "platforms": [
     "espressif32",
     "ststm32",
+    "nordicnrf52",
     "native"
   ],
   "repository": {
@@ -158,6 +159,18 @@
         },
         "example": "accel",
         "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-accel",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "lis3dh": "0.2.0"
+        },
+        "example": "accel",
+        "verino": "73d316f",
         "date": "2026-12-23"
       }
     ]

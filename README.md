@@ -1,8 +1,9 @@
 # verino-drivers
 
 Sensor and actuator drivers for [Verino](https://github.com/muskec06/verino), the light Arduino-like
-C++ layer on ESP-IDF and STM32Cube. Each driver is a small PlatformIO library that depends only on
-Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests).
+C++ layer on ESP-IDF, STM32Cube and the nRF52840. Each driver is a small PlatformIO library that depends only on
+Verino Core, so the same driver runs on ESP32, STM32, nRF52840 and the host (native tests). Which boards each
+driver has run on in Simora is in its `library.json` (`verino.sim`).
 
 | Driver | Chip | Bus | Address | Level | Source |
 | --- | --- | --- | --- | --- | --- |

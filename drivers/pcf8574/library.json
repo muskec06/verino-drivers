@@ -18,6 +18,7 @@
   "platforms": [
     "espressif32",
     "ststm32",
+    "nordicnrf52",
     "native"
   ],
   "repository": {
@@ -173,6 +174,20 @@
         },
         "example": "i2c-air",
         "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-i2c-air",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "73d316f",
         "date": "2026-12-23"
       }
     ]

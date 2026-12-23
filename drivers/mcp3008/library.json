@@ -17,6 +17,7 @@
   "platforms": [
     "espressif32",
     "ststm32",
+    "nordicnrf52",
     "native"
   ],
   "repository": {
@@ -158,6 +159,19 @@
         },
         "example": "spi",
         "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-spi",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "73d316f",
         "date": "2026-12-23"
       }
     ]
