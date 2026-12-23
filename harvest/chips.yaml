@@ -50,4 +50,5 @@ chips:
   - {name: SH1106,  bus: i2c, category: display, match: 'SH1106'}
   - {name: W25Q,    bus: spi, category: storage, match: 'W25Q'}
   - {name: MFRC522, bus: spi, category: identification, have: mfrc522, match: 'MFRC522|RC522'}
+  - {name: XPT2046, bus: spi, category: input, have: xpt2046, match: 'XPT2046|ADS7843'}
   - {name: 24LC256, bus: i2c, category: storage, have: eeprom24, match: '24LC256|24C256|MB85RC'}

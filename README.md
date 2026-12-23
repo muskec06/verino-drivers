@@ -35,6 +35,7 @@ Verino Core, so the same driver runs on ESP32, STM32 and the host (native tests)
 | `ina219` | TI INA219 current, voltage, power | I2C | 0x40..0x4F | sim | written from the datasheet; bus voltage, current and power checked in Simora (BlackPill and ESP32) |
 | `scd4x` | Sensirion SCD40/41 CO2, temperature, humidity | I2C | 0x62 | sim | Sensirion's C driver + Verino wrapper; checked in Simora (BlackPill and ESP32) |
 | `ws2812` | WS2812 / SK6812 RGB LEDs (on-board LED of ESP32-S3 boards); ESP32 RMT | GPIO | — | sim | written from the datasheet; frames checked from the pin in Simora (QEMU RMT model) |
+| `xpt2046` | XPT2046 (ADS7843 pinout) resistive touch controller with three-point calibration | SPI | — | sim | written from the data sheet; checked in Simora against a modelled panel (ESP32, ESP32-C3, ESP32-C6, four STM32 families) |
 | `hx711` | Avia HX711 24-bit ADC for load cells | GPIO | — | sim | written from the datasheet; gain 128/64, power-down reset and readings checked in Simora (ESP32, ESP32-C3, BlackPill) |
 | `tm1637` | Titan Micro TM1637 4/6-digit 7-segment LED display | GPIO | — | sim | written from the datasheet; display frames and the ACK checked in Simora (ESP32-C3, BlackPill) |
 | `keypad` | 4x4 and 4x3 membrane keypads (key matrix) | GPIO | — | sim | written from the matrix wiring; scan and debounce checked in Simora (ESP32, BlackPill) |

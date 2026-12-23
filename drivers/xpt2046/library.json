@@ -1,0 +1,134 @@
+{
+  "name": "verino-xpt2046",
+  "version": "0.1.0",
+  "description": "XPT2046 resistive touch controller (SPI)",
+  "keywords": [
+    "touch",
+    "touchscreen",
+    "xpt2046",
+    "ads7843",
+    "spi"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "spi",
+    "io_voltage": "2.7-3.6",
+    "chips": [
+      "XPT2046"
+    ],
+    "source": "native: written from the Xptek XPT2046 data sheet (2007.5)",
+    "test": "native: tests/native/test/test_xpt2046",
+    "size": {
+      "esp32dev": {
+        "flash": 159039,
+        "ram": 14476
+      },
+      "blackpill_f411ce": {
+        "flash": 10920,
+        "ram": 1196
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-touch",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-touch",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-touch",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-touch",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-touch",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-touch",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-touch",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      }
+    ]
+  }
+}

@@ -1708,6 +1708,42 @@
         "espressif32",
         "native"
       ]
+    },
+    {
+      "name": "xpt2046",
+      "package": "verino-xpt2046",
+      "version": "0.1.0",
+      "description": "XPT2046 resistive touch controller (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "touch",
+        "touchscreen",
+        "xpt2046",
+        "ads7843",
+        "spi"
+      ],
+      "path": "drivers/xpt2046",
+      "chips": [
+        "XPT2046"
+      ],
+      "bus": "spi",
+      "io_voltage": "2.7-3.6",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 159039,
+          "ram": 14476
+        },
+        "blackpill_f411ce": {
+          "flash": 10920,
+          "ram": 1196
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
     }
   ]
 }
