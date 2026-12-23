@@ -15,6 +15,8 @@ for d in "${drivers[@]}"; do
   ls ../../drivers/$d/examples/basic/*.cpp > /dev/null 2>&1 || continue   # support libraries have no example
   export VR_DRIVER=$d
   for e in esp32dev blackpill_f411ce; do
+    # a driver for the ESP32 only (ws2812) has no STM32 example to build
+    [ $e = esp32dev ] || grep -q '"ststm32"' "../../drivers/$d/library.json" || { echo "skip $d $e (platforms)"; continue; }
     log="/tmp/vr-drv-$d-$e.log"
     pio run -e "$e" > "$log" 2>&1 || { tail -40 "$log"; echo "FAIL $d $e"; exit 1; }
     flash=$(sed -n 's/^Flash:.*(used \([0-9]*\) bytes.*/\1/p' "$log")
