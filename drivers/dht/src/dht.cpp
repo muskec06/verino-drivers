@@ -17,11 +17,13 @@ static int32_t hold(const vr::Pin& pin, bool level) {
 }
 
 bool Dht::frame(uint8_t (&b)[5]) {
-  pin_.set_mode(vr::Output);
   pin_.low();
   if (type_ == Type::dht11) vr::delay_ms(kStartMs11); else vr::delay_us(kStartUs22);
-  pin_.set_mode(vr::InputPullup);   // release: the pull-up takes the line high
-  vr::NoIrq quiet;                   // the bits are tens of microseconds long
+  // Interrupts go off before the release: the response low ends as early as 100 us after it, and on an ESP32-S3 the
+  // release by set_mode() (81 us) plus one tick interrupt took up to 155 us.
+  vr::NoIrq quiet;
+  pin_.high();                       // open drain: the pull-up takes the line high
+  if (hold(pin_, false) < 0) return false;                                                    // the line's rise
   if (hold(pin_, true) < 0 || hold(pin_, false) < 0 || hold(pin_, true) < 0) return false;   // wait, 80 low, 80 high
   for (int i = 0; i < 40; ++i) {
     int32_t high;

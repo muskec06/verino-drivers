@@ -9,7 +9,7 @@ class Dht {
   enum class Type : uint8_t { dht11, dht22 };
   struct Measurement { float temperature_c, humidity_pct; };
 
-  Dht(vr::PinId data, Type type) : pin_(data, vr::InputPullup), type_(type) {}
+  Dht(vr::PinId data, Type type) : pin_(data, vr::OpenDrain), type_(type) {}
   bool begin();                        // waits out the sensor's first second after power-up, then one read
   std::optional<Measurement> read();   // start signal, response, 40 bits, checksum; nullopt on a timeout or bad sum
 
