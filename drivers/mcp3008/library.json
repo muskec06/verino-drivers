@@ -199,6 +199,19 @@
         "example": "spi",
         "verino": "0fca9d6",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-f767zi-spi",
+        "scenario": "scenario-f767.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "w25q32": "0.1.0",
+          "mcp3008": "0.1.0"
+        },
+        "example": "spi",
+        "verino": "259f70e",
+        "date": "2026-12-23"
       }
     ]
   }

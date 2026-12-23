@@ -192,6 +192,19 @@
         "example": "i2c-meter",
         "verino": "0fca9d6",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-f767zi-i2c-meter",
+        "scenario": "scenario-f767.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "ads1115": "0.1.0",
+          "ina219": "0.1.0"
+        },
+        "example": "i2c-meter",
+        "verino": "259f70e",
+        "date": "2026-12-23"
       }
     ]
   }
