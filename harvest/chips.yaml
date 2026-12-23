@@ -49,4 +49,5 @@ chips:
   - {name: SSD1306, bus: i2c, category: display, match: 'SSD1306', have: ssd1306}
   - {name: SH1106,  bus: i2c, category: display, match: 'SH1106'}
   - {name: W25Q,    bus: spi, category: storage, match: 'W25Q'}
+  - {name: MFRC522, bus: spi, category: identification, have: mfrc522, match: 'MFRC522|RC522'}
   - {name: 24LC256, bus: i2c, category: storage, have: eeprom24, match: '24LC256|24C256|MB85RC'}

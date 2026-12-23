@@ -1,0 +1,135 @@
+{
+  "name": "verino-mfrc522",
+  "version": "0.1.0",
+  "description": "NXP MFRC522 (RC522) 13.56 MHz contactless card reader (SPI)",
+  "keywords": [
+    "rfid",
+    "nfc",
+    "card",
+    "mfrc522",
+    "rc522",
+    "spi"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "spi",
+    "io_voltage": "2.5-3.6",
+    "chips": [
+      "MFRC522"
+    ],
+    "source": "native: written from the NXP MFRC522 data sheet (rev. 3.9)",
+    "test": "native: tests/native/test/test_mfrc522",
+    "size": {
+      "esp32dev": {
+        "flash": 159411,
+        "ram": 14452
+      },
+      "blackpill_f411ce": {
+        "flash": 11496,
+        "ram": 1188
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-rfid",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-rfid",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-rfid",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-rfid",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-rfid",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-rfid",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-rfid",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      }
+    ]
+  }
+}

@@ -1011,6 +1011,43 @@
       ]
     },
     {
+      "name": "mfrc522",
+      "package": "verino-mfrc522",
+      "version": "0.1.0",
+      "description": "NXP MFRC522 (RC522) 13.56 MHz contactless card reader (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "rfid",
+        "nfc",
+        "card",
+        "mfrc522",
+        "rc522",
+        "spi"
+      ],
+      "path": "drivers/mfrc522",
+      "chips": [
+        "MFRC522"
+      ],
+      "bus": "spi",
+      "io_voltage": "2.5-3.6",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 159411,
+          "ram": 14452
+        },
+        "blackpill_f411ce": {
+          "flash": 11496,
+          "ram": 1188
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "mpu6050",
       "package": "verino-mpu6050",
       "version": "0.1.0",
