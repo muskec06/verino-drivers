@@ -1,0 +1,140 @@
+{
+  "name": "verino-eeprom24",
+  "version": "0.1.0",
+  "description": "Serial I2C EEPROM (24LC256) and FRAM (MB85RC256V)",
+  "keywords": [
+    "eeprom",
+    "fram",
+    "memory",
+    "24lc256",
+    "24c256",
+    "mb85rc256v"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "io_voltage": "2.7-5.5",
+    "chips": [
+      "24LC256",
+      "MB85RC256V"
+    ],
+    "source": "native: written from the Microchip 24LC256 (DS20001203Y) and Fujitsu MB85RC256V (DS501-00017-3v0-E) datasheets",
+    "test": "native: tests/native/test/test_eeprom24 against tests/models/eeprom24.py",
+    "i2c_addresses": [
+      "0x50",
+      "0x51",
+      "0x52",
+      "0x53",
+      "0x54",
+      "0x55",
+      "0x56",
+      "0x57"
+    ],
+    "size": {
+      "esp32dev": {
+        "flash": 153047,
+        "ram": 13504
+      },
+      "blackpill_f411ce": {
+        "flash": 11408,
+        "ram": 908
+      }
+    },
+    "sim": [
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-i2c-memory",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-memory",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-i2c-memory",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "f103-i2c-memory",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-i2c-memory",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-i2c-memory",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
+      }
+    ]
+  }
+}

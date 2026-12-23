@@ -275,6 +275,54 @@
       ]
     },
     {
+      "name": "eeprom24",
+      "package": "verino-eeprom24",
+      "version": "0.1.0",
+      "description": "Serial I2C EEPROM (24LC256) and FRAM (MB85RC256V)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "eeprom",
+        "fram",
+        "memory",
+        "24lc256",
+        "24c256",
+        "mb85rc256v"
+      ],
+      "path": "drivers/eeprom24",
+      "chips": [
+        "24LC256",
+        "MB85RC256V"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x50",
+        "0x51",
+        "0x52",
+        "0x53",
+        "0x54",
+        "0x55",
+        "0x56",
+        "0x57"
+      ],
+      "io_voltage": "2.7-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 153047,
+          "ram": 13504
+        },
+        "blackpill_f411ce": {
+          "flash": 11408,
+          "ram": 908
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "native"
+      ]
+    },
+    {
       "name": "hc165",
       "package": "verino-hc165",
       "version": "0.1.0",
