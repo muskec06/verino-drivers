@@ -128,6 +128,20 @@
         "example": "expanders",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-expanders",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
       }
     ]
   }

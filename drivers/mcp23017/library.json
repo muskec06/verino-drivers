@@ -144,6 +144,19 @@
         "example": "i2c-io-rtc",
         "verino": "93a3f83",
         "date": "2026-12-22"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-i2c-io-rtc",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mcp23017": "0.2.0",
+          "ds3231": "0.1.0"
+        },
+        "example": "i2c-io-rtc",
+        "verino": "93a3f83",
+        "date": "2026-12-23"
       }
     ]
   }
