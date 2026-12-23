@@ -13,7 +13,8 @@ rm -f sdkconfig.esp32dev   # generated; an old one would carry an older ESP-IDF'
 [ ${#drivers[@]} -gt 0 ] || drivers=($(ls ../../drivers))
 for d in "${drivers[@]}"; do
   ls ../../drivers/$d/examples/basic/*.cpp > /dev/null 2>&1 || continue   # support libraries have no example
-  export VR_DRIVER=$d
+  export VR_DRIVER=$d VR_ARDUINO=no
+  if grep -q '"arduino": true' "../../drivers/$d/library.json"; then VR_ARDUINO=yes; fi
   for e in esp32dev blackpill_f411ce; do
     # a driver for the ESP32 only (ws2812) has no STM32 example to build
     [ $e = esp32dev ] || grep -q '"ststm32"' "../../drivers/$d/library.json" || { echo "skip $d $e (platforms)"; continue; }
