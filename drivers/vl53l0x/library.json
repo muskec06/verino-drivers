@@ -150,6 +150,30 @@
         "example": "i2c-vl53l0x",
         "verino": "73d316f",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-c071rb-i2c-vl53l0x",
+        "scenario": "scenario-c071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "vl53l0x": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g474re-i2c-vl53l0x",
+        "scenario": "scenario-g474.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "vl53l0x": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
       }
     ]
   }

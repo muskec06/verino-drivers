@@ -165,6 +165,32 @@
         "example": "gpio-dht",
         "verino": "73d316f",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g474re-gpio-dht",
+        "scenario": "scenario-g474.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-c071rb-gpio-dht",
+        "scenario": "scenario-c071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
       }
     ]
   }

@@ -145,6 +145,30 @@
         "example": "i2c-mpu6050",
         "verino": "73d316f",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-c071rb-i2c-mpu6050",
+        "scenario": "scenario-c071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mpu6050": "0.1.0"
+        },
+        "example": "i2c-mpu6050",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g474re-i2c-mpu6050",
+        "scenario": "scenario-g474.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mpu6050": "0.1.0"
+        },
+        "example": "i2c-mpu6050",
+        "verino": "0fca9d6",
+        "date": "2026-12-23"
       }
     ]
   }
