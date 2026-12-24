@@ -16,14 +16,19 @@ bool Mcp23s17::write_reg(uint8_t reg, uint8_t v, uint8_t op) {
   return dev_.write(b, 3) == vr::Err::Ok;
 }
 
+// SPI has no acknowledge; an empty bus reads 00h or FFh. IOCON as begin() left it (HAEN on; BANK, SEQOP and bit 0
+// off, whatever interrupt_output() set) proves that the chip is there and has kept its power.
+bool Mcp23s17::present() {
+  uint8_t tx[3] = {uint8_t(op_ | 1), kIocon, 0}, rx[3] = {};
+  return dev_.exchange(tx, rx, 3) == vr::Err::Ok && (rx[2] & 0xA9) == 0x08;
+}
+
 // IOCON (3.5.6): HAEN (08h) on, bank 0, sequential, active-low push-pull INT. Until HAEN is on every chip
 // on this select answers at A2..A0 = 000, so the first write goes there; the same write to 100 covers early
-// silicon that answers at 1xx with A2 high (MCP23x17 errata). Reading IOCON back proves a chip is there (SPI
-// has no acknowledge; an empty bus reads 00h or FFh).
+// silicon that answers at 1xx with A2 high (MCP23x17 errata).
 bool Mcp23s17::begin() {
   if (!write_reg(kIocon, 0x08, 0x40) || !write_reg(kIocon, 0x08, 0x48)) return false;
-  uint8_t tx[3] = {uint8_t(op_ | 1), kIocon, 0}, rx[3] = {};
-  if (dev_.exchange(tx, rx, 3) != vr::Err::Ok || rx[2] != 0x08) return false;
+  if (!present()) return false;
   dir_ = 0xFFFF; pullup_ = 0; latch_ = 0; inten_ = 0; defval_ = 0; intcon_ = 0;
   return write_pair(kIodir, dir_) && write_pair(kGppu, pullup_) && write_pair(kOlat, latch_) &&
          write_pair(kGpinten, 0);
@@ -56,7 +61,7 @@ bool Mcp23s17::write_port(uint16_t value) {
 std::optional<uint16_t> Mcp23s17::read_pair(uint8_t reg) {
   const uint8_t tx[4] = {uint8_t(op_ | 1), reg, 0, 0};
   uint8_t rx[4] = {};
-  if (dev_.exchange(tx, rx, 4) != vr::Err::Ok) return std::nullopt;
+  if (!present() || dev_.exchange(tx, rx, 4) != vr::Err::Ok) return std::nullopt;
   return uint16_t(rx[3] << 8 | rx[2]);
 }
 

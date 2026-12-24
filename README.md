@@ -50,6 +50,11 @@ driver has run on in Simora is in its `library.json` (`verino.sim`).
 | `tft` | SPI colour TFTs: Sitronix ST7789 (240x240) and Ilitek ILI9341 (240x320), RGB565 | SPI | — | sim | written from the Sitronix ST7789V and Ilitek ILI9341 datasheets; checked in Simora (BlackPill, ESP32, ESP32-C3) |
 | `vl53l0x` | ST VL53L0X time-of-flight distance sensor (I2C); wraps Pololu vl53l0x-arduino through the Verino Arduino layer | I2C | 0x29 | sim | compat: Pololu vl53l0x-arduino (src/pololu, unchanged) on the Verino Arduino layer (custom_verino_arduino = yes); checked in Simora (BlackPill, ESP32, ESP32-C3) |
 
+A part that fails (cable out, power lost) makes `read()` answer `std::nullopt` and a write `false`, never an old or
+made-up value. When it is back, the sensor and display drivers set it up again at the next call, and a sensor gives no
+value before its first real sample. Port expanders and motor drivers do not guess: call `begin()` and set the modes again.
+Every I2C and SPI driver but `tft` (no line back) is checked for this in Simora (spikes/driver-faults).
+
 `sensirion-i2c` is shared code the Sensirion drivers require; `pio run -t drivers` and
 `drivers.py fetch` bring it along.
 

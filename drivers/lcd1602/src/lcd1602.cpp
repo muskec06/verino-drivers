@@ -10,15 +10,17 @@ static constexpr uint8_t kRs = 0x01, kE = 0x04;
 bool Lcd1602::nibble(uint8_t n, bool data) {
   const uint8_t port = uint8_t(n << 4) | light_ | (data ? kRs : 0);
   const uint8_t pulse[2] = {uint8_t(port | kE), port};   // E high, then low: the LCD latches D4-D7
-  return dev_.write(pulse, 2) == vr::Err::Ok;
+  if (dev_.write(pulse, 2) != vr::Err::Ok) lost_ = true;
+  return !lost_;
 }
 
 bool Lcd1602::send(uint8_t value, bool data) { return nibble(value >> 4, data) && nibble(value & 0x0F, data); }
 
 bool Lcd1602::begin() {
-  vr::delay_ms(50);
   const uint8_t idle = light_;
-  if (dev_.write(&idle, 1) != vr::Err::Ok) return false;   // no ACK: no backpack at this address
+  lost_ = dev_.write(&idle, 1) != vr::Err::Ok;   // no ACK: no backpack at this address
+  if (lost_) return false;
+  vr::delay_ms(50);
   if (!nibble(0x3, false)) return false;
   vr::delay_ms(5);
   if (!nibble(0x3, false)) return false;
@@ -28,16 +30,18 @@ bool Lcd1602::begin() {
 }
 
 bool Lcd1602::clear() {
-  if (!send(0x01, false)) return false;
+  if ((lost_ && !begin()) || !send(0x01, false)) return false;
   vr::delay_ms(2);
   return true;
 }
 
 bool Lcd1602::set_cursor(uint8_t col, uint8_t row) {
+  if (lost_ && !begin()) return false;
   return send(uint8_t(0x80 | ((row ? 0x40 : 0x00) + (col < 16 ? col : 15))), false);
 }
 
 bool Lcd1602::print(const char* text) {
+  if (lost_ && !begin()) return false;
   for (; *text; ++text) {
     if (!send(uint8_t(*text), true)) return false;
   }
@@ -46,5 +50,6 @@ bool Lcd1602::print(const char* text) {
 
 bool Lcd1602::backlight(bool on) {
   light_ = on ? 0x08 : 0x00;
-  return dev_.write(&light_, 1) == vr::Err::Ok;
+  if (dev_.write(&light_, 1) != vr::Err::Ok) lost_ = true;
+  return !lost_;
 }

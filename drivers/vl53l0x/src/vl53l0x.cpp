@@ -6,11 +6,16 @@ bool Vl53l0x::begin() {
     vr::log::error("VL53L0X: init failed (no device at 0x29 or wrong model id)");
     return false;
   }
+  lost_ = false;
   return true;
 }
 
 std::optional<Vl53l0x::Measurement> Vl53l0x::read() {
-  const uint16_t mm = dev_.readRangeSingleMillimeters();
-  if (dev_.timeoutOccurred()) return std::nullopt;
+  if (lost_ && !begin()) return std::nullopt;
+  const uint16_t mm = dev_.readRangeSingleMillimeters();   // ends with a write: last_status is its acknowledge
+  if (dev_.timeoutOccurred() || dev_.last_status != 0) {
+    lost_ = true;
+    return std::nullopt;
+  }
   return Measurement{mm};
 }

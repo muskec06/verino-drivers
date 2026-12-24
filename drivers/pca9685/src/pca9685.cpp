@@ -17,13 +17,15 @@ bool Pca9685::begin() {
       dev_.write_reg(kMode2, kOutdrv) != vr::Err::Ok || dev_.write_reg(kMode1, kAi) != vr::Err::Ok)
     return false;
   vr::delay_us(500);
+  lost_ = false;
   return true;
 }
 
 bool Pca9685::set(uint8_t channel, uint16_t on, uint16_t off) {
-  if (channel > 15) return false;
+  if (channel > 15 || (lost_ && !begin())) return false;
   const uint8_t b[5] = {uint8_t(kLed0 + 4 * channel), uint8_t(on), uint8_t(on >> 8), uint8_t(off), uint8_t(off >> 8)};
-  return dev_.write(b, 5) == vr::Err::Ok;
+  lost_ = dev_.write(b, 5) != vr::Err::Ok;
+  return !lost_;
 }
 
 bool Pca9685::set_duty_permille(uint8_t channel, uint16_t permille) {

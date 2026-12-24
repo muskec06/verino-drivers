@@ -36,20 +36,29 @@ static lis3dh_odr_t odr_for(uint16_t hz) {
 bool Lis3dh::begin() {
   uint8_t id = 0;
   if (lis3dh_device_id_get(&ctx_, &id) != 0 || id != LIS3DH_ID) return false;
-  return lis3dh_block_data_update_set(&ctx_, 1) == 0 &&
-         lis3dh_data_rate_set(&ctx_, odr_for(rate_hz_)) == 0 &&
-         lis3dh_full_scale_set(&ctx_, lis3dh_fs_t(range_)) == 0 &&
-         lis3dh_operating_mode_set(&ctx_, LIS3DH_HR_12bit) == 0;
+  const bool ok = lis3dh_block_data_update_set(&ctx_, 1) == 0 &&
+                  lis3dh_data_rate_set(&ctx_, odr_for(rate_hz_)) == 0 &&
+                  lis3dh_full_scale_set(&ctx_, lis3dh_fs_t(range_)) == 0 &&
+                  lis3dh_operating_mode_set(&ctx_, LIS3DH_HR_12bit) == 0;
+  if (ok) state_ = State::Starting;
+  return ok;
 }
 
 bool Lis3dh::ready() {
   uint8_t r = 0;
-  return lis3dh_xl_data_ready_get(&ctx_, &r) == 0 && r;
+  if (state_ == State::Lost && !begin()) return false;
+  if (lis3dh_xl_data_ready_get(&ctx_, &r) != 0) state_ = State::Lost;
+  else if (r) state_ = State::Running;
+  return state_ == State::Running && r;
 }
 
 std::optional<Lis3dh::Measurement> Lis3dh::read() {
   int16_t raw[3];
-  if (lis3dh_acceleration_raw_get(&ctx_, raw) != 0) return std::nullopt;
+  if (state_ != State::Running && !ready()) return std::nullopt;   // the registers are 0 until the first sample
+  if (lis3dh_acceleration_raw_get(&ctx_, raw) != 0) {
+    state_ = State::Lost;
+    return std::nullopt;
+  }
   float_t (*mg)(int16_t) = lis3dh_from_fs2_hr_to_mg;
   if (range_ == Range::g4) mg = lis3dh_from_fs4_hr_to_mg;
   if (range_ == Range::g8) mg = lis3dh_from_fs8_hr_to_mg;

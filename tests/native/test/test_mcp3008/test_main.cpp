@@ -31,8 +31,15 @@ static void test_bad_channel() {
   TEST_ASSERT_FALSE(adc.read_raw(8).has_value());
   TEST_ASSERT_FALSE(adc.read_diff_raw(8).has_value());
 }
+static void test_empty_bus_is_an_error() {   // the null bit before B9 reads 0 from a chip (figure 6-1)
+  Mcp3008 adc{spi, 5};
+  native::script_load("X 05 01 80 00 > FF FF FF\nX 05 01 80 00 > FF FF FF\n");
+  TEST_ASSERT_FALSE(adc.begin());
+  TEST_ASSERT_FALSE(adc.read_mv(0).has_value());
+  DONE();
+}
 int main() {
   UNITY_BEGIN();
-  RUN_TEST(test_single_ended_and_millivolts); RUN_TEST(test_differential); RUN_TEST(test_bad_channel);
+  RUN_TEST(test_single_ended_and_millivolts); RUN_TEST(test_differential); RUN_TEST(test_bad_channel); RUN_TEST(test_empty_bus_is_an_error);
   return UNITY_END();
 }

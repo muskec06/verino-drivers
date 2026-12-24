@@ -16,7 +16,7 @@ static const char* kBegin = "S 05 40 0A 08\nS 05 48 0A 08\nX 05 45 0A 00 > FF FF
 
 static void test_begin_outputs_and_reads() {
   Mcp23s17 io{spi, 5, 2};
-  native::script_load(cat(kBegin, "S 05 44 00 FE FF\nS 05 44 14 01 00\nX 05 45 12 00 00 > FF FF 01 FE\n").c_str());
+  native::script_load(cat(kBegin, "S 05 44 00 FE FF\nS 05 44 14 01 00\nX 05 45 0A 00 > FF FF 08\nX 05 45 12 00 00 > FF FF 01 FE\n").c_str());
   TEST_ASSERT_TRUE(io.begin());
   TEST_ASSERT_TRUE(io.mode(0, Mcp23s17::Mode::Output));
   TEST_ASSERT_TRUE(io.write(0, true));
@@ -25,10 +25,18 @@ static void test_begin_outputs_and_reads() {
 }
 static void test_interrupt_output_keeps_haen() {
   Mcp23s17 io{spi, 5, 2};
-  native::script_load(cat(kBegin, "S 05 44 0A 4C\nX 05 45 10 00 00 > FF FF FF FE\n").c_str());
+  native::script_load(cat(kBegin, "S 05 44 0A 4C\nX 05 45 0A 00 > FF FF 4C\nX 05 45 10 00 00 > FF FF FF FE\n").c_str());
   TEST_ASSERT_TRUE(io.begin());
   TEST_ASSERT_TRUE(io.interrupt_output(true, true));
   TEST_ASSERT_EQUAL_HEX16(0xFEFF, *io.captured());
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
+}
+static void test_no_value_without_a_chip() {   // the cable is out (FFh), then the chip is back from power-up (00h)
+  Mcp23s17 io{spi, 5, 2};
+  native::script_load(cat(kBegin, "X 05 45 0A 00 > FF FF FF\nX 05 45 0A 00 > FF FF 00\n").c_str());
+  TEST_ASSERT_TRUE(io.begin());
+  TEST_ASSERT_FALSE(io.read_port().has_value());
+  TEST_ASSERT_FALSE(io.read(3).has_value());
   TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
 }
 static void test_missing_chip_reads_ff() {   // nothing on MISO: IOCON reads FFh
@@ -39,6 +47,6 @@ static void test_missing_chip_reads_ff() {   // nothing on MISO: IOCON reads FFh
 }
 int main() {
   UNITY_BEGIN();
-  RUN_TEST(test_begin_outputs_and_reads); RUN_TEST(test_interrupt_output_keeps_haen); RUN_TEST(test_missing_chip_reads_ff);
+  RUN_TEST(test_begin_outputs_and_reads); RUN_TEST(test_interrupt_output_keeps_haen); RUN_TEST(test_no_value_without_a_chip); RUN_TEST(test_missing_chip_reads_ff);
   return UNITY_END();
 }

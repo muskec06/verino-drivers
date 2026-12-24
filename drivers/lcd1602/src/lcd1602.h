@@ -19,4 +19,5 @@ class Lcd1602 {
   bool nibble(uint8_t n, bool data);
   vr::I2cDevice dev_;
   uint8_t light_ = 0x08;
+  bool lost_ = false;   // a write failed: the display may have lost its power
 };

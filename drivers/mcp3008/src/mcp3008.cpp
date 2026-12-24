@@ -6,7 +6,7 @@
 std::optional<uint16_t> Mcp3008::convert(uint8_t select) {
   const uint8_t tx[3] = {0x01, uint8_t(select << 4), 0x00};
   uint8_t rx[3] = {};
-  if (dev_.exchange(tx, rx, 3) != vr::Err::Ok) return std::nullopt;
+  if (dev_.exchange(tx, rx, 3) != vr::Err::Ok || (rx[1] & 0x04)) return std::nullopt;   // the null bit before B9 is 0
   return uint16_t((rx[1] & 0x03) << 8 | rx[2]);
 }
 

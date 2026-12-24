@@ -21,14 +21,26 @@ bool Mpu6050::begin() {
   const uint8_t wake[2] = {kPwrMgmt1, kClockPllXGyro};
   const uint8_t ranges[3] = {kGyroConfig, uint8_t(uint8_t(gyro_) << 3), uint8_t(uint8_t(accel_) << 3)};
   uint8_t back[2] = {0, 0};
-  return dev_.write(wake, 2) == vr::Err::Ok && dev_.write(ranges, 3) == vr::Err::Ok &&
-         dev_.read_reg(kGyroConfig, back, 2) == vr::Err::Ok && back[0] == ranges[1] && back[1] == ranges[2];
+  const bool ok = dev_.write(wake, 2) == vr::Err::Ok && dev_.write(ranges, 3) == vr::Err::Ok &&
+                  dev_.read_reg(kGyroConfig, back, 2) == vr::Err::Ok && back[0] == ranges[1] && back[1] == ranges[2];
+  if (ok) lost_ = false;
+  return ok;
 }
 
 // Temperature (section 4.19): degrees C = TEMP_OUT (signed) / 340 + 36.53.
 std::optional<Mpu6050::Measurement> Mpu6050::read() {
-  uint8_t b[14];
-  if (dev_.read_reg(kAccelXH, b, sizeof b) != vr::Err::Ok) return std::nullopt;
+  uint8_t b[14], any = 0;
+  if (lost_ && !begin()) return std::nullopt;
+  if (dev_.read_reg(kAccelXH, b, sizeof b) != vr::Err::Ok) {
+    lost_ = true;
+    return std::nullopt;
+  }
+  for (uint8_t v : b) any |= v;
+  if (!any) {   // the registers after power-up: no sample yet, or the chip sleeps because it lost its power
+    uint8_t power = 0;
+    lost_ = dev_.read_reg(kPwrMgmt1, &power, 1) != vr::Err::Ok || power != kClockPllXGyro;
+    return std::nullopt;
+  }
   auto s16 = [&](int i) { return float(int16_t(uint16_t(b[i] << 8 | b[i + 1]))); };
   const float a = 1000.0f / kAccelLsbPerG[uint8_t(accel_)], g = 1000.0f / kGyroLsbPerDps[uint8_t(gyro_)];
   return Measurement{s16(0) * a, s16(2) * a, s16(4) * a, s16(8) * g, s16(10) * g, s16(12) * g,

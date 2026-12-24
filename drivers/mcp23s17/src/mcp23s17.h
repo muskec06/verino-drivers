@@ -30,6 +30,7 @@ class Mcp23s17 {
   std::optional<uint16_t> captured();            // INTCAP: the ports when it happened; clears the interrupt
 
  private:
+  bool present();
   bool write_pair(uint8_t reg, uint16_t v);
   bool write_reg(uint8_t reg, uint8_t v, uint8_t op);
   std::optional<uint16_t> read_pair(uint8_t reg);

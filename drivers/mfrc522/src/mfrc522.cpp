@@ -143,6 +143,10 @@ std::optional<Mfrc522::Card> Mfrc522::read(Find find) {
   Card card;
   const uint8_t req = find == Find::New ? 0x26 : 0x52;   // REQA, WUPA: seven bits
   uint8_t atqa[2] = {}, got = 0;
+  if (result_ == Result::Error) {             // a bad frame, or a chip without its settings: it lost its power
+    const auto v = rd(kTPrescaler);
+    if (v != 169 && (!v || *v == 0xFF || !begin())) return std::nullopt;   // FFh: an empty bus
+  }
   result_ = transceive(&req, 1, 7, atqa, 2, got);
   if (result_ == Result::Ok && got != 2) result_ = Result::Error;
   if (result_ != Result::Ok) return std::nullopt;

@@ -17,4 +17,6 @@ class Ssd1306 {
   vr::I2cDevice dev_;
   uint8_t buf_[128 * 64 / 8] = {};
   uint8_t x_ = 0, y_ = 0, size_ = 1;
+  bool init();
+  bool lost_ = false;   // a write failed: the display may have lost its power
 };

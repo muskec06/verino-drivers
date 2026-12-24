@@ -69,6 +69,22 @@ static void test_bmp280_has_no_humidity() {
   TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
 }
 
+// The reset values 80000h are no measurement: wait for the first one; a chip that stays there sleeps after a loss of
+// power, and the next read sets it up again.
+static void test_no_value_before_the_first_measurement() {
+  Bme280 env{bus, 0x76};
+  const std::string empty = "R 76 F7 > 80 00 00 80 00 00 80 00\n";
+  std::string script = std::string(kInit) + empty + kSample;
+  for (int i = 0; i < 14; ++i) script += empty;
+  script += std::string(kInit) + kSample;
+  native::script_load(script.c_str());
+  TEST_ASSERT_TRUE(env.begin());
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 25.0825f, env.read()->temperature_c);
+  TEST_ASSERT_FALSE(env.read().has_value());
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 25.0825f, env.read()->temperature_c);
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
+}
+
 static void test_missing_device() {
   Bme280 env{bus, 0x76};
   native::script_load("R 76 D0 > 60 = nack\n");
@@ -97,6 +113,7 @@ int main() {
   RUN_TEST(test_read_matches_reference_model);
   RUN_TEST(test_wrong_chip_id_fails_by_name);
   RUN_TEST(test_bmp280_has_no_humidity);
+  RUN_TEST(test_no_value_before_the_first_measurement);
   RUN_TEST(test_missing_device);
   RUN_TEST(test_non_blocking_measurement);
   return UNITY_END();

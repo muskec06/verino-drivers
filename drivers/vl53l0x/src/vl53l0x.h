@@ -22,4 +22,5 @@ class Vl53l0x {
  private:
   VL53L0X dev_;
   uint16_t timeout_ms_;
+  bool lost_ = false;   // a range failed: the sensor may have lost its power and with it the settings
 };

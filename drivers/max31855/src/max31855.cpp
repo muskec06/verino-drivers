@@ -2,7 +2,8 @@
 
 // Memory map (datasheet table 2): D31..D18 thermocouple temperature, signed, 0.25 C/LSB;
 // D16 fault; D15..D4 cold-junction temperature, signed, 0.0625 C/LSB; D2 SCV, D1 SCG, D0 OC.
-static bool plausible(uint32_t w) { return w != 0 && w != 0xFFFFFFFF; }
+// D17 and D3 always read 0: a line without a chip that is pulled up, or a disturbed frame, shows there.
+static bool plausible(uint32_t w) { return w != 0 && !(w & 0x00020008); }
 
 static bool frame(vr::SpiDevice& dev, uint32_t& w) {
   uint8_t b[4];

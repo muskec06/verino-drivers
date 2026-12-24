@@ -10,9 +10,10 @@ class Bh1750 {
   explicit Bh1750(vr::I2c& bus, uint8_t addr = 0x23) : dev_(bus, addr) {}
   bool begin();                  // power on, continuous high-resolution mode
   bool ready();                  // the first sample is done (180 ms after begin, worst case)
-  std::optional<float> read();   // illuminance in lux, the latest sample
+  std::optional<float> read();   // illuminance in lux, the latest sample; waits for the first one after begin()
 
  private:
   vr::I2cDevice dev_;
   uint32_t started_ms_ = 0;
+  bool lost_ = false;   // a read failed: the sensor may have lost its power
 };

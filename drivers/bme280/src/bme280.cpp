@@ -15,12 +15,24 @@ bool Bme280::begin() {
   h2_ = s16(h); h3_ = h[2]; h4_ = int16_t(h[3] << 4 | (h[4] & 0x0F)); h5_ = int16_t(h[5] << 4 | h[4] >> 4); h6_ = int8_t(h[6]);
   if (humid_) dev_.write_reg(0xF2, 0x01);  // humidity x1 (the BMP280 has no ctrl_hum)
   dev_.write_reg(0xF5, 0xA0);  // standby 1000 ms
-  return dev_.write_reg(0xF4, 0x27) == vr::Err::Ok;  // temp x1, press x1, normal mode
+  if (dev_.write_reg(0xF4, 0x27) != vr::Err::Ok) return false;  // temp x1, press x1, normal mode
+  lost_ = false;
+  return true;
 }
 
 std::optional<Bme280::Measurement> Bme280::read() {
   uint8_t d[8] = {};
-  if (dev_.read_reg(0xF7, d, humid_ ? 8 : 6) != vr::Err::Ok) return std::nullopt;
+  if (lost_ && !begin()) return std::nullopt;
+  // Pressure and temperature both 80000h: the reset values (5.3), nothing is measured yet. The first result takes
+  // 9.3 ms at most (9.1); none after that: the chip lost its power and sleeps.
+  for (uint8_t ms = 0;; ++ms) {
+    if (dev_.read_reg(0xF7, d, humid_ ? 8 : 6) != vr::Err::Ok || ms > 12) {
+      lost_ = true;
+      return std::nullopt;
+    }
+    if (d[0] != 0x80 || d[1] || d[2] || d[3] != 0x80 || d[4] || d[5]) break;
+    vr::delay_ms(1);
+  }
   int32_t ap = int32_t(d[0]) << 12 | d[1] << 4 | d[2] >> 4;
   int32_t at = int32_t(d[3]) << 12 | d[4] << 4 | d[5] >> 4;
   int32_t ah = int32_t(d[6]) << 8 | d[7];

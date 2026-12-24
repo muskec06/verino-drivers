@@ -18,4 +18,5 @@ class Pca9685 {
   vr::I2cDevice dev_;
   uint16_t hz_;
   uint8_t prescale_ = 0;
+  bool lost_ = false;   // a write failed: after a loss of power the oscillator is off
 };

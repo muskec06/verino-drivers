@@ -21,4 +21,5 @@ class Bme280 {
   int16_t h2_ = 0, h4_ = 0, h5_ = 0;
   int8_t h6_ = 0;
   bool humid_ = true;
+  bool lost_ = false;   // a read failed, or the chip measures nothing: it lost its power
 };

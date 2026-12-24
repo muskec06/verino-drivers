@@ -20,4 +20,5 @@ class Scd4x {
   void select();
   vr::I2c& bus_;
   uint8_t addr_;
+  bool lost_ = false;   // an access failed: after a loss of power the sensor waits for a start
 };

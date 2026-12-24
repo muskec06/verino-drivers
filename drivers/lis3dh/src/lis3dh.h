@@ -26,4 +26,6 @@ class Lis3dh {
   stmdev_ctx_t ctx_;
   Range range_;
   uint16_t rate_hz_;
+  enum class State : uint8_t { Running, Starting, Lost };   // Starting: no sample since begin(); Lost: an access failed
+  State state_ = State::Lost;
 };

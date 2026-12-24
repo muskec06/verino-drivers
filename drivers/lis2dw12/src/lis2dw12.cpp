@@ -33,20 +33,29 @@ static lis2dw12_odr_t odr_for(uint16_t hz) {
 bool Lis2dw12::begin() {
   uint8_t id = 0;
   if (lis2dw12_device_id_get(&ctx_, &id) != 0 || id != LIS2DW12_ID) return false;
-  return lis2dw12_block_data_update_set(&ctx_, 1) == 0 &&
-         lis2dw12_power_mode_set(&ctx_, LIS2DW12_HIGH_PERFORMANCE) == 0 &&
-         lis2dw12_data_rate_set(&ctx_, odr_for(rate_hz_)) == 0 &&
-         lis2dw12_full_scale_set(&ctx_, lis2dw12_fs_t(range_)) == 0;
+  const bool ok = lis2dw12_block_data_update_set(&ctx_, 1) == 0 &&
+                  lis2dw12_power_mode_set(&ctx_, LIS2DW12_HIGH_PERFORMANCE) == 0 &&
+                  lis2dw12_data_rate_set(&ctx_, odr_for(rate_hz_)) == 0 &&
+                  lis2dw12_full_scale_set(&ctx_, lis2dw12_fs_t(range_)) == 0;
+  if (ok) state_ = State::Starting;
+  return ok;
 }
 
 bool Lis2dw12::ready() {
   uint8_t r = 0;
-  return lis2dw12_flag_data_ready_get(&ctx_, &r) == 0 && r;
+  if (state_ == State::Lost && !begin()) return false;
+  if (lis2dw12_flag_data_ready_get(&ctx_, &r) != 0) state_ = State::Lost;
+  else if (r) state_ = State::Running;
+  return state_ == State::Running && r;
 }
 
 std::optional<Lis2dw12::Measurement> Lis2dw12::read() {
   int16_t raw[3];
-  if (lis2dw12_acceleration_raw_get(&ctx_, raw) != 0) return std::nullopt;
+  if (state_ != State::Running && !ready()) return std::nullopt;   // the registers are 0 until the first sample
+  if (lis2dw12_acceleration_raw_get(&ctx_, raw) != 0) {
+    state_ = State::Lost;
+    return std::nullopt;
+  }
   float_t (*mg)(int16_t) = lis2dw12_from_fs2_to_mg;
   if (range_ == Range::g4) mg = lis2dw12_from_fs4_to_mg;
   if (range_ == Range::g8) mg = lis2dw12_from_fs8_to_mg;

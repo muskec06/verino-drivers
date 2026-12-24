@@ -3,10 +3,14 @@
 #include "font5x8.h"
 
 bool Ssd1306::begin() {
+  clear();
+  return init();
+}
+bool Ssd1306::init() {
   static const uint8_t init[] = {0x00, 0xAE, 0xD5, 0x80, 0xA8, 0x3F, 0xD3, 0x00, 0x40, 0x8D, 0x14, 0x20, 0x00,
                                  0xA1, 0xC8, 0xDA, 0x12, 0x81, 0xCF, 0xD9, 0xF1, 0xDB, 0x40, 0xA4, 0xA6, 0xAF};
-  clear();
-  return dev_.write(init, sizeof init) == vr::Err::Ok;
+  lost_ = dev_.write(init, sizeof init) != vr::Err::Ok;
+  return !lost_;
 }
 void Ssd1306::clear() { memset(buf_, 0, sizeof buf_); x_ = y_ = 0; }
 void Ssd1306::glyph(char c) {
@@ -31,11 +35,14 @@ void Ssd1306::printf(const char* fmt, ...) {
 }
 bool Ssd1306::display() {
   static const uint8_t win[] = {0x00, 0x21, 0, 127, 0x22, 0, 7};
+  if (lost_ && !init()) return false;
+  lost_ = true;   // until everything is written
   if (dev_.write(win, sizeof win) != vr::Err::Ok) return false;
   uint8_t chunk[17]; chunk[0] = 0x40;
   for (size_t i = 0; i < sizeof buf_; i += 16) {
     memcpy(chunk + 1, buf_ + i, 16);
     if (dev_.write(chunk, sizeof chunk) != vr::Err::Ok) return false;
   }
+  lost_ = false;
   return true;
 }

@@ -22,4 +22,5 @@ class Mpu6050 {
   vr::I2cDevice dev_;
   AccelRange accel_;
   GyroRange gyro_;
+  bool lost_ = false;   // a read failed or the chip sleeps: it lost its power
 };
