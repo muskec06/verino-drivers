@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Drv8830 motor{i2c, 0x60};
 
 VR_APP() {
-  if (!vr::begin(motor)) vr::log::fatal("drivers missing");
+  if (!vr::begin(motor)) vr::log::error("DRV8830 missing");
   const int steps[] = {3000, 0, -3000, 0};
   for (unsigned n = 0;; ++n) {
     motor.drive_mv(steps[n % 4]);

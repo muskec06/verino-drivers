@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Bh1750 light{i2c, 0x23};
 
 VR_APP() {
-  if (!vr::begin(light)) vr::log::fatal("drivers missing");
+  if (!vr::begin(light)) vr::log::error("BH1750 missing");
   vr::Every sample{1000};
   for (;;) {
     if (sample && light.ready())

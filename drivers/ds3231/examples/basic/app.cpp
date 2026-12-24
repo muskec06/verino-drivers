@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Ds3231 rtc{i2c};
 
 VR_APP() {
-  if (!vr::begin(rtc)) vr::log::fatal("drivers missing");
+  if (!vr::begin(rtc)) vr::log::error("DS3231 missing");
   if (rtc.lost_power()) rtc.set({2026, 1, 1, 0, 0, 0, 4});
   vr::Every tick{1000};
   for (;;) {

@@ -47,8 +47,18 @@ static void test_missing_chip_fails_by_name() {
   TEST_ASSERT_FALSE(vr::begin(pwm));
   TEST_ASSERT_EQUAL_STRING("[I] VR_SELFTEST PCA9685 FAIL\n[E] PCA9685 failed to start\n", native::log_text());
 }
+static void test_channels_again_after_a_loss() {   // begin() finds nobody; the first call that finds the chip sets it up
+  Pca9685 pwm{bus};
+  native::script_load((std::string("R 40 00 > ?1 = nack\nR 40 00 > ?1 = nack\n") + kBegin50 +
+                       "W 40 12 00 10 00 00\nW 40 22 00 00 00 08\n").c_str());   // channel 3 full on, channel 7 half: 2048 of 4096
+  TEST_ASSERT_FALSE(pwm.begin());
+  TEST_ASSERT_FALSE(pwm.set_duty_permille(3, 1000));
+  TEST_ASSERT_TRUE(pwm.set_duty_permille(7, 500));
+  DONE();
+}
 int main() {
   UNITY_BEGIN();
+  RUN_TEST(test_channels_again_after_a_loss);
   RUN_TEST(test_frequencies); RUN_TEST(test_duty_full_on_full_off); RUN_TEST(test_servo_pulses); RUN_TEST(test_missing_chip_fails_by_name);
   return UNITY_END();
 }

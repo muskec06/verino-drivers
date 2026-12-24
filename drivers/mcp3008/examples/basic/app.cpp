@@ -7,7 +7,7 @@ vr::Spi spi{pins::SPI_MAIN};
 Mcp3008 adc{spi, pins::SPI_CS, 3300};
 
 VR_APP() {
-  if (!vr::begin(adc)) vr::log::fatal("drivers missing");
+  if (!vr::begin(adc)) vr::log::error("MCP3008 missing");
   vr::Every sample{1000};
   for (;;) {
     if (!sample) continue;

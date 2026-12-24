@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Ssd1306 oled{i2c, 0x3C};
 
 VR_APP() {
-  if (!vr::begin(oled)) vr::log::fatal("drivers missing");
+  if (!vr::begin(oled)) vr::log::error("SSD1306 missing");
   vr::Every tick{1000};
   unsigned n = 0;
   for (;;) {

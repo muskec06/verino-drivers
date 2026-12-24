@@ -7,7 +7,7 @@ vr::Spi spi{pins::SPI_MAIN};
 Mfrc522 reader{spi, pins::SPI_CS};
 
 VR_APP() {
-  if (!vr::begin(reader)) vr::log::fatal("drivers missing");
+  if (!vr::begin(reader)) vr::log::error("MFRC522 missing");
   std::optional<Mfrc522::Card> on;
   char hex[21];
   for (;;) {

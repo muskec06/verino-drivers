@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Mcp4725 dac{i2c, 0x60, 3300};
 
 VR_APP() {
-  if (!vr::begin(dac)) vr::log::fatal("drivers missing");
+  if (!vr::begin(dac)) vr::log::error("MCP4725 missing");
   vr::Every step{10};
   uint16_t code = 0;
   for (;;) {

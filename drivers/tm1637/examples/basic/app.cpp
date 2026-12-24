@@ -6,7 +6,7 @@
 Tm1637 disp{pins::DISP_CLK, pins::DISP_DIO};
 
 VR_APP() {
-  if (!vr::begin(disp)) vr::log::fatal("drivers missing");
+  if (!vr::begin(disp)) vr::log::error("TM1637 missing");
   for (int n = 0;; ++n) {
     disp.set_brightness(n % 5 == 4 ? 0 : 7);
     disp.show_number(n, true);

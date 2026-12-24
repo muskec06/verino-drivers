@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Ina219 power{i2c, 0x40, 0.1f};
 
 VR_APP() {
-  if (!vr::begin(power)) vr::log::fatal("drivers missing");
+  if (!vr::begin(power)) vr::log::error("INA219 missing");
   vr::Every sample{1000};
   for (;;) {
     if (!sample) continue;

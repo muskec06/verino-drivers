@@ -8,7 +8,7 @@ vr::Spi spi{pins::SPI_MAIN};
 Xpt2046 touch{spi, pins::SPI_CS};
 
 VR_APP() {
-  if (!vr::begin(touch)) vr::log::fatal("drivers missing");
+  if (!vr::begin(touch)) vr::log::error("XPT2046 missing");
   const Xpt2046::Raw raw[3] = {{672, 3424}, {3424, 2048}, {2048, 672}};
   const Xpt2046::Point screen[3] = {{24, 32}, {216, 160}, {120, 288}};
   if (const auto c = Xpt2046::Calibration::from(raw, screen)) touch.calibrate(*c);

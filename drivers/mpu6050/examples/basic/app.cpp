@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Mpu6050 imu{i2c, 0x68};
 
 VR_APP() {
-  if (!vr::begin(imu)) vr::log::fatal("drivers missing");
+  if (!vr::begin(imu)) vr::log::error("MPU6050 missing");
   vr::Every sample{500};
   for (;;) {
     if (!sample) continue;

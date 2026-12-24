@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Pca9685 pwm{i2c, 0x40, 50};
 
 VR_APP() {
-  if (!vr::begin(pwm)) vr::log::fatal("drivers missing");
+  if (!vr::begin(pwm)) vr::log::error("PCA9685 missing");
   pwm.set_duty_permille(15, 250);
   vr::Every step{20};
   uint16_t us = 1000;

@@ -9,7 +9,7 @@ VR_ARDUINO_WIRE(i2c);
 Vl53l0x tof{Wire};
 
 VR_APP() {
-  if (!vr::begin(tof)) vr::log::fatal("drivers missing");
+  if (!vr::begin(tof)) vr::log::error("VL53L0X missing");
   for (;;) {
     vr::delay_ms(500);
     if (auto m = tof.read()) vr::log::info("%u mm", unsigned(m->distance_mm));

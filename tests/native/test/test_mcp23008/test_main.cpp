@@ -40,8 +40,20 @@ static void test_missing_chip_fails_by_name() {
   TEST_ASSERT_FALSE(vr::begin(io));
   TEST_ASSERT_EQUAL_STRING("[I] VR_SELFTEST MCP23008 FAIL\n[E] MCP23008 failed to start\n", native::log_text());
 }
+static void test_set_up_again_after_a_loss() {
+  Mcp23008 io{bus, 0x21};
+  native::script_load(cat(kBegin, "W 21 00 FE\nW 21 0A 01 = nack\nW 21 05 00 = nack\n"
+      "W 21 05 00\nW 21 0A 01\nW 21 06 00\nW 21 03 00\nW 21 04 00\nW 21 02 00\nW 21 00 FE\nR 21 09 > 01\n").c_str());
+  TEST_ASSERT_TRUE(io.begin());
+  TEST_ASSERT_TRUE(io.mode(0, M::Output));
+  TEST_ASSERT_FALSE(io.write(0, true));       // kept
+  TEST_ASSERT_FALSE(io.read_port().has_value());
+  TEST_ASSERT_TRUE(*io.read(0));
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
+}
 int main() {
   UNITY_BEGIN();
+  RUN_TEST(test_set_up_again_after_a_loss);
   RUN_TEST(test_modes_outputs_and_reads); RUN_TEST(test_interrupts); RUN_TEST(test_missing_chip_fails_by_name);
   return UNITY_END();
 }

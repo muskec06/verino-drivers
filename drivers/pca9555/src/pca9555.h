@@ -14,6 +14,7 @@ class Pca9555 {
   // addr: 0x20..0x27 (A0..A2 pins).
   explicit Pca9555(vr::I2c& bus, uint8_t addr = 0x20) : dev_(bus, addr) {}
   bool begin();                                  // outputs latched low, every pin an input, no inversion
+  // A call that returns false is not lost: the driver writes modes and levels again when the chip answers.
   bool mode(uint8_t pin, Mode m);
   bool write(uint8_t pin, bool level);           // output register
   std::optional<bool> read(uint8_t pin);
@@ -21,7 +22,9 @@ class Pca9555 {
   std::optional<uint16_t> read_port();           // the pin levels; also releases INT
 
  private:
-  bool write_pair(uint8_t cmd, uint16_t v);
+  bool put(uint8_t cmd, uint16_t v);
+  bool restore();
   vr::I2cDevice dev_;
   uint16_t dir_ = 0xFFFF, latch_ = 0;
+  bool lost_ = false;   // the chip did not answer: it may have lost its power
 };

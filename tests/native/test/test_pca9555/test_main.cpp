@@ -28,8 +28,20 @@ static void test_missing_chip_fails_by_name() {
   TEST_ASSERT_FALSE(vr::begin(io));
   TEST_ASSERT_EQUAL_STRING("[I] VR_SELFTEST PCA9555 FAIL\n[E] PCA9555 failed to start\n", native::log_text());
 }
+static void test_set_up_again_after_a_loss() {
+  Pca9555 io{bus, 0x24};
+  native::script_load(cat(kBegin, "W 24 06 FE FF\nR 24 00 > ?2 = nack\nW 24 02 01 00 = nack\n"
+                                  "W 24 02 01 00\nW 24 04 00 00\nW 24 06 FE FF\nR 24 00 > 01 00\n").c_str());
+  TEST_ASSERT_TRUE(io.begin());
+  TEST_ASSERT_TRUE(io.mode(0, Pca9555::Mode::Output));
+  TEST_ASSERT_FALSE(io.read_port().has_value());
+  TEST_ASSERT_FALSE(io.write(0, true));       // kept
+  TEST_ASSERT_TRUE(*io.read(0));
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
+}
 int main() {
   UNITY_BEGIN();
+  RUN_TEST(test_set_up_again_after_a_loss);
   RUN_TEST(test_modes_outputs_and_reads); RUN_TEST(test_missing_chip_fails_by_name);
   return UNITY_END();
 }

@@ -9,7 +9,7 @@ Tca9548a mux{i2c, 0x70};
 vr::I2cDevice probe{i2c, 0x44};
 
 VR_APP() {
-  if (!vr::begin(mux)) vr::log::fatal("drivers missing");
+  if (!vr::begin(mux)) vr::log::error("TCA9548A missing");
   vr::Every scan{2000};
   for (;;) {
     if (!scan) continue;

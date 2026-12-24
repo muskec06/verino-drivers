@@ -57,9 +57,25 @@ static void test_interrupts() {
   TEST_ASSERT_FALSE(io.interrupt(16, Mcp23017::Irq::Change));
   TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
 }
+static void test_set_up_again_after_a_loss() {   // begin() finds nobody, and what the application asks for is kept
+  Mcp23017 io{bus};
+  native::script_load("W 20 0A 00 = nack\nW 20 0A 00 = nack\nW 20 0A 00 = nack\n"
+                      "W 20 0A 00\nW 20 14 01 00\nW 20 0C 00 01\nW 20 06 00 00\nW 20 08 00 00\nW 20 04 00 00\nW 20 00 FE FF\n"
+                      "W 20 14 00 00\nR 20 12 > ?2 = nack\n"
+                      "W 20 0A 00\nW 20 14 00 00\nW 20 0C 00 01\nW 20 06 00 00\nW 20 08 00 00\nW 20 04 00 00\nW 20 00 FE FF\n"
+                      "R 20 12 > 00 01\n");
+  TEST_ASSERT_FALSE(io.begin());
+  TEST_ASSERT_FALSE(io.mode(0, M::Output));
+  TEST_ASSERT_FALSE(io.mode(8, M::InputPullup));
+  TEST_ASSERT_TRUE(io.write(0, true));        // the chip is there: levels first, the outputs last
+  TEST_ASSERT_TRUE(io.write(0, false));
+  TEST_ASSERT_FALSE(io.read_port().has_value());
+  TEST_ASSERT_TRUE(*io.read(8));
+  TEST_ASSERT_TRUE_MESSAGE(native::script_done(), native::script_error());
+}
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_modes_and_outputs); RUN_TEST(test_reads_port_a_low_byte); RUN_TEST(test_missing_chip_fails_by_name);
-  RUN_TEST(test_interrupts);
+  RUN_TEST(test_interrupts); RUN_TEST(test_set_up_again_after_a_loss);
   return UNITY_END();
 }

@@ -10,6 +10,7 @@ class Pcf8574 {
   // addr: 0x20..0x27 (PCF8574) or 0x38..0x3F (PCF8574A), A0..A2 pins.
   explicit Pcf8574(vr::I2c& bus, uint8_t addr = 0x20) : dev_(bus, addr) {}
   bool begin();                          // all pins high (inputs with pull-up), like at power-on
+  // A write that returns false is not lost: the driver writes the port again when the chip answers.
   bool write(uint8_t value);             // all eight pins
   bool write(uint8_t pin, bool level);   // one pin; the others keep their last written state
   std::optional<uint8_t> read();         // pin levels
@@ -18,4 +19,5 @@ class Pcf8574 {
  private:
   vr::I2cDevice dev_;
   uint8_t out_ = 0xFF;
+  bool lost_ = false;   // the chip did not answer: it may have lost its power
 };

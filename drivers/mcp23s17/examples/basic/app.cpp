@@ -7,7 +7,7 @@ vr::Spi spi{pins::SPI_MAIN};
 Mcp23s17 io{spi, pins::SPI_CS, 0};
 
 VR_APP() {
-  if (!vr::begin(io)) vr::log::fatal("drivers missing");
+  if (!vr::begin(io)) vr::log::error("MCP23S17 missing");
   io.mode(0, Mcp23s17::Mode::Output);
   io.mode(8, Mcp23s17::Mode::InputPullup);
   vr::Every poll{20};

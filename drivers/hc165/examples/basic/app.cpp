@@ -7,7 +7,7 @@
 Hc165 keys{pins::KEYS_SH_LD, pins::KEYS_CLK, pins::KEYS_QH};
 
 VR_APP() {
-  if (!vr::begin(keys)) vr::log::fatal("drivers missing");
+  if (!vr::begin(keys)) vr::log::error("74HC165 missing");
   int last = -1;
   for (;;) {
     const uint8_t closed = uint8_t(~keys.read());

@@ -17,6 +17,7 @@ class Mcp23s17 {
   Mcp23s17(vr::Spi& bus, vr::PinId cs, uint8_t hw_addr = 0)
       : dev_(bus, cs, vr::mhz(5), vr::SpiMode0), op_(uint8_t(0x40 | (hw_addr & 7) << 1)) {}
   bool begin();                                  // hardware addressing on, all pins inputs; checks IOCON
+  // A call that returns false is not lost: the driver writes modes, levels and interrupts again when the chip answers.
   bool mode(uint8_t pin, Mode m);
   bool write(uint8_t pin, bool level);           // output latch
   std::optional<bool> read(uint8_t pin);
@@ -31,10 +32,13 @@ class Mcp23s17 {
 
  private:
   bool present();
+  bool address();
+  bool restore();
+  bool put(uint8_t reg, uint16_t v);
   bool write_pair(uint8_t reg, uint16_t v);
   bool write_reg(uint8_t reg, uint8_t v, uint8_t op);
   std::optional<uint16_t> read_pair(uint8_t reg);
   vr::SpiDevice dev_;
-  uint8_t op_;
+  uint8_t op_, iocon_ = 0x08;
   uint16_t dir_ = 0xFFFF, pullup_ = 0, latch_ = 0, inten_ = 0, defval_ = 0, intcon_ = 0;
 };

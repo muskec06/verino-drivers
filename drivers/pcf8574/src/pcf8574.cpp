@@ -5,9 +5,9 @@
 bool Pcf8574::begin() { return write(uint8_t(0xFF)); }
 
 bool Pcf8574::write(uint8_t value) {
-  if (dev_.write(&value, 1) != vr::Err::Ok) return false;
-  out_ = value;
-  return true;
+  out_ = value;   // kept even when nobody answers: read() writes it to a chip that is back and woke up with every pin high
+  lost_ = dev_.write(&value, 1) != vr::Err::Ok;
+  return !lost_;
 }
 
 bool Pcf8574::write(uint8_t pin, bool level) {
@@ -18,7 +18,9 @@ bool Pcf8574::write(uint8_t pin, bool level) {
 
 std::optional<uint8_t> Pcf8574::read() {
   uint8_t v = 0;
-  if (dev_.read(&v, 1) != vr::Err::Ok) return std::nullopt;
+  if (lost_ && !write(out_)) return std::nullopt;
+  lost_ = dev_.read(&v, 1) != vr::Err::Ok;
+  if (lost_) return std::nullopt;
   return v;
 }
 

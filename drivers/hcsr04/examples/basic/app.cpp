@@ -6,7 +6,7 @@
 Hcsr04 sonar{pins::SONAR_TRIG, pins::SONAR_ECHO};
 
 VR_APP() {
-  if (!vr::begin(sonar)) vr::log::fatal("drivers missing");
+  if (!vr::begin(sonar)) vr::log::error("HC-SR04 missing");
   vr::Every sample{100};
   for (;;) {
     if (!sample) continue;

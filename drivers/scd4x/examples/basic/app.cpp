@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Scd4x co2{i2c};
 
 VR_APP() {
-  if (!vr::begin(co2)) vr::log::fatal("drivers missing");
+  if (!vr::begin(co2)) vr::log::error("SCD4x missing");
   vr::Every poll{1000};
   for (;;) {
     if (poll && co2.ready())

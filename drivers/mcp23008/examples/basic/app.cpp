@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Mcp23008 io{i2c, 0x20};
 
 VR_APP() {
-  if (!vr::begin(io)) vr::log::fatal("drivers missing");
+  if (!vr::begin(io)) vr::log::error("MCP23008 missing");
   io.mode(0, Mcp23008::Mode::Output);
   io.mode(7, Mcp23008::Mode::InputPullup);
   vr::Every poll{20};

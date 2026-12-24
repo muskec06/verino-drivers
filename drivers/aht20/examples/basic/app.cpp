@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Aht20 aht{i2c};
 
 VR_APP() {
-  if (!vr::begin(aht)) vr::log::fatal("drivers missing");
+  if (!vr::begin(aht)) vr::log::error("AHT20 missing");
   vr::Every sample{2000};
   for (;;) {
     if (!sample) continue;

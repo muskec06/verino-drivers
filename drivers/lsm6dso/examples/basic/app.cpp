@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Lsm6dso imu{i2c, 0x6A};
 
 VR_APP() {
-  if (!vr::begin(imu)) vr::log::fatal("drivers missing");
+  if (!vr::begin(imu)) vr::log::error("LSM6DSO missing");
   vr::Every tick{100};
   for (;;) {
     if (tick && imu.ready())

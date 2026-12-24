@@ -7,7 +7,7 @@ vr::Spi spi{pins::SPI_MAIN};
 Max31855 tc{spi, pins::SPI_CS};
 
 VR_APP() {
-  if (!vr::begin(tc)) vr::log::fatal("drivers missing");
+  if (!vr::begin(tc)) vr::log::error("MAX31855 missing");
   vr::Every sample{1000};
   for (;;) {
     if (!sample) continue;

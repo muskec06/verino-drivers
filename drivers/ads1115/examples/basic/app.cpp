@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Ads1115 adc{i2c, 0x48, Ads1115::Range::mv4096};
 
 VR_APP() {
-  if (!vr::begin(adc)) vr::log::fatal("drivers missing");
+  if (!vr::begin(adc)) vr::log::error("ADS1115 missing");
   vr::Every sample{1000};
   for (;;) {
     if (!sample) continue;

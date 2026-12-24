@@ -14,6 +14,7 @@ class Mcp23008 {
   // addr: 0x20..0x27 (A0..A2 pins).
   explicit Mcp23008(vr::I2c& bus, uint8_t addr = 0x20) : dev_(bus, addr) {}
   bool begin();                                  // sequential addressing on, all pins inputs, no interrupts
+  // A call that returns false is not lost: the driver writes modes, levels and interrupts again when the chip answers.
   bool mode(uint8_t pin, Mode m);
   bool write(uint8_t pin, bool level);           // output latch
   std::optional<bool> read(uint8_t pin);
@@ -26,8 +27,10 @@ class Mcp23008 {
   std::optional<uint8_t> captured();             // INTCAP: the port when it happened; clears the interrupt
 
  private:
-  bool reg(uint8_t r, uint8_t v) { return dev_.write_reg(r, v) == vr::Err::Ok; }
+  bool put(uint8_t r, uint8_t v);
+  bool restore();
   std::optional<uint8_t> get(uint8_t r);
   vr::I2cDevice dev_;
-  uint8_t dir_ = 0xFF, pullup_ = 0, latch_ = 0, inten_ = 0, defval_ = 0, intcon_ = 0;
+  uint8_t dir_ = 0xFF, pullup_ = 0, latch_ = 0, inten_ = 0, defval_ = 0, intcon_ = 0, iocon_ = 0;
+  bool lost_ = false;   // the chip did not answer: it may have lost its power
 };

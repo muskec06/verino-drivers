@@ -8,6 +8,12 @@ static constexpr uint8_t kMode1 = 0x00, kMode2 = 0x01, kLed0 = 0x06, kPrescale =
 static constexpr uint8_t kAi = 0x20, kSleep = 0x10, kOutdrv = 0x04;
 
 bool Pca9685::begin() {
+  used_ = 0;
+  return start();
+}
+
+bool Pca9685::start() {
+  lost_ = true;
   uint32_t hz = hz_ < 24 ? 24 : hz_ > 1526 ? 1526 : hz_;
   uint32_t p = (25000000u + 2048u * hz) / (4096u * hz) - 1;   // rounded division
   prescale_ = uint8_t(p);
@@ -22,7 +28,19 @@ bool Pca9685::begin() {
 }
 
 bool Pca9685::set(uint8_t channel, uint16_t on, uint16_t off) {
-  if (channel > 15 || (lost_ && !begin())) return false;
+  if (channel > 15) return false;
+  on_[channel] = on;   // kept even when the chip does not answer: a chip that is back gets every channel again
+  off_[channel] = off;
+  used_ |= uint16_t(1u << channel);
+  if (!lost_) return send(channel);
+  if (!start()) return false;
+  for (uint8_t c = 0; c < 16; ++c)
+    if ((used_ >> c & 1) && !send(c)) return false;
+  return true;
+}
+
+bool Pca9685::send(uint8_t channel) {
+  const uint16_t on = on_[channel], off = off_[channel];
   const uint8_t b[5] = {uint8_t(kLed0 + 4 * channel), uint8_t(on), uint8_t(on >> 8), uint8_t(off), uint8_t(off >> 8)};
   lost_ = dev_.write(b, 5) != vr::Err::Ok;
   return !lost_;

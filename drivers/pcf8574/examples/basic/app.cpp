@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Pcf8574 io{i2c, 0x20};
 
 VR_APP() {
-  if (!vr::begin(io)) vr::log::fatal("drivers missing");
+  if (!vr::begin(io)) vr::log::error("PCF8574 missing");
   vr::Every poll{20};
   for (;;) {
     if (!poll) continue;

@@ -8,7 +8,7 @@ Hx711 scale{pins::SCALE_SCK, pins::SCALE_DOUT};
 constexpr float kRatedMvV = 1.0f, kCapacityG = 5000.0f;
 
 VR_APP() {
-  if (!vr::begin(scale)) vr::log::fatal("drivers missing");
+  if (!vr::begin(scale)) vr::log::error("HX711 missing");
   for (;;) {
     if (auto raw = scale.read()) vr::log::info("%.1f g", scale.ratio_mv_v(*raw) / kRatedMvV * kCapacityG);
     else vr::log::warn("no conversion");

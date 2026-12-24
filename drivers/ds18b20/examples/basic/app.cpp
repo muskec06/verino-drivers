@@ -6,7 +6,7 @@
 Ds18b20 probe{pins::ONEWIRE};
 
 VR_APP() {
-  if (!vr::begin(probe)) vr::log::fatal("drivers missing");
+  if (!vr::begin(probe)) vr::log::error("DS18B20 missing");
   vr::Every sample{1000};
   for (;;) {
     if (!sample) continue;

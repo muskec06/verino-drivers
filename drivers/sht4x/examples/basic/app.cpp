@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Sht4x sht{i2c, 0x44};
 
 VR_APP() {
-  if (!vr::begin(sht)) vr::log::fatal("drivers missing");
+  if (!vr::begin(sht)) vr::log::error("SHT4x missing");
   vr::log::info("SHT4x serial %08X", unsigned(sht.serial()));
   vr::Every sample{2000};
   for (;;) {

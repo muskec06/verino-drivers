@@ -6,7 +6,7 @@
 Dht dht{pins::DHT_DATA, Dht::Type::dht22};
 
 VR_APP() {
-  if (!vr::begin(dht)) vr::log::fatal("drivers missing");
+  if (!vr::begin(dht)) vr::log::error("DHT missing");
   vr::Every sample{2000};
   for (;;) {
     if (!sample) continue;

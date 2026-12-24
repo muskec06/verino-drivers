@@ -7,7 +7,7 @@ vr::I2c i2c{pins::I2C_MAIN};
 Pca9555 io{i2c, 0x20};
 
 VR_APP() {
-  if (!vr::begin(io)) vr::log::fatal("drivers missing");
+  if (!vr::begin(io)) vr::log::error("PCA9555 missing");
   io.mode(0, Pca9555::Mode::Output);
   vr::Every poll{20};
   for (;;) {
