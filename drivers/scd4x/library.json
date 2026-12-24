@@ -227,6 +227,20 @@
         "example": "i2c-air",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-air",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

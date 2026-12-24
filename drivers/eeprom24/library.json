@@ -200,6 +200,19 @@
         "example": "i2c-memory",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-memory",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

@@ -186,6 +186,18 @@
         "example": "i2c-vl53l0x",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-vl53l0x",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "vl53l0x": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

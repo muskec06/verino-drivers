@@ -228,6 +228,21 @@
         "example": "i2c-misc",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-misc",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "bh1750": "0.1.0",
+          "ina226": "0.1.0",
+          "mcp4725": "0.1.0",
+          "pca9685": "0.1.0"
+        },
+        "example": "i2c-misc",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

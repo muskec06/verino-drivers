@@ -204,6 +204,19 @@
         "example": "gpio-dht",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-gpio-dht",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

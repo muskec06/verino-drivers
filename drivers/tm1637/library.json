@@ -154,6 +154,16 @@
         "example": "tm1637",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo_h743zi",
+        "checklist": true,
+        "simora": "0.0.1",
+        "models": {},
+        "example": "tm1637",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

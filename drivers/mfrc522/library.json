@@ -178,6 +178,18 @@
         "example": "rfid",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-rfid",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "mfrc522": "0.1.0"
+        },
+        "example": "rfid",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

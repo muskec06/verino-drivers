@@ -190,6 +190,16 @@
         "example": "cellular",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-cellular",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {},
+        "example": "cellular",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

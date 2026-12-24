@@ -208,6 +208,19 @@
         "example": "i2c-imu",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-imu",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "lis2dw12": "0.1.0",
+          "lsm6dso": "0.1.0"
+        },
+        "example": "i2c-imu",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

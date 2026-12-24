@@ -205,6 +205,19 @@
         "example": "i2c-meter",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-i2c-meter",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "ads1115": "0.1.0",
+          "ina219": "0.1.0"
+        },
+        "example": "i2c-meter",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }

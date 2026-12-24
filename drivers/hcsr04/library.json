@@ -189,6 +189,18 @@
         "example": "gpio-sonar",
         "verino": "259f70e",
         "date": "2026-12-23"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-gpio-sonar",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "eafacfc",
+        "date": "2026-12-24"
       }
     ]
   }
