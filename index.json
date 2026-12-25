@@ -1724,6 +1724,43 @@
       ]
     },
     {
+      "name": "sx1262",
+      "package": "verino-sx1262",
+      "version": "0.1.0",
+      "description": "Semtech SX1262 LoRa radio, point to point packets (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "radio",
+        "lora",
+        "wireless",
+        "sx1262",
+        "spi"
+      ],
+      "path": "drivers/sx1262",
+      "chips": [
+        "SX1262"
+      ],
+      "bus": "spi",
+      "io_voltage": "1.8-3.7",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 188085,
+          "ram": 15100
+        },
+        "blackpill_f411ce": {
+          "flash": 13652,
+          "ram": 1260
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "nordicnrf52",
+        "native"
+      ]
+    },
+    {
       "name": "tca9548a",
       "package": "verino-tca9548a",
       "version": "0.1.0",

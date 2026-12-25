@@ -1,0 +1,243 @@
+{
+  "name": "verino-sx1262",
+  "version": "0.1.0",
+  "description": "Semtech SX1262 LoRa radio, point to point packets (SPI)",
+  "keywords": [
+    "radio",
+    "lora",
+    "wireless",
+    "sx1262",
+    "spi"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "nordicnrf52",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "spi",
+    "io_voltage": "1.8-3.7",
+    "chips": [
+      "SX1262"
+    ],
+    "source": "native: written from the Semtech DS.SX1261-2 data sheet (rev. 1.2)",
+    "test": "native: tests/native/test/test_sx1262 against tests/models/sx1262.py",
+    "size": {
+      "esp32dev": {
+        "flash": 188085,
+        "ram": 15100
+      },
+      "blackpill_f411ce": {
+        "flash": 13652,
+        "ram": 1260
+      }
+    },
+    "sim": [
+      {
+        "engine": "Renode",
+        "board": "blackpill-lora-faults",
+        "scenario": "scenario-blackpill-faults.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-lora",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-c071rb-lora",
+        "scenario": "scenario-c071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-lora",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-lora",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-lora",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-lora",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-lora",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-lora",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-f767zi-lora",
+        "scenario": "scenario-f767.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-lora",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g474re-lora",
+        "scenario": "scenario-g474.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-lora",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-lora",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-lora",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-lora",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "d8bd2cf",
+        "date": "2026-12-25"
+      }
+    ]
+  }
+}
