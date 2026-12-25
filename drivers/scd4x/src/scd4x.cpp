@@ -9,6 +9,7 @@ void Scd4x::select() {
 }
 
 bool Scd4x::begin() {
+  bus_.limit(vr::khz(100));   // data sheet: SCL clock frequency
   select();
   uint16_t serial[3];
   lost_ = scd4x_stop_periodic_measurement() != 0 || scd4x_get_serial_number(serial, 3) != 0 ||

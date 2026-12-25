@@ -17,6 +17,7 @@ bool Lcd1602::nibble(uint8_t n, bool data) {
 bool Lcd1602::send(uint8_t value, bool data) { return nibble(value >> 4, data) && nibble(value & 0x0F, data); }
 
 bool Lcd1602::begin() {
+  dev_.limit(vr::khz(100));   // the backpack's PCF8574 (data sheet: fSCL)
   const uint8_t idle = light_;
   lost_ = dev_.write(&idle, 1) != vr::Err::Ok;   // no ACK: no backpack at this address
   if (lost_) return false;

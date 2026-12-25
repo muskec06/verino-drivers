@@ -2,7 +2,10 @@
 
 // Write: one data byte after the address sets the eight outputs (datasheet 8.1).
 // Read: one byte returns the pin levels (8.2).
-bool Pcf8574::begin() { return write(uint8_t(0xFF)); }
+bool Pcf8574::begin() {
+  dev_.limit(vr::khz(100));   // data sheet: fSCL
+  return write(uint8_t(0xFF));
+}
 
 bool Pcf8574::write(uint8_t value) {
   out_ = value;   // kept even when nobody answers: read() writes it to a chip that is back and woke up with every pin high
