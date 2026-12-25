@@ -1,0 +1,250 @@
+{
+  "name": "verino-max17048",
+  "version": "0.1.0",
+  "description": "Maxim MAX17048 and MAX17049 fuel gauges for one and two Li+ cells (I2C)",
+  "keywords": [
+    "battery",
+    "fuel-gauge",
+    "li-ion",
+    "max17048",
+    "max17049"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "dependencies": [
+    {
+      "name": "verino"
+    }
+  ],
+  "platforms": [
+    "espressif32",
+    "ststm32",
+    "nordicnrf52",
+    "native"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muskec06/verino-drivers.git"
+  },
+  "verino": {
+    "level": "sim",
+    "bus": "i2c",
+    "i2c_addresses": [
+      "0x36"
+    ],
+    "io_voltage": "1.8-5",
+    "chips": [
+      "MAX17048",
+      "MAX17049"
+    ],
+    "source": "native: written from the Maxim MAX17048/MAX17049 data sheet (19-6171)",
+    "test": "native: tests/native/test/test_max17048 against tests/models/max17048.py",
+    "size": {
+      "esp32dev": {
+        "flash": 155207,
+        "ram": 13392
+      },
+      "blackpill_f411ce": {
+        "flash": 13548,
+        "ram": 916
+      }
+    },
+    "sim": [
+      {
+        "engine": "Renode",
+        "board": "blackpill-data-logger",
+        "scenario": "scenario-blackpill.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-c071rb-data-logger",
+        "scenario": "scenario-c071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32-data-logger",
+        "scenario": "scenario-esp32.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-data-logger",
+        "scenario": "scenario-esp32c3.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c6-data-logger",
+        "scenario": "scenario-esp32c6.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "bluepill-f103c8-data-logger",
+        "scenario": "scenario-f103.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "da1c239",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-f767zi-data-logger",
+        "scenario": "scenario-f767.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g071rb-data-logger",
+        "scenario": "scenario-g071.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-g474re-data-logger",
+        "scenario": "scenario-g474.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-h743zi-data-logger",
+        "scenario": "scenario-h743.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nucleo-l476rg-data-logger",
+        "scenario": "scenario-l476.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-data-logger",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "nrf52840-data-logger",
+        "scenario": "scenario-nrf52840.yaml",
+        "simora": "0.0.1",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "59a7961",
+        "date": "2026-12-25"
+      }
+    ]
+  }
+}

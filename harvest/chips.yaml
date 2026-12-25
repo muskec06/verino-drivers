@@ -36,10 +36,13 @@ chips:
   # Power and analog
   - {name: INA219,  bus: i2c, category: power, have: ina219,  match: 'INA219'}
   - {name: INA226,  bus: i2c, category: power, have: ina226,  match: 'INA226'}
+  - {name: MAX17048, bus: i2c, category: power, have: max17048, match: 'MAX1704[89]'}
   - {name: ADS1115, bus: i2c, category: analog, have: ads1115, match: 'ADS1[01]15|ADS1X15'}
   - {name: MCP4725, bus: i2c, category: analog, have: mcp4725, match: 'MCP4725'}
   - {name: MCP3008, bus: spi, category: analog, have: mcp3008, match: 'MCP300[48]'}
   - {name: MAX31855, bus: spi, category: analog, have: max31855, match: 'MAX31855'}
+  - {name: MAX31865, bus: spi, category: analog, have: max31865, match: 'MAX31865'}
+  - {name: ADS1220, bus: spi, category: analog, have: ads1220, match: 'ADS1220'}
   - {name: MAX6675, bus: spi, category: analog, have: max6675, match: 'MAX6675'}
   # IO, time, displays
   - {name: MCP23017, bus: i2c, category: io, have: mcp23017,    match: 'MCP23017'}
@@ -49,7 +52,7 @@ chips:
   - {name: DS3231,  bus: i2c, category: time, have: ds3231,   match: 'DS3231'}
   - {name: SSD1306, bus: i2c, category: display, match: 'SSD1306', have: ssd1306}
   - {name: SH1106,  bus: i2c, category: display, match: 'SH1106'}
-  - {name: W25Q,    bus: spi, category: storage, match: 'W25Q'}
+  - {name: W25Q,    bus: spi, category: storage, have: w25q, match: 'W25Q'}
   - {name: MFRC522, bus: spi, category: identification, have: mfrc522, match: 'MFRC522|RC522'}
   - {name: XPT2046, bus: spi, category: input, have: xpt2046, match: 'XPT2046|ADS7843'}
   - {name: 24LC256, bus: i2c, category: storage, have: eeprom24, match: '24LC256|24C256|MB85RC'}

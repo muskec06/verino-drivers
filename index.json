@@ -43,6 +43,43 @@
       ]
     },
     {
+      "name": "ads1220",
+      "package": "verino-ads1220",
+      "version": "0.1.0",
+      "description": "TI ADS1220 24-bit ADC with 4 inputs and a gain of up to 128 (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "adc",
+        "24-bit",
+        "bridge",
+        "load-cell",
+        "ads1220"
+      ],
+      "path": "drivers/ads1220",
+      "chips": [
+        "ADS1220"
+      ],
+      "bus": "spi",
+      "io_voltage": "2.3-5.5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 159859,
+          "ram": 14460
+        },
+        "blackpill_f411ce": {
+          "flash": 11416,
+          "ram": 1192
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "nordicnrf52",
+        "native"
+      ]
+    },
+    {
       "name": "aht20",
       "package": "verino-aht20",
       "version": "0.1.0",
@@ -803,6 +840,47 @@
       ]
     },
     {
+      "name": "max17048",
+      "package": "verino-max17048",
+      "version": "0.1.0",
+      "description": "Maxim MAX17048 and MAX17049 fuel gauges for one and two Li+ cells (I2C)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "battery",
+        "fuel-gauge",
+        "li-ion",
+        "max17048",
+        "max17049"
+      ],
+      "path": "drivers/max17048",
+      "chips": [
+        "MAX17048",
+        "MAX17049"
+      ],
+      "bus": "i2c",
+      "i2c_addresses": [
+        "0x36"
+      ],
+      "io_voltage": "1.8-5",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 155207,
+          "ram": 13392
+        },
+        "blackpill_f411ce": {
+          "flash": 13548,
+          "ram": 916
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "nordicnrf52",
+        "native"
+      ]
+    },
+    {
       "name": "max31855",
       "package": "verino-max31855",
       "version": "0.1.0",
@@ -829,6 +907,44 @@
         "blackpill_f411ce": {
           "flash": 11448,
           "ram": 1128
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "nordicnrf52",
+        "native"
+      ]
+    },
+    {
+      "name": "max31865",
+      "package": "verino-max31865",
+      "version": "0.1.0",
+      "description": "Maxim MAX31865 converter for PT100 and PT1000 temperature sensors (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sensor",
+        "rtd",
+        "pt100",
+        "pt1000",
+        "temperature",
+        "max31865"
+      ],
+      "path": "drivers/max31865",
+      "chips": [
+        "MAX31865"
+      ],
+      "bus": "spi",
+      "io_voltage": "3.3",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 160283,
+          "ram": 14468
+        },
+        "blackpill_f411ce": {
+          "flash": 11644,
+          "ram": 1580
         }
       },
       "platforms": [
@@ -1760,6 +1876,48 @@
         "blackpill_f411ce": {
           "flash": 15800,
           "ram": 3024
+        }
+      },
+      "platforms": [
+        "espressif32",
+        "ststm32",
+        "nordicnrf52",
+        "native"
+      ]
+    },
+    {
+      "name": "w25q",
+      "package": "verino-w25q",
+      "version": "0.1.0",
+      "description": "Winbond W25Q serial NOR flash memories, 1 to 16 MiB (SPI)",
+      "license": "Apache-2.0",
+      "keywords": [
+        "storage",
+        "flash",
+        "memory",
+        "w25q32",
+        "w25q64",
+        "w25q128"
+      ],
+      "path": "drivers/w25q",
+      "chips": [
+        "W25Q80",
+        "W25Q16",
+        "W25Q32",
+        "W25Q64",
+        "W25Q128"
+      ],
+      "bus": "spi",
+      "io_voltage": "3.3",
+      "level": "sim",
+      "size": {
+        "esp32dev": {
+          "flash": 160027,
+          "ram": 14452
+        },
+        "blackpill_f411ce": {
+          "flash": 10808,
+          "ram": 1188
         }
       },
       "platforms": [

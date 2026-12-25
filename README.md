@@ -19,9 +19,13 @@ driver has run on in Simora is in its `library.json` (`verino.sim`).
 | `ds3231` | Maxim DS3231 real-time clock | I2C | 0x68 | sim | written from the datasheet; pin levels, time and temperature checked in Simora (BlackPill and ESP32) |
 | `ina226` | TI INA226 current, voltage, power (36 V) | I2C | 0x40..0x4F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `max31855` | Maxim MAX31855 thermocouple converter | SPI | — | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
+| `max31865` | Maxim MAX31865 converter for PT100 and PT1000 sensors | SPI | — | sim | written from the datasheet; temperatures and the fault bits checked in Simora (13 boards) |
+| `ads1220` | TI ADS1220 24-bit 4-channel ADC for bridges | SPI | — | sim | written from the datasheet; codes and gains checked in Simora (13 boards) |
 | `max6675` | Maxim MAX6675 thermocouple converter | SPI | — | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `mcp3008` | Microchip MCP3008 10-bit 8-channel ADC | SPI | — | sim | written from the datasheet; conversions checked in Simora (BlackPill and ESP32) |
 | `eeprom24` | Microchip 24LC256 EEPROM, Fujitsu MB85RC256V FRAM (32 KiB) | I2C | 0x50..0x57 | sim | written from the datasheets; write cycle and pages checked in Simora (ESP32, ESP32-C3, four STM32 families) |
+| `w25q` | Winbond W25Q serial flash, 1 to 16 MiB | SPI | — | sim | written from the datasheet; pages, sectors and the busy times of a W25Q32 checked in Simora (13 boards) |
+| `max17048` | Maxim MAX17048 and MAX17049 battery fuel gauges | I2C | 0x36 | sim | written from the datasheet; values, the alert and a loss of power checked in Simora (13 boards) |
 | `mfrc522` | NXP MFRC522 (RC522) 13.56 MHz contactless card reader: UID of type A cards | SPI | — | sim | written from the data sheet; 4 and 7 byte UIDs checked in Simora (ESP32, ESP32-C3, ESP32-C6, four STM32 families) |
 | `mcp4725` | Microchip MCP4725 12-bit DAC | I2C | 0x60..0x67 | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
 | `pca9685` | NXP PCA9685 16-channel PWM / servo | I2C | 0x40..0x7F | sim | written from the datasheet; checked in Simora (BlackPill and ESP32) |
