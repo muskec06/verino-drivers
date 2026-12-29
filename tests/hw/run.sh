@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 export VERINO_DIR
 write=0; [ "${1:-}" = "--write" ] && { write=1; shift; }
 drivers=("$@")
+failed=()   # goes on after a failure, so that one driver does not hide the next
 rm -f sdkconfig.esp32dev   # generated; an old one would carry an older ESP-IDF's settings into the sizes
 [ ${#drivers[@]} -gt 0 ] || drivers=($(ls ../../drivers))
 for d in "${drivers[@]}"; do
@@ -19,7 +20,7 @@ for d in "${drivers[@]}"; do
     # a driver for the ESP32 only (ws2812) has no STM32 example to build
     [ $e = esp32dev ] || grep -q '"ststm32"' "../../drivers/$d/library.json" || { echo "skip $d $e (platforms)"; continue; }
     log="/tmp/vr-drv-$d-$e.log"
-    pio run -e "$e" > "$log" 2>&1 || { tail -40 "$log"; echo "FAIL $d $e"; exit 1; }
+    pio run -e "$e" > "$log" 2>&1 || { tail -40 "$log"; echo "FAIL $d $e"; failed+=("$d/$e"); continue; }
     flash=$(sed -n 's/^Flash:.*(used \([0-9]*\) bytes.*/\1/p' "$log")
     ram=$(sed -n 's/^RAM:.*(used \([0-9]*\) bytes.*/\1/p' "$log")
     echo "ok $d $e flash $flash ram $ram"
@@ -34,3 +35,4 @@ PY
     fi
   done
 done
+[ ${#failed[@]} -eq 0 ] || { echo "FAILED: ${failed[*]}"; exit 1; }

@@ -16,4 +16,5 @@ constexpr vr::UartBus UART_MODEM{2, 17, 16};       // U2TXD=GPIO17, U2RXD=GPIO16
 constexpr vr::PinId ONEWIRE = 25;                  // ds18b20
 constexpr vr::PinId RGB_LED = 27;                  // ws2812
 constexpr vr::PinId TFT_CS = 5, TFT_DC = 26;       // tft, on SPI_MAIN
+constexpr vr::PinId BUSY = 26, DIO1 = 27, RESET = 25;  // sx1262, on SPI_MAIN
 }  // namespace pins

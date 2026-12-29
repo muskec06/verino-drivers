@@ -21,6 +21,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {

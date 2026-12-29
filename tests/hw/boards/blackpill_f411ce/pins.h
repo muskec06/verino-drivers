@@ -15,4 +15,5 @@ constexpr vr::PinId KEYS_SH_LD = 1 * 16 + 12, KEYS_CLK = 1 * 16 + 13, KEYS_QH = 
 constexpr vr::UartBus UART_MODEM{2, 0 * 16 + 2, 0 * 16 + 3};   // USART2: TX=PA2, RX=PA3 (quectel)
 constexpr vr::PinId ONEWIRE = 1 * 16 + 0;                      // PB0 (ds18b20)
 constexpr vr::PinId TFT_CS = 0 * 16 + 4, TFT_DC = 1 * 16 + 1;  // PA4, PB1 (tft, on SPI_MAIN)
+constexpr vr::PinId BUSY = 1 * 16 + 0, DIO1 = 1 * 16 + 1, RESET = 1 * 16 + 10;  // PB0, PB1, PB10 (sx1262, on SPI_MAIN)
 }  // namespace pins

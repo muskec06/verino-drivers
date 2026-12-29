@@ -6,7 +6,7 @@
   "license": "Apache-2.0 AND BSD-3-Clause",
   "frameworks": "*",
   "dependencies": [{"name": "verino"}],
-  "platforms": ["espressif32", "ststm32", "native"],
+  "platforms": ["espressif32", "ststm32", "nordicnrf52", "nxpimxrt", "native"],
   "repository": {"type": "git", "url": "https://github.com/muskec06/verino-drivers.git"},
   "build": {"includeDir": "src/sensirion"},
   "verino": {
