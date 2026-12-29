@@ -226,12 +226,12 @@
         "engine": "Renode",
         "board": "mimxrt1064-i2c-bmp280",
         "scenario": "scenario-mimxrt1064.yaml",
-        "simora": "0.2.0",
+        "simora": "0.3.0",
         "models": {
           "bmp280": "0.1.0"
         },
         "example": "i2c-bmp280",
-        "verino": "310b38b",
+        "verino": "dd6766f",
         "date": "2026-12-29"
       }
     ]

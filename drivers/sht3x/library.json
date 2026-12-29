@@ -383,13 +383,13 @@
         "engine": "Renode",
         "board": "mimxrt1064_evk",
         "checklist": true,
-        "simora": "0.2.0",
+        "simora": "0.3.0",
         "models": {
           "tca9548a": "0.1.0",
           "sht3x": "0.1.0"
         },
         "example": "i2c-mux",
-        "verino": "310b38b",
+        "verino": "dd6766f",
         "date": "2026-12-29"
       }
     ]

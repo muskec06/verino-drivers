@@ -223,13 +223,13 @@
         "engine": "Renode",
         "board": "mimxrt1064-gpio-dht",
         "scenario": "scenario-mimxrt1064.yaml",
-        "simora": "0.2.0",
+        "simora": "0.3.0",
         "models": {
           "dht22": "0.1.0",
           "dht11": "0.1.0"
         },
         "example": "gpio-dht",
-        "verino": "310b38b",
+        "verino": "dd6766f",
         "date": "2026-12-29"
       }
     ]

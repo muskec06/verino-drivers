@@ -196,12 +196,12 @@
         "engine": "Renode",
         "board": "mimxrt1064-rfid",
         "scenario": "scenario-mimxrt1064.yaml",
-        "simora": "0.2.0",
+        "simora": "0.3.0",
         "models": {
           "mfrc522": "0.1.0"
         },
         "example": "rfid",
-        "verino": "310b38b",
+        "verino": "dd6766f",
         "date": "2026-12-29"
       }
     ]
