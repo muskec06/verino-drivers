@@ -1,13 +1,15 @@
 {
   "name": "verino-mpu6050",
-  "version": "0.1.0",
-  "description": "InvenSense MPU-6050 6-axis IMU: accelerometer, gyroscope, temperature (I2C)",
+  "version": "0.2.0",
+  "description": "InvenSense MPU-6050, MPU-6500 and MPU-9250 (without its magnetometer): accelerometer, gyroscope, temperature (I2C)",
   "keywords": [
     "sensor",
     "imu",
     "accelerometer",
     "gyroscope",
-    "mpu6050"
+    "mpu6050",
+    "mpu6500",
+    "mpu9250"
   ],
   "license": "Apache-2.0",
   "frameworks": "*",
@@ -35,9 +37,11 @@
     ],
     "io_voltage": "3.3",
     "chips": [
-      "MPU-6050"
+      "MPU-6050",
+      "MPU-6500",
+      "MPU-9250"
     ],
-    "source": "native: written from the InvenSense register map RM-MPU-6000A-00",
+    "source": "native: written from the InvenSense register maps RM-MPU-6000A-00 and RM-MPU-9250A-00",
     "test": "native: tests/native/test/test_mpu6050 against tests/models/mpu6050.py",
     "size": {
       "esp32dev": {
@@ -66,25 +70,25 @@
         "engine": "QEMU emulator version 9.2.2",
         "board": "esp32c3-i2c-mpu6050",
         "scenario": "scenario-esp32c3.yaml",
-        "simora": "0.0.1",
+        "simora": "0.2.0",
         "models": {
           "mpu6050": "0.1.0"
         },
         "example": "i2c-mpu6050",
-        "verino": "93a3f83",
-        "date": "2026-12-22"
+        "verino": "ecec40f",
+        "date": "2026-12-29"
       },
       {
         "engine": "Renode",
         "board": "blackpill-i2c-mpu6050",
         "scenario": "scenario-blackpill.yaml",
-        "simora": "0.0.1",
+        "simora": "0.2.0",
         "models": {
           "mpu6050": "0.1.0"
         },
         "example": "i2c-mpu6050",
-        "verino": "93a3f83",
-        "date": "2026-12-22"
+        "verino": "ecec40f",
+        "date": "2026-12-29"
       },
       {
         "engine": "Renode",
@@ -193,6 +197,30 @@
         "example": "i2c-mpu6050",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "blackpill-i2c-mpu6500",
+        "scenario": "scenario-blackpill-mpu6500.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "mpu6500": "0.1.0"
+        },
+        "example": "i2c-mpu6050",
+        "verino": "ecec40f",
+        "date": "2026-12-29"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32c3-i2c-mpu9250",
+        "scenario": "scenario-esp32c3-mpu9250.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "mpu9250": "0.1.0"
+        },
+        "example": "i2c-mpu6050",
+        "verino": "ecec40f",
+        "date": "2026-12-29"
       }
     ]
   }

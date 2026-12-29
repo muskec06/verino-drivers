@@ -27,3 +27,23 @@ static const char* kSpin =
     "R 68 1B > 18 18\n"
     "R 68 3B > 80 CD 3C 00 F8 00 C2 34 7F FF 9F E8 33 40\n";
 static const float kSpin_expect[7] = {-15899.9023f, 7500.0000f, -1000.0000f, 1997987.8049f, -1500000.0000f, 800000.0000f, -9.9994f};
+
+// AFS_SEL 1, FS_SEL 1 at 0x69
+static const char* kTilted6500 =
+    "R 69 75 > 70\n"
+    "W 69 6B 01\n"
+    "W 69 1B 08 08\n"
+    "R 69 1B > 08 08\n"
+    "R 69 3B > F0 00 08 00 1B B6 0D 4D 03 33 E6 6A 00 D5\n"
+    "R 69 1B > 08 08\n";
+static const float kTilted6500_expect[7] = {-500.0000f, 250.0000f, 865.9668f, 12503.8168f, -100000.0000f, 3251.9084f, 31.1986f};
+
+// AFS_SEL 3, FS_SEL 3 at 0x68
+static const char* kSpin9250 =
+    "R 68 75 > 71\n"
+    "W 68 6B 01\n"
+    "W 68 1B 18 18\n"
+    "R 68 1B > 18 18\n"
+    "R 68 3B > 80 CD 3C 00 F8 00 D7 92 7F FF 9F E8 33 40\n"
+    "R 68 1B > 18 18\n";
+static const float kSpin9250_expect[7] = {-15899.9023f, 7500.0000f, -1000.0000f, 1997987.8049f, -1500000.0000f, 800000.0000f, -10.0001f};

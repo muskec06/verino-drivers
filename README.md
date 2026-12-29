@@ -54,7 +54,7 @@ ESP32, ESP32-C3, STM32F4, F1, G0, G4, C0, L4, F7, H7 and the nRF52840; all but `
 | `ds18b20` | Maxim DS18B20 1-Wire temperature sensor (one sensor per pin) | GPIO | — | sim | written from the Maxim DS18B20 datasheet; checked in Simora (BlackPill, ESP32, ESP32-C3) |
 | `hcsr04` | HC-SR04 ultrasonic distance sensor (trigger and echo pins) | GPIO | — | sim | written from the Elecfreaks HC-SR04 datasheet; checked in Simora (BlackPill, ESP32, ESP32-C3) |
 | `lcd1602` | 16x2 character LCD (HD44780) on a PCF8574 I2C backpack | I2C | 0x27, 0x3F | sim | written from the Hitachi HD44780U datasheet; backpack wiring as in the LiquidCrystal_I2C library; checked in Simora (BlackPill, ESP32, ESP32-C3) |
-| `mpu6050` | InvenSense MPU-6050 6-axis IMU: accelerometer, gyroscope, temperature | I2C | 0x68, 0x69 | sim | written from the InvenSense register map RM-MPU-6000A-00; checked in Simora (BlackPill, ESP32, ESP32-C3) |
+| `mpu6050` | InvenSense MPU-6050, MPU-6500, MPU-9250 (without its magnetometer): accelerometer, gyroscope, temperature | I2C | 0x68, 0x69 | sim | written from the InvenSense register maps RM-MPU-6000A-00 and RM-MPU-9250A-00; checked in Simora: MPU-6050 on every chip family, MPU-6500 on BlackPill, MPU-9250 on ESP32-C3 |
 | `tft` | SPI colour TFTs: Sitronix ST7789 (240x240) and Ilitek ILI9341 (240x320), RGB565 | SPI | — | sim | written from the Sitronix ST7789V and Ilitek ILI9341 datasheets; checked in Simora (BlackPill, ESP32, ESP32-C3) |
 | `vl53l0x` | ST VL53L0X time-of-flight distance sensor (I2C); wraps Pololu vl53l0x-arduino through the Verino Arduino layer | I2C | 0x29 | sim | compat: Pololu vl53l0x-arduino (src/pololu, unchanged) on the Verino Arduino layer (custom_verino_arduino = yes); checked in Simora (BlackPill, ESP32, ESP32-C3) |
 

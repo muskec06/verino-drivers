@@ -1,5 +1,7 @@
 // MPU-6050 6-axis IMU (accelerometer + gyroscope + temperature) on I2C for Verino, written from the
 // InvenSense register map RM-MPU-6000A-00 (MPU-6000/MPU-6050 Register Map and Descriptions).
+// The MPU-6500 and the MPU-9250 (without its magnetometer) are recognised by their WHO_AM_I and read with their own temperature scale;
+// many boards sold as "MPU-6050" or "GY-521" carry one of them.
 // Units as Lsm6dso: acceleration in milli-g, angular rate in milli-degrees per second.
 #pragma once
 #include <verino.h>
@@ -22,5 +24,6 @@ class Mpu6050 {
   vr::I2cDevice dev_;
   AccelRange accel_;
   GyroRange gyro_;
-  bool lost_ = false;   // a read failed or the chip sleeps: it lost its power
+  bool lost_ = false;    // a read failed or the chip sleeps: it lost its power
+  bool newer_ = false;   // an MPU-6500 or MPU-9250
 };
