@@ -203,6 +203,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -243,6 +244,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -291,6 +293,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -328,6 +331,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -417,6 +421,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -452,6 +457,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -489,6 +495,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -527,6 +534,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -676,6 +684,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -719,6 +728,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1047,6 +1057,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1131,6 +1142,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1251,6 +1263,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1296,6 +1309,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1344,6 +1358,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1544,6 +1559,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1833,6 +1849,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1871,6 +1888,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1907,6 +1925,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -1949,6 +1968,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     },
@@ -2056,6 +2076,7 @@
         "espressif32",
         "ststm32",
         "nordicnrf52",
+        "nxpimxrt",
         "native"
       ]
     }

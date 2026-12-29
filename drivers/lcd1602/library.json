@@ -20,6 +20,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -195,6 +196,18 @@
         "example": "i2c-lcd",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-i2c-lcd",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "lcd1602": "0.1.0"
+        },
+        "example": "i2c-lcd",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }

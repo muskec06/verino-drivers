@@ -20,6 +20,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -189,6 +190,18 @@
         "example": "touch",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-touch",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }

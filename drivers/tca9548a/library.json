@@ -19,6 +19,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -210,6 +211,19 @@
         "example": "i2c-mux",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064_evk",
+        "checklist": true,
+        "simora": "0.2.0",
+        "models": {
+          "tca9548a": "0.1.0",
+          "sht3x": "0.1.0"
+        },
+        "example": "i2c-mux",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }

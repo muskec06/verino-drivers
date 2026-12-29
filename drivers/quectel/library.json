@@ -21,6 +21,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -200,6 +201,16 @@
         "example": "cellular",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-cellular",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {},
+        "example": "cellular",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }

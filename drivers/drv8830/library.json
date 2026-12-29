@@ -20,6 +20,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -190,6 +191,18 @@
         "example": "i2c-motor",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-i2c-motor",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ],
     "size": {

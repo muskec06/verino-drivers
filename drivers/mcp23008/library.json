@@ -19,6 +19,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -222,6 +223,20 @@
         "example": "expanders",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-expanders",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }

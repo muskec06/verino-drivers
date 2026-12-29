@@ -22,6 +22,7 @@
     "espressif32",
     "ststm32",
     "nordicnrf52",
+    "nxpimxrt",
     "native"
   ],
   "repository": {
@@ -198,6 +199,18 @@
         "example": "i2c-vl53l0x",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "mimxrt1064-i2c-vl53l0x",
+        "scenario": "scenario-mimxrt1064.yaml",
+        "simora": "0.2.0",
+        "models": {
+          "vl53l0x": "0.1.0"
+        },
+        "example": "i2c-vl53l0x",
+        "verino": "310b38b",
+        "date": "2026-12-29"
       }
     ]
   }
