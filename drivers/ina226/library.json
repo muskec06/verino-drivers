@@ -35,6 +35,9 @@
     "chips": [
       "INA226"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the TI INA226 datasheet (SBOS547A)",
     "test": "native: tests/native/test/test_ina226 against tests/models/ina226.py",
     "i2c_addresses": [

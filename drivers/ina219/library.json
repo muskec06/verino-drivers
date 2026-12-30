@@ -53,6 +53,9 @@
     "chips": [
       "INA219"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the TI INA219 datasheet (SBOS448G)",
     "test": "native: tests/native/test/test_ina219 against tests/models/ina219.py",
     "size": {

@@ -40,6 +40,10 @@
     "chips": [
       "VL53L0X"
     ],
+    "uses": [
+      "arduino",
+      "log"
+    ],
     "arduino": true,
     "source": "compat: Pololu vl53l0x-arduino (src/pololu, unchanged) on the Verino Arduino layer (custom_verino_arduino = yes)",
     "test": "sim: Simora spike i2c-vl53l0x against a behavioural model derived from the driver's register use (tests the driver flow, not the chip)",

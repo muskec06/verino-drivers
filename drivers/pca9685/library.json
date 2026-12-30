@@ -34,6 +34,10 @@
     "chips": [
       "PCA9685"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the NXP PCA9685 datasheet (rev. 4)",
     "test": "native: tests/native/test/test_pca9685 against tests/models/pca9685.py",
     "i2c_addresses": [

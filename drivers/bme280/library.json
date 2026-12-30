@@ -42,6 +42,10 @@
       "BME280",
       "BMP280"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the Bosch BME280 datasheet (BST-BME280-DS002)",
     "test": "native: tests/native/test/test_bme280 against tests/models/bme280.py",
     "size": {

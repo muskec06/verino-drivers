@@ -37,6 +37,9 @@
     "chips": [
       "SSD1306"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the Solomon Systech SSD1306 datasheet",
     "test": "native: tests/native/test/test_ssd1306 against tests/models/ssd1306.py",
     "size": {

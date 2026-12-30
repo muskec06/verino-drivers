@@ -48,6 +48,10 @@
       "SHT43",
       "SHT45"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "requires": [
       "sensirion-i2c"
     ],

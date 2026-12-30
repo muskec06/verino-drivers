@@ -33,6 +33,10 @@
     "chips": [
       "MCP4725"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the Microchip MCP4725 datasheet (DS22039D)",
     "test": "native: tests/native/test/test_mcp4725 against tests/models/mcp4725.py",
     "i2c_addresses": [

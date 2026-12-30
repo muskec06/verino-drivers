@@ -35,6 +35,14 @@
     "chips": [
       "DS18B20"
     ],
+    "uses": [
+      "delay",
+      "irq.mask",
+      "pin"
+    ],
+    "pins": {
+      "data": "output"
+    },
     "source": "native: written from the Maxim DS18B20 datasheet",
     "test": "sim: Simora scenarios spikes/gpio-ds18b20 (1-Wire slots on one open-drain pin)",
     "size": {

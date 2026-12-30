@@ -35,6 +35,24 @@
       "4x4 keypad",
       "4x3 keypad"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "pin"
+    ],
+    "pins": {
+      "r1": "output",
+      "r2": "output",
+      "r3": "output",
+      "r4": "output",
+      "c1": "input_pull",
+      "c2": "input_pull",
+      "c3": "input_pull",
+      "c4": {
+        "role": "input_pull",
+        "optional": true
+      }
+    },
     "source": "native: a switch matrix, no chip; scan and debounce as in the header",
     "test": "sim: Simora spikes/keypad on the ESP32 (QEMU) and BlackPill (Renode), keys 5, #, A, 1 from the engines' key matrix model",
     "size": {

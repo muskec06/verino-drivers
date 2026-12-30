@@ -35,6 +35,12 @@
     "chips": [
       "MCP23S17"
     ],
+    "uses": [
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Microchip MCP23017/MCP23S17 datasheet (DS20001952C)",
     "test": "native: tests/native/test/test_mcp23s17",
     "size": {

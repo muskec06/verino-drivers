@@ -37,6 +37,11 @@
       "24LC256",
       "MB85RC256V"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the Microchip 24LC256 (DS20001203Y) and Fujitsu MB85RC256V (DS501-00017-3v0-E) datasheets",
     "test": "native: tests/native/test/test_eeprom24 against tests/models/eeprom24.py",
     "i2c_addresses": [

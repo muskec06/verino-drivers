@@ -43,6 +43,10 @@
       "SCD40",
       "SCD41"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "requires": [
       "sensirion-i2c"
     ],

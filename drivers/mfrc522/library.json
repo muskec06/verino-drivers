@@ -36,6 +36,14 @@
     "chips": [
       "MFRC522"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the NXP MFRC522 data sheet (rev. 3.9)",
     "test": "native: tests/native/test/test_mfrc522",
     "size": {

@@ -38,6 +38,10 @@
       "SHT31",
       "SHT35"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the Sensirion SHT3x-DIS datasheet (v7)",
     "test": "native: tests/native/test/test_sht3x against tests/models/sht3x.py",
     "i2c_addresses": [

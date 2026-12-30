@@ -38,6 +38,11 @@
     "chips": [
       "BH1750"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the ROHM BH1750FVI datasheet",
     "test": "native: tests/native/test/test_bh1750 against tests/models/bh1750.py",
     "size": {

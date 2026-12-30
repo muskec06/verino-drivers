@@ -32,6 +32,12 @@
       "WS2812B",
       "SK6812"
     ],
+    "uses": [
+      "log"
+    ],
+    "pins": {
+      "pin": "output"
+    },
     "source": "native: written from the WorldSemi WS2812B datasheet; ESP-IDF RMT bytes encoder",
     "test": "native: tests/native/test/test_ws2812 (frame bytes, order, brightness)",
     "sdk": "espidf",

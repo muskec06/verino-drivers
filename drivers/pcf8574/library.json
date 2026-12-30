@@ -35,6 +35,9 @@
       "PCF8574",
       "PCF8574A"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the NXP PCF8574 datasheet (rev. 5)",
     "test": "native: tests/native/test/test_pcf8574 against tests/models/pcf8574.py",
     "i2c_addresses": [

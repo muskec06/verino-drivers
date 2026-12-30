@@ -34,6 +34,12 @@
     "chips": [
       "MAX6675"
     ],
+    "uses": [
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Maxim MAX6675 datasheet (rev. 2)",
     "test": "native: tests/native/test/test_max6675 against tests/models/max6675.py",
     "size": {

@@ -34,6 +34,14 @@
     "chips": [
       "TM1637"
     ],
+    "uses": [
+      "delay",
+      "pin"
+    ],
+    "pins": {
+      "clk": "output",
+      "dio": "output"
+    },
     "source": "native: written from the Titan Micro TM1637 datasheet; io_voltage as 4-digit modules are sold (3.3-5 V), not from the datasheet",
     "test": "sim: Simora spikes/tm1637, workbench sessions on the ESP32-C3 (QEMU) and BlackPill (Renode): the display decoded from the pins reads the count the log prints and naks() stays 0 (the engines answer the ACK); a bit-order mutant reads blank",
     "size": {

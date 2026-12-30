@@ -35,6 +35,9 @@
     "chips": [
       "DRV8830"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the TI DRV8830 data sheet (SLVSAB2G)",
     "test": "native: tests/native/test/test_drv8830 against tests/models/drv8830.py",
     "i2c_addresses": [

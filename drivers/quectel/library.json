@@ -40,6 +40,11 @@
       "EC200U",
       "EG915U"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "uart"
+    ],
     "source": "native: written from the Quectel EG91xN AT Commands Manual V1.5, the TCP/IP (EG91xN V1.5, EC200U V1.1) and MQTT (EG91xN V1.4, EC200U V1.1) application notes, SSL (EC200U V1.1)",
     "test": "native: tests/native/test/test_quectel",
     "size": {

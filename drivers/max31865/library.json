@@ -36,6 +36,14 @@
     "chips": [
       "MAX31865"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Maxim MAX31865 data sheet (19-6478 rev. 1)",
     "test": "native: tests/native/test/test_max31865 against tests/models/max31865.py",
     "size": {

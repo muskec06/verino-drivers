@@ -43,6 +43,10 @@
       "MPU-6500",
       "MPU-9250"
     ],
+    "uses": [
+      "i2c",
+      "log"
+    ],
     "source": "native: written from the InvenSense register maps RM-MPU-6000A-00 and RM-MPU-9250A-00",
     "test": "native: tests/native/test/test_mpu6050 against tests/models/mpu6050.py",
     "size": {

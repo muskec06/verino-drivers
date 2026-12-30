@@ -39,6 +39,10 @@
       "MAX17048",
       "MAX17049"
     ],
+    "uses": [
+      "clock",
+      "i2c"
+    ],
     "source": "native: written from the Maxim MAX17048/MAX17049 data sheet (19-6171)",
     "test": "native: tests/native/test/test_max17048 against tests/models/max17048.py",
     "size": {

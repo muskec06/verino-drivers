@@ -33,6 +33,10 @@
     "chips": [
       "ADS1115"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the TI ADS1115 datasheet (SBAS444D)",
     "test": "native: tests/native/test/test_ads1115 against tests/models/ads1115.py",
     "i2c_addresses": [

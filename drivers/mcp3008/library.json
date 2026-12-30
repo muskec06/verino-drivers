@@ -33,6 +33,12 @@
     "chips": [
       "MCP3008"
     ],
+    "uses": [
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Microchip MCP3008 datasheet (DS21295D)",
     "test": "native: tests/native/test/test_mcp3008 against tests/models/mcp3008.py",
     "size": {

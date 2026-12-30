@@ -34,6 +34,9 @@
     "chips": [
       "MCP23017"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the Microchip MCP23017 datasheet (DS20001952C)",
     "test": "native: tests/native/test/test_mcp23017 against tests/models/mcp23017.py",
     "i2c_addresses": [

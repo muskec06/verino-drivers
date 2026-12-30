@@ -35,6 +35,17 @@
     "chips": [
       "XPT2046"
     ],
+    "uses": [
+      "pin",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs",
+      "penirq": {
+        "role": "input",
+        "optional": true
+      }
+    },
     "source": "native: written from the Xptek XPT2046 data sheet (2007.5)",
     "test": "native: tests/native/test/test_xpt2046",
     "size": {

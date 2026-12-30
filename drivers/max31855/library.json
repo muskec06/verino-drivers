@@ -34,6 +34,12 @@
     "chips": [
       "MAX31855"
     ],
+    "uses": [
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Maxim MAX31855 datasheet (rev. 6)",
     "test": "native: tests/native/test/test_max31855 against tests/models/max31855.py",
     "size": {

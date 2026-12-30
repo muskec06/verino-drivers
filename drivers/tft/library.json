@@ -36,6 +36,19 @@
       "ST7789V",
       "ILI9341"
     ],
+    "uses": [
+      "delay",
+      "pin",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs",
+      "dc": "output",
+      "rst": {
+        "role": "output",
+        "optional": true
+      }
+    },
     "source": "native: written from the Sitronix ST7789V and Ilitek ILI9341 datasheets",
     "test": "sim: Simora scenarios spikes/spi-tft",
     "size": {

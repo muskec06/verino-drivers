@@ -38,6 +38,15 @@
       "AM2302",
       "DHT11"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "irq.mask",
+      "pin"
+    ],
+    "pins": {
+      "data": "output"
+    },
     "source": "native: written from the Aosong AM2302 and DHT11 datasheets",
     "test": "sim: Simora scenarios spikes/gpio-dht (the frame is timing on one pin, which the native bus script cannot replay)",
     "size": {

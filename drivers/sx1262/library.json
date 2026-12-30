@@ -35,6 +35,21 @@
     "chips": [
       "SX1262"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "pin",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs",
+      "busy": "input",
+      "dio1": "input",
+      "reset": {
+        "role": "output",
+        "optional": true
+      }
+    },
     "source": "native: written from the Semtech DS.SX1261-2 data sheet (rev. 1.2)",
     "test": "native: tests/native/test/test_sx1262 against tests/models/sx1262.py",
     "size": {

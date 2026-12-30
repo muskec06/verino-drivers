@@ -25,6 +25,10 @@
       ],
       "io_voltage": "2.0-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151259,
@@ -64,6 +68,13 @@
       "bus": "spi",
       "io_voltage": "2.3-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 159859,
@@ -105,6 +116,10 @@
       ],
       "io_voltage": "2.0-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151519,
@@ -147,6 +162,11 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151067,
@@ -193,6 +213,10 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151975,
@@ -235,6 +259,15 @@
       "bus": "gpio",
       "io_voltage": "3.3-5",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "irq.mask",
+        "pin"
+      ],
+      "pins": {
+        "data": "output"
+      },
       "size": {
         "esp32dev": {
           "flash": 136471,
@@ -285,6 +318,9 @@
       ],
       "io_voltage": "2.75-6.8",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 153227,
@@ -324,6 +360,14 @@
       "bus": "gpio",
       "io_voltage": "3.3-5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "irq.mask",
+        "pin"
+      ],
+      "pins": {
+        "data": "output"
+      },
       "size": {
         "esp32dev": {
           "flash": 136503,
@@ -365,6 +409,9 @@
       ],
       "io_voltage": "2.3-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151563,
@@ -416,6 +463,11 @@
       ],
       "io_voltage": "2.7-5.5",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 153047,
@@ -453,6 +505,15 @@
       "bus": "gpio",
       "io_voltage": "2.0-6.0",
       "level": "sim",
+      "uses": [
+        "delay",
+        "pin"
+      ],
+      "pins": {
+        "sh_ld": "output",
+        "clk": "output",
+        "qh": "input"
+      },
       "size": {
         "esp32dev": {
           "flash": 137095,
@@ -492,6 +553,15 @@
       "bus": "gpio",
       "io_voltage": "5",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "pin"
+      ],
+      "pins": {
+        "trig": "output",
+        "echo": "input"
+      },
       "size": {
         "esp32dev": {
           "flash": 135951,
@@ -532,6 +602,16 @@
       "bus": "gpio",
       "io_voltage": "2.6-5.5",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "irq.mask",
+        "pin"
+      ],
+      "pins": {
+        "sck": "output",
+        "dout": "input"
+      },
       "size": {
         "esp32dev": {
           "flash": 137343,
@@ -589,6 +669,9 @@
       ],
       "io_voltage": "3.3-5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151207,
@@ -646,6 +729,9 @@
       ],
       "io_voltage": "2.7-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151227,
@@ -685,6 +771,24 @@
       "bus": "gpio",
       "io_voltage": "any",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "pin"
+      ],
+      "pins": {
+        "r1": "output",
+        "r2": "output",
+        "r3": "output",
+        "r4": "output",
+        "c1": "input_pull",
+        "c2": "input_pull",
+        "c3": "input_pull",
+        "c4": {
+          "role": "input_pull",
+          "optional": true
+        }
+      },
       "size": {
         "esp32dev": {
           "flash": 137387,
@@ -730,6 +834,10 @@
       ],
       "io_voltage": "5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151595,
@@ -773,6 +881,9 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151895,
@@ -816,6 +927,9 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151835,
@@ -860,6 +974,9 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152215,
@@ -903,6 +1020,10 @@
       ],
       "io_voltage": "1.8-5",
       "level": "sim",
+      "uses": [
+        "clock",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 155207,
@@ -941,6 +1062,12 @@
       "bus": "spi",
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 156807,
@@ -981,6 +1108,14 @@
       "bus": "spi",
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 160283,
@@ -1019,6 +1154,12 @@
       "bus": "spi",
       "io_voltage": "3.3-5",
       "level": "sim",
+      "uses": [
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 156719,
@@ -1067,6 +1208,9 @@
       ],
       "io_voltage": "1.8-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 153099,
@@ -1115,6 +1259,9 @@
       ],
       "io_voltage": "1.8-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151299,
@@ -1154,6 +1301,12 @@
       "bus": "spi",
       "io_voltage": "1.8-5.5",
       "level": "sim",
+      "uses": [
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 158371,
@@ -1191,6 +1344,12 @@
       "bus": "spi",
       "io_voltage": "2.7-5.5",
       "level": "sim",
+      "uses": [
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 156631,
@@ -1238,6 +1397,10 @@
       ],
       "io_voltage": "2.7-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 150855,
@@ -1278,6 +1441,14 @@
       "bus": "spi",
       "io_voltage": "2.5-3.6",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 159411,
@@ -1325,6 +1496,10 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "i2c",
+        "log"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152459,
@@ -1375,6 +1550,9 @@
       ],
       "io_voltage": "2.3-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152999,
@@ -1478,6 +1656,10 @@
       ],
       "io_voltage": "2.3-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151147,
@@ -1535,6 +1717,9 @@
       ],
       "io_voltage": "2.5-6",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151007,
@@ -1579,6 +1764,11 @@
       "bus": "uart",
       "io_voltage": "1.8",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "uart"
+      ],
       "size": {
         "esp32dev": {
           "flash": 157631,
@@ -1626,6 +1816,10 @@
       "requires": [
         "sensirion-i2c"
       ],
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152279,
@@ -1660,6 +1854,10 @@
       "bus": "i2c",
       "io_voltage": "any",
       "level": "build",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "platforms": [
         "espressif32",
         "ststm32",
@@ -1696,6 +1894,10 @@
       ],
       "io_voltage": "2.4-5.5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151571,
@@ -1748,6 +1950,10 @@
       "requires": [
         "sensirion-i2c"
       ],
+      "uses": [
+        "delay",
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152123,
@@ -1789,6 +1995,9 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 151183,
@@ -1828,6 +2037,21 @@
       "bus": "spi",
       "io_voltage": "1.8-3.7",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "pin",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs",
+        "busy": "input",
+        "dio1": "input",
+        "reset": {
+          "role": "output",
+          "optional": true
+        }
+      },
       "size": {
         "esp32dev": {
           "flash": 188085,
@@ -1876,6 +2100,9 @@
       ],
       "io_voltage": "1.65-5.5",
       "level": "sim",
+      "uses": [
+        "i2c"
+      ],
       "size": {
         "esp32dev": {
           "flash": 152751,
@@ -1916,6 +2143,19 @@
       "bus": "spi",
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "delay",
+        "pin",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs",
+        "dc": "output",
+        "rst": {
+          "role": "output",
+          "optional": true
+        }
+      },
       "size": {
         "esp32dev": {
           "flash": 162531,
@@ -1954,6 +2194,14 @@
       "bus": "gpio",
       "io_voltage": "3.3-5",
       "level": "sim",
+      "uses": [
+        "delay",
+        "pin"
+      ],
+      "pins": {
+        "clk": "output",
+        "dio": "output"
+      },
       "size": {
         "esp32dev": {
           "flash": 137319,
@@ -1998,6 +2246,10 @@
       ],
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "arduino",
+        "log"
+      ],
       "size": {
         "esp32dev": {
           "flash": 175741,
@@ -2042,6 +2294,14 @@
       "bus": "spi",
       "io_voltage": "3.3",
       "level": "sim",
+      "uses": [
+        "clock",
+        "delay",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs"
+      },
       "size": {
         "esp32dev": {
           "flash": 160027,
@@ -2083,6 +2343,12 @@
       "io_voltage": "3.3",
       "level": "sim",
       "sdk": "espidf",
+      "uses": [
+        "log"
+      ],
+      "pins": {
+        "pin": "output"
+      },
       "platforms": [
         "espressif32",
         "native"
@@ -2108,6 +2374,17 @@
       "bus": "spi",
       "io_voltage": "2.7-3.6",
       "level": "sim",
+      "uses": [
+        "pin",
+        "spi"
+      ],
+      "pins": {
+        "cs": "spi_cs",
+        "penirq": {
+          "role": "input",
+          "optional": true
+        }
+      },
       "size": {
         "esp32dev": {
           "flash": 159039,

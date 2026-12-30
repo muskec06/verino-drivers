@@ -34,6 +34,9 @@
     "chips": [
       "MCP23008"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the Microchip MCP23008 datasheet (DS21919)",
     "test": "native: tests/native/test/test_mcp23008",
     "i2c_addresses": [

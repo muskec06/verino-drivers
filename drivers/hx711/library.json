@@ -36,6 +36,16 @@
     "chips": [
       "HX711"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "irq.mask",
+      "pin"
+    ],
+    "pins": {
+      "sck": "output",
+      "dout": "input"
+    },
     "source": "native: written from the Avia Semiconductor HX711 datasheet",
     "test": "sim: Simora scenarios spikes/gpio-scale (gain 128 and 64, power-down reset; ESP32, ESP32-C3, BlackPill)",
     "sim": [

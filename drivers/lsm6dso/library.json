@@ -40,6 +40,9 @@
     "chips": [
       "LSM6DSO"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "vendor: STMicroelectronics lsm6dso-pid (src/st, unchanged)",
     "test": "native: tests/native/test/test_lsm6dso against tests/models/lsm6dso.py",
     "vendored": [

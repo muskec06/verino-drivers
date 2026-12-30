@@ -35,6 +35,13 @@
     "chips": [
       "ADS1220"
     ],
+    "uses": [
+      "delay",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the TI ADS1220 data sheet (SBAS501D)",
     "test": "native: tests/native/test/test_ads1220 against tests/models/ads1220.py",
     "size": {

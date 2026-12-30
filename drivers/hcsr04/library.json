@@ -35,6 +35,15 @@
     "chips": [
       "HC-SR04"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "pin"
+    ],
+    "pins": {
+      "trig": "output",
+      "echo": "input"
+    },
     "source": "native: written from the Elecfreaks HC-SR04 datasheet",
     "test": "sim: Simora scenarios spikes/gpio-sonar (pulse timing on two pins)",
     "size": {

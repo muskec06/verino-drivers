@@ -34,6 +34,9 @@
     "chips": [
       "TCA9548A"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the TI TCA9548A datasheet (SCPS207)",
     "test": "native: tests/native/test/test_tca9548a",
     "i2c_addresses": [

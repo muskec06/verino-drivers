@@ -112,6 +112,7 @@ export VERINO_DIR=/path/to/verino
 python $VERINO_DIR/tools/drivers.py check .        # the mandatory rules + index up to date
 (cd tests/native && pio test -e native)            # host tests
 tests/hw/run.sh --write <name>                     # ESP32 + STM32 builds, sizes into library.json
+python $VERINO_DIR/tools/drivers.py needs .        # what each driver uses of Verino, into library.json
 python $VERINO_DIR/tools/drivers.py index .
 ```
 

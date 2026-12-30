@@ -40,6 +40,14 @@
       "W25Q64",
       "W25Q128"
     ],
+    "uses": [
+      "clock",
+      "delay",
+      "spi"
+    ],
+    "pins": {
+      "cs": "spi_cs"
+    },
     "source": "native: written from the Winbond W25Q32JV data sheet (rev. G)",
     "test": "native: tests/native/test/test_w25q against tests/models/w25q.py",
     "size": {

@@ -33,6 +33,15 @@
     "chips": [
       "74HC165"
     ],
+    "uses": [
+      "delay",
+      "pin"
+    ],
+    "pins": {
+      "sh_ld": "output",
+      "clk": "output",
+      "qh": "input"
+    },
     "source": "native: written from the TI SN74HC165 datasheet",
     "test": "sim: Simora spikes/shift165 on the ESP32-C3 (QEMU) and BlackPill (Renode) against the engines' 74HC165 model",
     "size": {

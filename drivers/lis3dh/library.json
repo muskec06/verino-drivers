@@ -39,6 +39,9 @@
     "chips": [
       "LIS3DH"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "vendor: STMicroelectronics lis3dh-pid (src/st, unchanged)",
     "test": "native: tests/native/test/test_lis3dh against tests/models/lis3dh.py",
     "vendored": [

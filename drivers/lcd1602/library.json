@@ -41,6 +41,10 @@
       "PCF8574",
       "PCF8574A"
     ],
+    "uses": [
+      "delay",
+      "i2c"
+    ],
     "source": "native: written from the Hitachi HD44780U datasheet; backpack wiring as in the LiquidCrystal_I2C library",
     "test": "native: tests/native/test/test_lcd1602 against tests/models/lcd1602.py",
     "size": {

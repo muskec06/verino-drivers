@@ -39,6 +39,9 @@
     "chips": [
       "LIS2DW12"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "vendor: STMicroelectronics lis2dw12-pid (src/st, unchanged)",
     "test": "native: tests/native/test/test_lis2dw12 against tests/models/lis2dw12.py",
     "vendored": [

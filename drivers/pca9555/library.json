@@ -36,6 +36,9 @@
       "PCA9555",
       "TCA9555"
     ],
+    "uses": [
+      "i2c"
+    ],
     "source": "native: written from the NXP PCA9555 product data sheet; the TI TCA9555 has the same registers",
     "test": "native: tests/native/test/test_pca9555",
     "i2c_addresses": [
