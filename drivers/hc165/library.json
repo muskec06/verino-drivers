@@ -19,6 +19,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -164,6 +165,16 @@
         "example": "shift165",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker_m032se",
+        "checklist": true,
+        "simora": "0.3.0",
+        "models": {},
+        "example": "shift165",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

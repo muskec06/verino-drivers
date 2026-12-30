@@ -22,6 +22,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -211,6 +212,16 @@
         "example": "cellular",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-cellular",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {},
+        "example": "cellular",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

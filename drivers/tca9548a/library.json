@@ -20,6 +20,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -224,6 +225,19 @@
         "example": "i2c-mux",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker_m032se",
+        "checklist": true,
+        "simora": "0.3.0",
+        "models": {
+          "tca9548a": "0.1.0",
+          "sht3x": "0.1.0"
+        },
+        "example": "i2c-mux",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

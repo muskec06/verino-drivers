@@ -19,6 +19,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -204,6 +205,18 @@
         "example": "oled",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-oled",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "ssd1306": "0.1.0"
+        },
+        "example": "oled",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

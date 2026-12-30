@@ -21,6 +21,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -233,6 +234,19 @@
         "example": "i2c-meter",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-i2c-meter",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "ads1115": "0.1.0",
+          "ina219": "0.1.0"
+        },
+        "example": "i2c-meter",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

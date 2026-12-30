@@ -1,11 +1,11 @@
 # verino-drivers
 
 Sensor and actuator drivers for [Verino](https://github.com/muskec06/verino), the light Arduino-like
-C++ layer on ESP-IDF, STM32Cube, the nRF52840 and the i.MX RT1064. Each driver is a small PlatformIO library that
+C++ layer on ESP-IDF, STM32Cube, the nRF52840, the i.MX RT1064 and Nuvoton's M031/M032. Each driver is a small PlatformIO library that
 depends only on Verino Core, so the same driver runs on every chip that Verino has and on the host (native tests).
 Which boards each driver has run on in Simora is in its `library.json` (`verino.sim`); that list is the current one, the
 boards named in the table below are those of the first check. In short: every driver but `ws2812` (ESP32 only) ran on the
-ESP32, ESP32-C3, STM32F4, F1, G0, G4, C0, L4, F7, H7, the nRF52840 and the i.MX RT1064; all but `hc165` and `hx711` also on
+ESP32, ESP32-C3, STM32F4, F1, G0, G4, C0, L4, F7, H7, the nRF52840, the i.MX RT1064 and the Nuvoton M032; all but `hc165` and `hx711` also on
 the ESP32-C6. None was compared with a board yet.
 
 | Driver | Chip | Bus | Address | Level | Source |

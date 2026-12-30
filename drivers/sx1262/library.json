@@ -21,6 +21,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -238,6 +239,18 @@
         "example": "lora",
         "verino": "d8bd2cf",
         "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-lora",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "sx1262": "0.1.0"
+        },
+        "example": "lora",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

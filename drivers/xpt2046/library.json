@@ -21,6 +21,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -202,6 +203,18 @@
         "example": "touch",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-touch",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "xpt2046": "0.1.0"
+        },
+        "example": "touch",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

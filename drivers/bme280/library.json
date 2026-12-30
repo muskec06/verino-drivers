@@ -23,6 +23,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -233,6 +234,18 @@
         "example": "i2c-bmp280",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-i2c-bmp280",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "bmp280": "0.1.0"
+        },
+        "example": "i2c-bmp280",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

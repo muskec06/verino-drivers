@@ -22,6 +22,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -227,6 +228,19 @@
         "example": "i2c-memory",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-i2c-memory",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

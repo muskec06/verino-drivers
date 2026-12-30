@@ -21,6 +21,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -203,6 +204,18 @@
         "example": "spi-tft",
         "verino": "dd6766f",
         "date": "2026-12-29"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-spi-tft",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "st7789": "0.2.0"
+        },
+        "example": "spi-tft",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

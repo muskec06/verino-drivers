@@ -20,6 +20,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -214,6 +215,19 @@
         "example": "spi-thermo",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-spi-thermo",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

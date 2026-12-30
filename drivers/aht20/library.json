@@ -20,6 +20,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -217,6 +218,19 @@
         "example": "i2c-env",
         "verino": "eafacfc",
         "date": "2026-12-24"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-i2c-env",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "sht3x": "0.1.0",
+          "aht20": "0.1.0"
+        },
+        "example": "i2c-env",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

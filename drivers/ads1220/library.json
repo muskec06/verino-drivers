@@ -21,6 +21,7 @@
     "ststm32",
     "nordicnrf52",
     "nxpimxrt",
+    "numicro",
     "native"
   ],
   "repository": {
@@ -241,6 +242,21 @@
         "example": "data-logger",
         "verino": "59a7961",
         "date": "2026-12-25"
+      },
+      {
+        "engine": "Renode",
+        "board": "numaker-m032se-data-logger",
+        "scenario": "scenario-m032se.yaml",
+        "simora": "0.3.0",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "3fc9032",
+        "date": "2026-12-30"
       }
     ]
   }

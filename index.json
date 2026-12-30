@@ -40,6 +40,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -78,6 +79,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -118,6 +120,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -159,6 +162,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -204,6 +208,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -245,6 +250,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -294,6 +300,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -332,6 +339,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -372,6 +380,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -422,6 +431,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -458,6 +468,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -496,6 +507,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -535,6 +547,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -591,6 +604,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -647,6 +661,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -685,6 +700,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -729,6 +745,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -771,6 +788,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -813,6 +831,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -856,6 +875,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -898,6 +918,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -935,6 +956,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -974,6 +996,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1011,6 +1034,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1058,6 +1082,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1105,6 +1130,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1143,6 +1169,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1179,6 +1206,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1225,6 +1253,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1264,6 +1293,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1310,6 +1340,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1359,6 +1390,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1461,6 +1493,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1517,6 +1550,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1560,6 +1594,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1606,6 +1641,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1629,6 +1665,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1674,6 +1711,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1725,6 +1763,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1765,6 +1804,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1803,6 +1843,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1850,6 +1891,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1889,6 +1931,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1926,6 +1969,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -1969,6 +2013,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -2012,6 +2057,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     },
@@ -2077,6 +2123,7 @@
         "ststm32",
         "nordicnrf52",
         "nxpimxrt",
+        "numicro",
         "native"
       ]
     }
