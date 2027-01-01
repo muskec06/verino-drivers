@@ -4,7 +4,8 @@
 // 11h sleep out (wait 5 ms before the next command, 120 ms before sleep in), 3Ah pixel format (55h: 16 bit),
 // 36h memory access control, 21h inversion on, 13h normal mode, 29h/28h display on/off, 2Ah/2Bh column/row
 // window (start, end), 2Ch memory write. Module conventions (as in the Adafruit libraries): ST7789 240 x 240
-// IPS modules need inversion on for true colours; ILI9341 modules are BGR-wired (MADCTL 08h).
+// IPS modules need inversion on for true colours; ILI9341 modules are BGR-wired and their glass runs
+// from right to left (MADCTL 48h: MX and BGR, as Adafruit's library, TFT_eSPI and ESP-IDF's example set it).
 static constexpr size_t kChunk = 64;   // pixels per SPI write
 
 bool Tft::data(const uint8_t* d, size_t n) { return dev_.write(d, n) == vr::Err::Ok; }
@@ -43,7 +44,7 @@ bool Tft::begin() {
     vr::delay_ms(120);
   }
   const bool ili = model_ == Model::ili9341_240x320;
-  const uint8_t colmod = 0x55, madctl = ili ? 0x08 : 0x00;
+  const uint8_t colmod = 0x55, madctl = ili ? 0x48 : 0x00;
   if (!command(0x01)) return false;
   vr::delay_ms(150);
   if (!command(0x11)) return false;
