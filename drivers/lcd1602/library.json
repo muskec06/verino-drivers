@@ -22,6 +22,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -225,6 +226,18 @@
         "example": "i2c-lcd",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-i2c-lcd",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "lcd1602": "0.1.0"
+        },
+        "example": "i2c-lcd",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

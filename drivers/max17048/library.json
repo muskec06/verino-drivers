@@ -22,6 +22,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -265,6 +266,21 @@
         "example": "data-logger",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-data-logger",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

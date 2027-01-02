@@ -21,6 +21,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -234,6 +235,19 @@
         "example": "spi-thermo",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-spi-thermo",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "62d6d66",
+        "date": "2027-01-02"
       }
     ]
   }

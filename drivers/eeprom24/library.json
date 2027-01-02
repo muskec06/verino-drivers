@@ -23,6 +23,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -246,6 +247,19 @@
         "example": "i2c-memory",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-i2c-memory",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "eeprom_24lc256": "0.1.0",
+          "mb85rc256v": "0.1.0"
+        },
+        "example": "i2c-memory",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

@@ -23,6 +23,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -254,6 +255,19 @@
         "example": "gpio-dht",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-gpio-dht",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "dht22": "0.1.0",
+          "dht11": "0.1.0"
+        },
+        "example": "gpio-dht",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

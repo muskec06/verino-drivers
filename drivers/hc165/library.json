@@ -20,6 +20,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -184,6 +185,16 @@
         "example": "shift165",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero",
+        "checklist": true,
+        "simora": "0.13.0",
+        "models": {},
+        "example": "shift165",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

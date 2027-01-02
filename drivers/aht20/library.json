@@ -21,6 +21,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -235,6 +236,19 @@
         "example": "i2c-env",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-i2c-env",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "sht3x": "0.2.0",
+          "aht20": "0.1.0"
+        },
+        "example": "i2c-env",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

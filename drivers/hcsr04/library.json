@@ -22,6 +22,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -236,6 +237,18 @@
         "example": "gpio-sonar",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-gpio-sonar",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {
+          "hcsr04": "0.1.0"
+        },
+        "example": "gpio-sonar",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }

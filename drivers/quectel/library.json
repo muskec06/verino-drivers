@@ -23,6 +23,7 @@
     "nordicnrf52",
     "nxpimxrt",
     "numicro",
+    "atmelsam",
     "native"
   ],
   "repository": {
@@ -227,6 +228,16 @@
         "example": "cellular",
         "verino": "3fc9032",
         "date": "2026-12-30"
+      },
+      {
+        "engine": "Renode",
+        "board": "zero-cellular",
+        "scenario": "scenario-zero.yaml",
+        "simora": "0.13.0",
+        "models": {},
+        "example": "cellular",
+        "verino": "cae75b4",
+        "date": "2027-01-02"
       }
     ]
   }
