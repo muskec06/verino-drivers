@@ -270,6 +270,34 @@
         "example": "expanders",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-expanders",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "e64287d",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-expanders",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "mcp23008": "0.1.0",
+          "pca9555": "0.1.0",
+          "mcp23s17": "0.1.0"
+        },
+        "example": "expanders",
+        "verino": "e64287d",
+        "date": "2027-01-02"
       }
     ]
   }

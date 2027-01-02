@@ -281,6 +281,36 @@
         "example": "data-logger",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-data-logger",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "e64287d",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-data-logger",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "max31865": "0.1.0",
+          "ads1220": "0.1.0",
+          "w25q32": "0.2.0",
+          "max17048": "0.1.0"
+        },
+        "example": "data-logger",
+        "verino": "e64287d",
+        "date": "2027-01-02"
       }
     ]
   }

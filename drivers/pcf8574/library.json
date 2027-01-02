@@ -279,6 +279,34 @@
         "example": "i2c-air",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-i2c-air",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "e64287d",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-i2c-air",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "pcf8574": "0.2.0",
+          "sht4x": "0.1.0",
+          "scd4x": "0.1.0"
+        },
+        "example": "i2c-air",
+        "verino": "e64287d",
+        "date": "2027-01-02"
       }
     ]
   }

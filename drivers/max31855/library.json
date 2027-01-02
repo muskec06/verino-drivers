@@ -248,6 +248,32 @@
         "example": "spi-thermo",
         "verino": "62d6d66",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-spi-thermo",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "e64287d",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-spi-thermo",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "max31855": "0.1.0",
+          "max6675": "0.1.0"
+        },
+        "example": "spi-thermo",
+        "verino": "e64287d",
+        "date": "2027-01-02"
       }
     ]
   }

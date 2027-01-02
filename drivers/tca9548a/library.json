@@ -255,6 +255,32 @@
         "example": "i2c-mux",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu",
+        "board": "esp32c5",
+        "checklist": true,
+        "simora": "0.14.0",
+        "models": {
+          "tca9548a": "0.1.0",
+          "sht3x": "0.2.0"
+        },
+        "example": "i2c-mux",
+        "verino": "d94b411",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU",
+        "board": "esp32s3",
+        "checklist": true,
+        "simora": "0.14.0",
+        "models": {
+          "tca9548a": "0.1.0",
+          "sht3x": "0.2.0"
+        },
+        "example": "i2c-mux",
+        "verino": "d94b411",
+        "date": "2027-01-02"
       }
     ]
   }

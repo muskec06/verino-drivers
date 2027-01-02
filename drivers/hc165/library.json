@@ -195,6 +195,16 @@
         "example": "shift165",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU",
+        "board": "esp32s3",
+        "checklist": true,
+        "simora": "0.14.0",
+        "models": {},
+        "example": "shift165",
+        "verino": "d94b411",
+        "date": "2027-01-02"
       }
     ]
   }

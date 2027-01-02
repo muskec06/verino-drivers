@@ -232,6 +232,30 @@
         "example": "i2c-motor",
         "verino": "cae75b4",
         "date": "2027-01-02"
+      },
+      {
+        "engine": "esp-emu 1.6.0",
+        "board": "esp32c5-i2c-motor",
+        "scenario": "scenario-esp32c5.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "e64287d",
+        "date": "2027-01-02"
+      },
+      {
+        "engine": "QEMU emulator version 9.2.2",
+        "board": "esp32s3-i2c-motor",
+        "scenario": "scenario-esp32s3.yaml",
+        "simora": "0.14.0",
+        "models": {
+          "drv8830": "0.1.0"
+        },
+        "example": "i2c-motor",
+        "verino": "e64287d",
+        "date": "2027-01-02"
       }
     ],
     "size": {
